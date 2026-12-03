@@ -106,4 +106,22 @@ describe('LotSidebar', () => {
     expect(component.getBadgeStyle('agotado')).toBe('bg-slate-100 text-slate-500');
     expect(component.getBadgeStyle('unknown')).toBe('bg-gray-100 text-gray-500');
   });
+
+  it('should filter productos and emit consultaRapidaChange', () => {
+    const fixture = TestBed.createComponent(LotSidebar);
+    const comp = fixture.componentInstance;
+
+    fixture.componentRef.setInput('productos', [
+      { idProduct: 'p1', name: 'Paracetamol 500mg', count: 2 }
+    ]);
+    fixture.detectChanges();
+
+    comp.busquedaProducto.set('parace');
+    expect(comp.productosFiltrados().length).toBe(1);
+
+    let quickKey = '';
+    comp.consultaRapidaChange.subscribe(v => (quickKey = v));
+    comp.seleccionarConsultaRapida('LOW_STOCK');
+    expect(quickKey).toBe('LOW_STOCK');
+  });
 });

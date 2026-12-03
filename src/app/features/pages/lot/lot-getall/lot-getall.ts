@@ -1,11 +1,12 @@
 import { Component, OnInit, signal, computed, inject } from '@angular/core';
 import { Api } from '../../../../api/api';
 import { LotKpi } from '../lot-kpi/lot-kpi';
-import { LotSidebar, Proveedor, EstadoLote } from '../lot-sidebar/lot-sidebar';
+import { LotSidebar, Proveedor, EstadoLote, ProductoFiltro, ConsultaRapidaOption } from '../lot-sidebar/lot-sidebar';
 import { LotTable } from '../lot-table/lot-table';
 import { LotStock } from '../ui/lot-stock/lot-stock';
 import { LotStatus } from '../ui/lot-status/lot-status';
-import { lotGetall } from '../../../../api/functions';
+import { LotEdit } from '../lot-edit/lot-edit';
+import { lotGetall, lotQuickSearch } from '../../../../api/functions';
 import { DecimalPipe } from '@angular/common';
 
 @Component({
@@ -17,6 +18,7 @@ import { DecimalPipe } from '@angular/common';
     LotTable,
     LotStock,
     LotStatus,
+    LotEdit,
     DecimalPipe
   ],
   templateUrl: './lot-getall.html',
@@ -25,12 +27,18 @@ export class LotGetall implements OnInit {
   private readonly api = inject(Api);
 
   lotes = signal<any[]>([]);
+  quickFilteredLots = signal<any[] | null>(null);
   loading = signal<boolean>(true);
   error = signal<string>('');
 
   busqueda = signal<string>('');
   proveedorSeleccionado = signal<string>('');
   estadoSeleccionado = signal<string>('');
+  productoSeleccionado = signal<string>('');
+  consultaRapidaSeleccionada = signal<string>('ALL');
+
+  selectedLot = signal<any>(null);
+  showEditDialog = signal<boolean>(false);
 
   proveedores = computed<Proveedor[]>(() => {
     return this.lotes().reduce((acc: Proveedor[], l: any) => {
@@ -58,13 +66,39 @@ export class LotGetall implements OnInit {
     }, []);
   });
 
+  productosFiltro = computed<ProductoFiltro[]>(() => {
+    return this.lotes().reduce((acc: ProductoFiltro[], l: any) => {
+      if (!l.idProduct || !l.productName || l.productName === '—') return acc;
+      const item = acc.find(p => p.idProduct === l.idProduct);
+      if (item) {
+        item.count++;
+      } else {
+        acc.push({ idProduct: l.idProduct, name: l.productName, count: 1 });
+      }
+      return acc;
+    }, []);
+  });
+
+  consultasRapidas = computed<ConsultaRapidaOption[]>(() => [
+    { key: 'ALL', label: 'Todos', icon: 'pi pi-th-large', count: this.totalLotes() },
+    { key: 'LOW_STOCK', label: 'Stock mínimo', icon: 'pi pi-exclamation-triangle', count: this.lotesStockMinimo() },
+    { key: 'EXPIRING', label: 'Por vencer', icon: 'pi pi-clock', count: this.porVencer() },
+    { key: 'EXPIRED', label: 'Vencidos', icon: 'pi pi-calendar-times', count: this.vencidos() },
+    { key: 'OUT_OF_STOCK', label: 'Agotados', icon: 'pi pi-ban', count: this.agotados() },
+    { key: 'VALID', label: 'Vigentes', icon: 'pi pi-check-circle', count: this.optimos() },
+  ]);
+
   filtrados = computed(() => {
     const q = this.busqueda().toLowerCase().trim();
     const prov = this.proveedorSeleccionado().toLowerCase().trim();
     const estado = this.estadoSeleccionado().toLowerCase().trim();
+    const prod = this.productoSeleccionado().trim();
 
-    let lista = this.lotes();
+    let lista = this.quickFilteredLots() ?? this.lotes();
 
+    if (prod) {
+      lista = lista.filter((l: any) => l.idProduct === prod);
+    }
     if (prov) {
       lista = lista.filter((l: any) => l.supplierName?.toLowerCase().includes(prov));
     }
@@ -100,6 +134,20 @@ export class LotGetall implements OnInit {
     this.lotes().filter(l => Number(l.currentStock) === 0).length
   );
 
+  lotesStockMinimo = computed(() =>
+    this.lotes().filter(l => Boolean(l.isLowStock)).length
+  );
+
+  stockMinimo = computed(() => {
+    const ids = new Set<string>();
+    this.lotes().forEach(l => {
+      if (l.isLowStock) {
+        ids.add(String(l.idProduct || l.productName || l.code));
+      }
+    });
+    return ids.size;
+  });
+
   valorAlmacen = computed(() =>
     this.lotes().reduce((acc, l) =>
       acc + (Number(l.currentStock) * Number(l.purchasePrice)), 0)
@@ -117,7 +165,7 @@ export class LotGetall implements OnInit {
       const data = typeof raw.body === 'string' ? JSON.parse(raw.body) : raw.body;
 
       if (data.type !== 'success') {
-        this.error.set(data.listMessage[0] ?? 'Error al cargar lotes.');
+        this.error.set(data.listMessage?.[0] ?? 'Error al cargar lotes.');
         return;
       }
 
@@ -125,6 +173,29 @@ export class LotGetall implements OnInit {
 
     }).catch(() => {
       this.error.set('Error al cargar lotes.');
+    }).finally(() => {
+      this.loading.set(false);
+    });
+  }
+
+  private ejecutarConsultaRapida(filterType: string, idProduct: string): void {
+    this.loading.set(true);
+    this.error.set('');
+
+    this.api.invoke$Response(lotQuickSearch, {
+      body: {
+        filterType,
+        idProduct: idProduct || undefined
+      }
+    }).then((raw: any) => {
+      const data = typeof raw.body === 'string' ? JSON.parse(raw.body) : raw.body;
+      if (data.type !== 'success') {
+        this.error.set(data.listMessage?.[0] ?? 'Error al ejecutar la consulta rápida.');
+        return;
+      }
+      this.quickFilteredLots.set(data.listLots ?? []);
+    }).catch(() => {
+      this.error.set('Error al ejecutar la consulta rápida.');
     }).finally(() => {
       this.loading.set(false);
     });
@@ -140,5 +211,35 @@ export class LotGetall implements OnInit {
 
   onEstadoChange(name: string): void {
     this.estadoSeleccionado.set(name);
+  }
+
+  onProductoChange(idProduct: string): void {
+    this.productoSeleccionado.set(idProduct);
+    if (this.consultaRapidaSeleccionada() !== 'ALL' || idProduct) {
+      this.ejecutarConsultaRapida(this.consultaRapidaSeleccionada(), idProduct);
+    } else {
+      this.quickFilteredLots.set(null);
+    }
+  }
+
+  onConsultaRapidaChange(filterType: string): void {
+    this.consultaRapidaSeleccionada.set(filterType);
+    if (filterType === 'ALL' && !this.productoSeleccionado()) {
+      this.quickFilteredLots.set(null);
+      return;
+    }
+    this.ejecutarConsultaRapida(filterType, this.productoSeleccionado());
+  }
+
+  onEditar(lote: any): void {
+    this.selectedLot.set(lote);
+    this.showEditDialog.set(true);
+  }
+
+  onLoteGuardado(): void {
+    this.loadLotes();
+    if (this.consultaRapidaSeleccionada() !== 'ALL' || this.productoSeleccionado()) {
+      this.ejecutarConsultaRapida(this.consultaRapidaSeleccionada(), this.productoSeleccionado());
+    }
   }
 }

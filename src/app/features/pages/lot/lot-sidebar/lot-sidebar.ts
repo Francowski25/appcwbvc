@@ -14,6 +14,19 @@ export interface EstadoLote {
   count: number;
 }
 
+export interface ProductoFiltro {
+  idProduct: string;
+  name: string;
+  count: number;
+}
+
+export interface ConsultaRapidaOption {
+  key: string;
+  label: string;
+  icon: string;
+  count: number;
+}
+
 @Component({
   selector: 'app-lot-sidebar',
   standalone: true,
@@ -29,16 +42,23 @@ export interface EstadoLote {
 export class LotSidebar {
   proveedores = input<Proveedor[]>([]);
   estados = input<EstadoLote[]>([]);
+  productos = input<ProductoFiltro[]>([]);
+  consultasRapidas = input<ConsultaRapidaOption[]>([]);
   proveedorSeleccionado = input<string>('');
   estadoSeleccionado = input<string>('');
+  productoSeleccionado = input<string>('');
+  consultaRapidaSeleccionada = input<string>('ALL');
 
   proveedorChange = output<string>();
   estadoChange = output<string>();
+  productoChange = output<string>();
+  consultaRapidaChange = output<string>();
   searchChange = output<string>();
 
   busquedaGeneral = signal<string>('');
   busquedaProveedor = signal<string>('');
   busquedaEstado = signal<string>('');
+  busquedaProducto = signal<string>('');
 
   constructor() {
     effect(() => {
@@ -47,6 +67,18 @@ export class LotSidebar {
 
     effect(() => {
       this.busquedaEstado.set(this.estadoSeleccionado());
+    }, { allowSignalWrites: true });
+
+    effect(() => {
+      const id = this.productoSeleccionado();
+      if (!id) {
+        this.busquedaProducto.set('');
+        return;
+      }
+      const match = this.productos().find(p => p.idProduct === id);
+      if (match) {
+        this.busquedaProducto.set(match.name);
+      }
     }, { allowSignalWrites: true });
   }
 
@@ -62,6 +94,12 @@ export class LotSidebar {
     return this.estados().filter(e => e.name.toLowerCase().includes(q));
   });
 
+  productosFiltrados = computed(() => {
+    const q = this.busquedaProducto().toLowerCase().trim();
+    if (!q) return [];
+    return this.productos().filter(p => p.name.toLowerCase().includes(q));
+  });
+
   esSeleccionExactaProveedor(): boolean {
     const q = this.busquedaProveedor().toLowerCase().trim();
     return this.proveedores().some(p => p.name.toLowerCase() === q);
@@ -70,6 +108,11 @@ export class LotSidebar {
   esSeleccionExactaEstado(): boolean {
     const q = this.busquedaEstado().toLowerCase().trim();
     return this.estados().some(e => e.name.toLowerCase() === q);
+  }
+
+  esSeleccionExactaProducto(): boolean {
+    const q = this.busquedaProducto().toLowerCase().trim();
+    return this.productos().some(p => p.name.toLowerCase() === q);
   }
 
   onSearch(event: Event): void {
@@ -100,6 +143,23 @@ export class LotSidebar {
     this.estadoChange.emit(name);
   }
 
+  onBuscarProducto(event: Event): void {
+    const value = (event.target as HTMLInputElement).value;
+    this.busquedaProducto.set(value);
+    if (!value.trim()) {
+      this.productoChange.emit('');
+    }
+  }
+
+  seleccionarProducto(prod: ProductoFiltro): void {
+    this.busquedaProducto.set(prod.name);
+    this.productoChange.emit(prod.idProduct);
+  }
+
+  seleccionarConsultaRapida(key: string): void {
+    this.consultaRapidaChange.emit(key);
+  }
+
   limpiarBusquedaGeneral(): void {
     this.busquedaGeneral.set('');
     this.searchChange.emit('');
@@ -115,10 +175,17 @@ export class LotSidebar {
     this.estadoChange.emit('');
   }
 
+  limpiarProducto(): void {
+    this.busquedaProducto.set('');
+    this.productoChange.emit('');
+  }
+
   limpiarTodosLosFiltros(): void {
     this.limpiarBusquedaGeneral();
     this.limpiarProveedor();
     this.limpiarEstado();
+    this.limpiarProducto();
+    this.consultaRapidaChange.emit('ALL');
   }
 
   getBadgeIcon(estado: string): string {

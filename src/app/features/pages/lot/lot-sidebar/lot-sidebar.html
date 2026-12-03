@@ -8,7 +8,7 @@
             <p class="text-[11px] text-gray-400 mt-0.5 m-0">Refina el listado de lotes en tiempo real.</p>
         </div>
 
-        @if(busquedaGeneral() || busquedaProveedor() || busquedaEstado()) {
+        @if(busquedaGeneral() || busquedaProveedor() || busquedaEstado() || busquedaProducto() || consultaRapidaSeleccionada() !== 'ALL') {
         <button (click)="limpiarTodosLosFiltros()"
             class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-gray-500 bg-gray-100 hover:bg-rose-50 hover:text-rose-600 transition-all border-none cursor-pointer animate-fade-in self-start sm:self-auto">
             <i class="pi pi-filter-slash text-[11px]"></i>
@@ -17,9 +17,31 @@
         }
     </div>
 
+    @if(consultasRapidas().length > 0) {
+    <div class="flex flex-wrap items-center gap-2">
+        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mr-1 flex items-center gap-1">
+            <i class="pi pi-bolt text-pink-500 text-xs"></i> Consultas rápidas:
+        </span>
+        @for(op of consultasRapidas(); track op.key) {
+        <button type="button" (click)="seleccionarConsultaRapida(op.key)"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border"
+            [ngClass]="consultaRapidaSeleccionada() === op.key
+                ? 'bg-pink-600 text-white border-pink-600 shadow-sm'
+                : 'bg-gray-50 text-slate-600 border-gray-200 hover:bg-pink-50 hover:text-pink-600 hover:border-pink-200'">
+            <i [class]="op.icon" class="text-[11px]"></i>
+            <span>{{ op.label }}</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-black"
+                [ngClass]="consultaRapidaSeleccionada() === op.key ? 'bg-white/20 text-white' : 'bg-white text-pink-600 border border-pink-100'">
+                {{ op.count }}
+            </span>
+        </button>
+        }
+    </div>
+    }
+
     <hr class="border-gray-100 my-0">
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-start">
 
         <div class="bg-gray-50/60 border border-gray-100 rounded-2xl p-3.5 flex flex-col gap-2.5">
             <div class="flex items-center justify-between">
@@ -143,6 +165,52 @@
                 }
             </div>
             } @else if(busquedaEstado().trim().length > 0 && !esSeleccionExactaEstado()) {
+            <p class="text-[10px] text-gray-400 italic text-center py-1 m-0">No se encontraron coincidencias</p>
+            }
+        </div>
+
+        <div class="bg-gray-50/60 border border-gray-100 rounded-2xl p-3.5 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+                    <i class="pi pi-box text-pink-500 text-xs"></i> Producto
+                </span>
+            </div>
+
+            <div class="relative w-full">
+                <p-iconfield class="w-full">
+                    <p-inputicon styleClass="pi pi-search text-gray-400 text-[11px]" />
+                    <input pInputText type="text" placeholder="Escribe para buscar producto..."
+                        class="w-full text-[11px] py-1.5 rounded-lg border-gray-200 focus:border-pink-300 bg-white pr-7"
+                        [value]="busquedaProducto()" (input)="onBuscarProducto($event)" />
+                </p-iconfield>
+
+                @if(busquedaProducto()) {
+                <button (click)="limpiarProducto()"
+                    class="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-pink-500 bg-transparent border-none cursor-pointer p-0">
+                    <i class="pi pi-times-circle text-xs"></i>
+                </button>
+                }
+            </div>
+
+            @if(productosFiltrados().length > 0) {
+            <div class="flex flex-col gap-1 max-h-36 overflow-y-auto pr-1">
+                @for(prod of productosFiltrados(); track prod.idProduct) {
+                <button
+                    class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-all w-full text-left cursor-pointer border-none"
+                    [ngClass]="productoSeleccionado() === prod.idProduct ? 'bg-pink-600 text-white font-bold' : 'bg-white text-gray-600 hover:bg-pink-50 hover:text-pink-500 font-medium border border-gray-100/80'"
+                    (click)="seleccionarProducto(prod)">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <i class="pi pi-tag text-[10px] shrink-0"></i>
+                        <span class="truncate text-[11px]">{{ prod.name }}</span>
+                    </div>
+                    <span class="text-[10px] px-2 py-0.5 rounded-md shrink-0 ml-1"
+                        [ngClass]="productoSeleccionado() === prod.idProduct ? 'bg-white/20 text-white' : 'bg-pink-50 text-pink-500'">
+                        {{ prod.count }}
+                    </span>
+                </button>
+                }
+            </div>
+            } @else if(busquedaProducto().trim().length > 0 && !esSeleccionExactaProducto()) {
             <p class="text-[10px] text-gray-400 italic text-center py-1 m-0">No se encontraron coincidencias</p>
             }
         </div>

@@ -77,18 +77,22 @@
 
     <section>
         <app-lot-kpi [totalLotes]="totalLotes()" [optimos]="optimos()" [porVencer]="porVencer()" [vencidos]="vencidos()"
-            [agotados]="agotados()" [valorAlmacen]="valorAlmacen()">
+            [agotados]="agotados()" [stockMinimo]="stockMinimo()" [valorAlmacen]="valorAlmacen()">
         </app-lot-kpi>
     </section>
 
     <section class="flex flex-col gap-5">
 
         <app-lot-sidebar class="w-full shrink-0" [proveedores]="proveedores()" [estados]="estados()"
+            [productos]="productosFiltro()" [consultasRapidas]="consultasRapidas()"
             [proveedorSeleccionado]="proveedorSeleccionado()" [estadoSeleccionado]="estadoSeleccionado()"
+            [productoSeleccionado]="productoSeleccionado()" [consultaRapidaSeleccionada]="consultaRapidaSeleccionada()"
             (proveedorChange)="onProveedorChange($event)" (estadoChange)="onEstadoChange($event)"
+            (productoChange)="onProductoChange($event)" (consultaRapidaChange)="onConsultaRapidaChange($event)"
             (searchChange)="onBusqueda($event)" />
 
-        <app-lot-table class="w-full min-w-0" [lotes]="filtrados()" [loading]="loading()" [error]="error()" />
+        <app-lot-table class="w-full min-w-0" [lotes]="filtrados()" [loading]="loading()" [error]="error()"
+            (onEdit)="onEditar($event)" />
 
     </section>
 
@@ -100,5 +104,8 @@
             <app-lot-status [lotes]="lotes()" [porVencer]="porVencer()" />
         </div>
     </section>
+
+    <app-lot-edit [visible]="showEditDialog()" [lote]="selectedLot()"
+        (visibleChange)="showEditDialog.set($event)" (guardado)="onLoteGuardado()" />
 
 </div>
