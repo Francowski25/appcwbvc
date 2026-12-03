@@ -95,3 +95,17 @@ export class MockExportService {
   generarPDFConPestana = vi.fn();
   exportarAExcel = vi.fn();
 }
+
+export class MockNotificationService {
+  notifications = signal<any[]>([]);
+  unreadCount = signal<number>(0);
+  expiringCount = signal<number>(0);
+  expiredCount = signal<number>(0);
+  lowStockCount = signal<number>(0);
+  loading = signal<boolean>(false);
+
+  isAdmin = vi.fn().mockReturnValue(true);
+  cargarResumenLogin = vi.fn().mockResolvedValue(undefined);
+  marcarComoLeida = vi.fn().mockResolvedValue(true);
+  marcarTodasLeidas = vi.fn().mockResolvedValue(true);
+}

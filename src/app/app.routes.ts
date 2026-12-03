@@ -28,6 +28,7 @@ import { ReportCustomers } from './features/pages/reports/report-customers/repor
 import { Warehouse } from './features/pages/inventory/warehouse/warehouse';
 import { HelpAdmin } from './features/pages/help/help-admin/help-admin';
 import { HelpSeller } from './features/pages/help/help-seller/help-seller';
+import { NotificationGetall } from './features/pages/notification/notification-getall/notification-getall';
 
 const authGuard: CanActivateFn = () => {
   const router = inject(Router);
@@ -106,6 +107,7 @@ export const routes: Routes = [
       { path: 'profile', component: Profile },
       { path: 'almacen', component: Warehouse },
       { path: 'alertas', component: CurrentStock },
+      { path: 'notificaciones', component: NotificationGetall, canActivate: [roleGuard(['administrador'])] },
       { path: 'ayuda', component: HelpAdmin }
     ]
   },

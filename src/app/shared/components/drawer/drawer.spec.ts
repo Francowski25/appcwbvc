@@ -1,20 +1,26 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { Drawer } from './drawer';
 import { LayoutService } from '../../../services/layout.service';
-import { MockLayoutService } from '../../utils/test-helpers';
+import { NotificationService } from '../../../services/notification.service';
+import { MockLayoutService, MockNotificationService } from '../../utils/test-helpers';
 import { vi } from 'vitest';
 
 describe('Drawer', () => {
   let component: Drawer;
   let mockLayoutService: MockLayoutService;
+  let mockNotificationService: MockNotificationService;
 
   beforeEach(async () => {
     mockLayoutService = new MockLayoutService();
+    mockNotificationService = new MockNotificationService();
 
     await TestBed.configureTestingModule({
       imports: [Drawer],
       providers: [
-        { provide: LayoutService, useValue: mockLayoutService }
+        provideRouter([]),
+        { provide: LayoutService, useValue: mockLayoutService },
+        { provide: NotificationService, useValue: mockNotificationService }
       ]
     }).compileComponents();
 

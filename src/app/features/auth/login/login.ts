@@ -62,6 +62,7 @@ export class Login {
       }
 
       this.authService.saveSession(response);
+      sessionStorage.removeItem('lot_expiring_toast_shown');
 
       const routes: Record<string, string> = {
         'administrador': '/admin',
