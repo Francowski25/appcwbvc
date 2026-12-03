@@ -54,11 +54,11 @@ export class ExportService {
             doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(11);
-            doc.text('BOLETA DE VENTA ELECTRÓNICA', 123, 18);
+            doc.text('COMPROBANTE INTERNO DE VENTA', 123, 18);
 
             doc.setTextColor(55, 65, 81);
             doc.setFontSize(10);
-            doc.text(`N°: ${data.idSale.substring(0, 8).toUpperCase()}`, 123, 24);
+            doc.text(`N°: ${data.idSale}`, 123, 24);
             doc.setFont('helvetica', 'normal');
             doc.text(`Fecha: ${new Date().toLocaleDateString()}`, 123, 29);
 
@@ -142,7 +142,7 @@ export class ExportService {
             doc.setFont('helvetica', 'italic');
             doc.setFontSize(8);
             doc.setTextColor(156, 163, 175);
-            doc.text('Representación impresa de la Boleta de Venta Electrónica.', 14, finalY + 30);
+            doc.text('Comprobante interno de la operación.', 14, finalY + 30);
             doc.text('Gracias por su preferencia.', 14, finalY + 34);
 
             const pdfBlob = doc.output('blob');

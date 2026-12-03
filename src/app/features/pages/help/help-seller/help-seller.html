@@ -1,10 +1,6 @@
-<div class=" mx-auto font-sans">
+<div class="work-view help-view">
     <!-- Encabezado -->
-    <div class="mb-8">
-        <h1 class="text-2xl font-bold text-gray-800">Centro de Ayuda</h1>
-        <p class="text-sm text-gray-500 mt-1">Encuentra guías rápidas sobre cómo usar el sistema de Botica Virgen de
-            Cocharcas y resuelve tus dudas más frecuentes.</p>
-    </div>
+    <header class="view-heading"><div><h1>Ayuda de mostrador</h1><p>Consulta las guías de ventas, clientes y disponibilidad.</p></div></header>
 
     <!-- Tarjetas de Canales de Soporte -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
@@ -33,9 +29,9 @@
                 <p class="text-xs text-gray-500 mb-4">Revisa los productos disponibles antes de registrar una
                     venta.</p>
             </div>
-            <a routerLink="/seller/products"
+            <a routerLink="/seller/inventory/current-stock"
                 class="text-sm font-semibold text-green-600 hover:text-green-700 inline-flex items-center gap-1 mt-auto">
-                Ver catálogo &rarr;
+                Ver existencias &rarr;
             </a>
         </div>
 
@@ -135,9 +131,9 @@
                         de productos</span>
                 </div>
                 <div class="mt-1.5 pl-1">
-                    <a routerLink="/seller/products"
+                    <a routerLink="/seller/inventory/current-stock"
                         class="text-xs font-semibold text-pink-600 hover:text-pink-700 inline-flex items-center gap-1">
-                        Ir a Catálogo de productos &rarr;
+                        Consultar existencias &rarr;
                     </a>
                 </div>
             </div>

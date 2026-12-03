@@ -1,11 +1,13 @@
 <p-toast />
 <p-confirmdialog />
 
-<div class="relative flex h-screen w-full bg-gray-50 overflow-hidden">
+<a href="#workspace-main" class="skip-content" (click)="$event.preventDefault(); mainContent.focus()">Saltar al contenido</a>
+
+<div class="workspace-shell relative flex w-full overflow-hidden">
     <app-sidebar />
     <div class="flex flex-col flex-1 w-full min-w-0 h-full overflow-hidden">
         <app-navbar class="w-full flex-shrink-0" />
-        <main class="flex-1 overflow-y-auto p-3 sm:p-4 lg:p-6 min-w-0">
+        <main #mainContent id="workspace-main" tabindex="-1" class="workspace-content flex-1 overflow-y-auto min-w-0">
             <router-outlet />
         </main>
     </div>

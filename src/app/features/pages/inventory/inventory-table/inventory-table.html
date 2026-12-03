@@ -1,5 +1,5 @@
 <div
-    class="bg-white rounded-2xl border border-slate-200 shadow-[0_4px_25px_-4px_rgba(236,72,153,0.08)] flex flex-col overflow-hidden">
+    class="data-panel bg-white rounded-2xl border border-slate-200 shadow-[0_4px_25px_-4px_rgba(236,72,153,0.08)] flex flex-col overflow-hidden">
 
     <!-- HEADER HEADER VIBRANTE -->
     <div
@@ -9,17 +9,16 @@
                 <i class="pi pi-exclamation-triangle text-base"></i>
             </div>
             <div>
-                <h2 class="text-sm font-black text-slate-900 tracking-tight">Productos en Alerta de Stock</h2>
+                <h2 class="text-sm font-black text-slate-900 tracking-tight">{{ alertsOnly() ? 'Productos para reponer' : 'Disponibilidad por producto' }}</h2>
                 <p class="text-[11px] text-pink-600 font-bold mt-0.5">
-                    {{ productos().length }} {{ productos().length === 1 ? 'producto requiere atención' : 'productos
-                    requieren atención' }}
+                    {{ productos().length }} {{ productos().length === 1 ? 'resultado' : 'resultados' }}
                 </p>
             </div>
         </div>
 
         <p-iconfield styleClass="w-full sm:w-72">
             <p-inputicon styleClass="pi pi-search text-pink-400 text-xs" />
-            <input pInputText type="text" placeholder="Buscar por nombre o SKU..."
+            <input pInputText type="text" aria-label="Buscar por nombre o código" placeholder="Nombre o código"
                 class="w-full text-xs !py-2 !pl-9 !pr-3 !rounded-xl !border-pink-200/80 focus:!border-pink-500 focus:!ring-2 focus:!ring-pink-200/50 transition-all !bg-white !font-medium"
                 (input)="onBusqueda($event)" />
         </p-iconfield>
@@ -38,7 +37,7 @@
     @else if (productos().length > 0) {
     <div
         class="p-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-3.5 bg-slate-50/50">
-        @for (product of productosPaginados(); track product.id) {
+        @for (product of productosPaginados(); track product.idProduct) {
         <div
             class="group relative bg-white border-2 border-slate-100 hover:border-pink-400 rounded-2xl p-4 shadow-sm hover:shadow-xl hover:shadow-pink-500/10 transition-all duration-300 flex flex-col justify-between">
 
@@ -57,12 +56,14 @@
                             <i class="pi pi-exclamation-circle text-rose-600 text-[11px]"></i>
                             <span>Agotado</span>
                         </span>
-                        } @else {
+                        } @else if (Number(product.totalStock) <= Number(product.stockMinimum)) {
                         <span
                             class="inline-flex items-center gap-1.5 text-[10px] font-black text-amber-900 bg-amber-300/90 border border-amber-400 px-2.5 py-0.5 rounded-full shadow-2xs">
                             <i class="pi pi-exclamation-triangle text-amber-950 text-[11px]"></i>
                             <span>Crítico</span>
                         </span>
+                        } @else {
+                        <span class="text-xs font-semibold text-teal-800">Disponible</span>
                         }
                     </div>
                 </div>
@@ -127,27 +128,14 @@
                     <div>
                         <span class="block text-[8px] font-black text-rose-400 uppercase tracking-wider">Déficit</span>
                         <span class="text-xs font-black text-rose-400">
-                            -{{ getDeficit(product) }} u.
+                            {{ getDeficit(product) }} u.
                         </span>
                     </div>
                 </div>
 
-                <!-- ACCIONES POTENTES -->
-                <div class="flex items-center gap-2">
-                    <button type="button" (click)="verLotes.emit(product)" pTooltip="Ver detalle de lotes"
-                        tooltipPosition="top"
-                        class="flex-1 cursor-pointer flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 font-extrabold text-xs transition-all active:scale-95 shadow-2xs">
-                        <i class="pi pi-eye text-xs text-slate-500"></i>
-                        <span>Lotes</span>
-                    </button>
-
-                    <button type="button" (click)="registrarIngreso.emit(product)" pTooltip="Registrar mercancía"
-                        tooltipPosition="top"
-                        class="flex-1 cursor-pointer flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-black text-xs shadow-md shadow-pink-500/25 transition-all active:scale-95">
-                        <i class="pi pi-plus-circle text-xs"></i>
-                        <span>Ingreso</span>
-                    </button>
-                </div>
+                @if (canManage()) {
+                  <a class="workspace-action" routerLink="/admin/inventory/lots" [queryParams]="{ producto: product.idProduct }">Ver lotes</a>
+                }
             </div>
 
         </div>
@@ -156,7 +144,7 @@
 
     <!-- PAGINADOR -->
     <div class="border-t border-slate-100 py-2.5 px-4 bg-white">
-        <p-paginator [rows]="filasPorPagina()" [totalRecords]="productos().length"
+        <p-paginator [first]="paginaActual() * filasPorPagina()" [rows]="filasPorPagina()" [totalRecords]="productos().length"
             [rowsPerPageOptions]="[10, 15, 20, 30, 50]" (onPageChange)="onPageChange($event)"
             styleClass="!bg-transparent !border-0 text-xs">
         </p-paginator>
@@ -170,9 +158,8 @@
             class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-3 shadow-md shadow-emerald-500/10 border border-emerald-200">
             <i class="pi pi-check-circle text-2xl"></i>
         </div>
-        <h3 class="text-sm font-black text-slate-900">¡Inventario 100% Saludable!</h3>
-        <p class="text-xs text-slate-400 font-medium mt-0.5">No hay productos agotados ni por debajo del stock mínimo.
-        </p>
+        <h3 class="text-sm font-black text-slate-900">Sin productos que mostrar</h3>
+        <p class="text-xs text-slate-400 font-medium mt-0.5">Revisa la búsqueda o los criterios de esta vista.</p>
     </div>
     }
 

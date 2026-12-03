@@ -2,6 +2,7 @@ import { Component, signal, HostListener, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs/operators';
+import { AuthService } from '../../../../services/auth.service';
 import { LayoutService } from '../../../../services/layout.service';
 
 @Component({
@@ -21,6 +22,7 @@ export class Sidebar {
   })();
 
   private router = inject(Router);
+  private auth = inject(AuthService);
   layout = inject(LayoutService);
 
   constructor() {
@@ -54,7 +56,6 @@ export class Sidebar {
   }
 
   logout() {
-    localStorage.removeItem('current_user');
-    this.router.navigate(['/']);
+    this.auth.logout();
   }
 }

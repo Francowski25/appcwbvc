@@ -1,0 +1,16 @@
+.roles-table {
+  overflow-x: auto;
+  background: var(--botica-surface);
+  border: 1px solid var(--botica-line);
+  border-radius: 1rem;
+}
+
+table { width: 100%; min-width: 40rem; border-collapse: collapse; }
+th, td { padding: .95rem 1.1rem; text-align: start; border-bottom: 1px solid var(--botica-line); }
+thead { background: var(--botica-canvas); }
+small { display: block; color: var(--botica-muted); font-weight: normal; }
+td { color: var(--botica-muted); font-size: .85rem; }
+.is-allowed { color: var(--botica-accent); font-weight: 650; }
+tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
+.roles-status { margin-block: 1rem; }
+.roles-status button { margin-inline-start: .6rem; color: var(--botica-accent); text-decoration: underline; }

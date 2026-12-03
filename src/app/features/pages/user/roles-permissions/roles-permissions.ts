@@ -1,105 +1,63 @@
-import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { TableModule } from 'primeng/table';
-import { CheckboxModule } from 'primeng/checkbox';
-import { ButtonModule } from 'primeng/button';
-import { InputTextModule } from 'primeng/inputtext';
-import { DialogModule } from 'primeng/dialog';
-import { TagModule } from 'primeng/tag';
+import { Component, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Api } from '../../../../api/api';
+import { apiErrorMessage } from '../../../../api/api-error';
+import { userGetall } from '../../../../api/functions';
 
 @Component({
   selector: 'app-roles-permisos',
-  standalone: true,
-  imports: [
-    FormsModule,
-    TableModule,
-    CheckboxModule,
-    ButtonModule,
-    InputTextModule,
-    DialogModule,
-    TagModule
-  ],
+  imports: [RouterLink],
   templateUrl: './roles-permissions.html',
   styleUrl: './roles-permissions.css',
 })
 export class RolesPermissions {
-  selectedRol: any = null;
+  private readonly api = inject(Api);
 
-  roles = [
-    { id: 1, nombre: 'Administrador', descripcion: 'Acceso total a todas las configuraciones, reportes, auditorías y gestión de personal.', usuariosCount: 2, estado: 'Activo' },
-    { id: 2, nombre: 'Vendedor', descripcion: 'Atención al cliente, emisión de comprobantes, control de turnos y consultas de stock rápido.', usuariosCount: 5, estado: 'Activo' },
-    { id: 3, nombre: 'Químico Farmacéutico', descripcion: 'Validación de recetas, control técnico de lotes, alertas de vencimiento y gestión regulatoria.', usuariosCount: 1, estado: 'Activo' }
+  readonly profiles = [
+    { id: 'administrador', name: 'Administrador' },
+    { id: 'vendedor', name: 'Vendedor' },
+    { id: 'quimico', name: 'Químico farmacéutico' },
   ];
-
-  permisosPorModulo = [
-    {
-      nombre: 'Productos',
-      permisos: [
-        { id: 'prod_lista', descripcion: 'Acceso a Lista de Productos', activo: false },
-        { id: 'prod_categ', descripcion: 'Gestionar Categorías', activo: false },
-        { id: 'prod_lab', descripcion: 'Gestionar Laboratorios', activo: false }
-      ]
-    },
-    {
-      nombre: 'Inventario',
-      permisos: [
-        { id: 'inv_stock', descripcion: 'Ver Stock Actual', activo: false },
-        { id: 'inv_lotes', descripcion: 'Control de Lotes', activo: false },
-        { id: 'inv_ingresos', descripcion: 'Registrar Ingresos', activo: false },
-        { id: 'inv_mov', descripcion: 'Ver Movimientos de Almacén', activo: false }
-      ]
-    },
-    {
-      nombre: 'Compras',
-      permisos: [
-        { id: 'comp_hist', descripcion: 'Ver Historial de Compras', activo: false },
-        { id: 'comp_prov', descripcion: 'Gestionar Proveedores', activo: false }
-      ]
-    },
-    {
-      nombre: 'Ventas',
-      permisos: [
-        { id: 'vent_nueva', descripcion: 'Efectuar Nueva Venta', activo: false },
-        { id: 'vent_hist', descripcion: 'Consultar Historial de Ventas', activo: false }
-      ]
-    },
-    {
-      nombre: 'Usuarios y Clientes',
-      permisos: [
-        { id: 'user_lista', descripcion: 'Administrar Personal del Sistema', activo: false },
-        { id: 'user_roles', descripcion: 'Modificar Roles y Permisos', activo: false },
-        { id: 'cli_lista', descripcion: 'Gestionar Padrón de Clientes', activo: false }
-      ]
-    },
-    {
-      nombre: 'Reportes y Operaciones',
-      permisos: [
-        { id: 'rep_financieros', descripcion: 'Ver Reportes Gerenciales (Ventas/Compras)', activo: false },
-        { id: 'op_vencer', descripcion: 'Alertas de Productos por Vencer', activo: false },
-        { id: 'op_alertas', descripcion: 'Alertas de Quiebre de Stock', activo: false }
-      ]
-    }
+  readonly permissions = [
+    { name: 'Consultar catálogo y stock', roles: ['administrador', 'vendedor', 'quimico'] },
+    { name: 'Gestionar usuarios, catálogos, compras y movimientos', roles: ['administrador'] },
+    { name: 'Consultar reportes y notificaciones', roles: ['administrador'] },
+    { name: 'Registrar ventas y gestionar clientes', roles: ['administrador', 'vendedor'] },
+    { name: 'Consultar todas las ventas', roles: ['administrador'] },
+    { name: 'Consultar las ventas propias', roles: ['administrador', 'vendedor'] },
+    { name: 'Editar el perfil propio', roles: ['administrador', 'vendedor', 'quimico'] },
   ];
+  readonly counts = signal<Partial<Record<string, number>>>({});
+  readonly loading = signal(false);
+  readonly error = signal('');
 
-  onRolSelect(event: any) {
-    const rol = this.selectedRol.nombre;
-    this.permisosPorModulo.forEach(m => {
-      m.permisos.forEach(p => {
-        if (rol === 'Administrador') {
-          p.activo = true;
-        } else if (rol === 'Vendedor') {
-          p.activo = p.id.startsWith('vent_') || p.id === 'inv_stock' || p.id === 'cli_lista';
-        } else if (rol === 'Químico Farmacéutico') {
-          p.activo = p.id.startsWith('prod_') || p.id.startsWith('inv_') || p.id.startsWith('op_');
+  ngOnInit(): void {
+    void this.load();
+  }
+
+  async load(): Promise<void> {
+    if (this.loading()) return;
+    this.loading.set(true);
+    this.error.set('');
+    try {
+      const response = await this.api.invoke$Response(userGetall);
+      const data = typeof response.body === 'string' ? JSON.parse(response.body) : response.body;
+      if (data?.type !== 'success' || !Array.isArray(data.listUsers)) {
+        this.error.set(data?.listMessage?.[0] ?? 'No se pudo cargar el personal.');
+        return;
+      }
+      const counts: Record<string, number> = {};
+      for (const user of data.listUsers) {
+        if (typeof user.role === 'string') {
+          const role = user.role.toLowerCase();
+          counts[role] = (counts[role] ?? 0) + 1;
         }
-      });
-    });
-  }
-
-  guardarPermiso(rolId: number, permisoId: string, value: boolean) {
-  }
-
-  getSeverity(estado: string): 'success' | 'danger' {
-    return estado === 'Activo' ? 'success' : 'danger';
+      }
+      this.counts.set(counts);
+    } catch (error: unknown) {
+      this.error.set(apiErrorMessage(error, 'No se pudo cargar el personal.'));
+    } finally {
+      this.loading.set(false);
+    }
   }
 }

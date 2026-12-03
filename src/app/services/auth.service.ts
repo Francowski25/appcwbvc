@@ -46,7 +46,11 @@ export class AuthService {
         const rawUser = localStorage.getItem('current_user');
         if (!rawUser) return null;
         try {
-            return JSON.parse(rawUser);
+            const { token, refreshToken, password, ...profile } = JSON.parse(rawUser);
+            if (token || refreshToken || password) {
+                localStorage.setItem('current_user', JSON.stringify(profile));
+            }
+            return profile;
         } catch {
             return null;
         }
@@ -59,9 +63,10 @@ export class AuthService {
         if (jwtToken) localStorage.setItem('auth_token', jwtToken);
         if (refreshToken) localStorage.setItem('refresh_token', refreshToken);
 
-        localStorage.setItem('current_user', JSON.stringify(userData));
+        const { token: access, refreshToken: renewal, password, ...profile } = userData;
+        localStorage.setItem('current_user', JSON.stringify(profile));
         sessionStorage.setItem('loggedIn', 'true');
-        this.currentUser.set(userData);
+        this.currentUser.set(profile as UserData);
         this.registerActivity();
         this.startSessionWatcher();
     }

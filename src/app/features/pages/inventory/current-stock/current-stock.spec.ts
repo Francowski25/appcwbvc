@@ -57,6 +57,7 @@ describe('CurrentStock', () => {
     component.ngOnInit();
     await new Promise(resolve => setTimeout(resolve, 100));
 
+    expect(component.filtradosAlerta().some(p => p.name === 'Product C')).toBe(true);
     component.busquedaTabla.set('Product A');
     expect(component.filtradosAlerta().length).toBe(1);
 

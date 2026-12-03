@@ -1,6 +1,7 @@
 import { Component, HostListener, signal, inject } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs/operators';
+import { AuthService } from '../../../../services/auth.service';
 import { LayoutService } from '../../../../services/layout.service';
 
 @Component({
@@ -21,7 +22,9 @@ export class Sidebar {
   })();
 
   private router = inject(Router);
+  private auth = inject(AuthService);
   layout = inject(LayoutService);
+  isPharmacy = () => this.auth.currentUser()?.role === 'quimico';
 
   constructor() {
     this.router.events
@@ -54,7 +57,6 @@ export class Sidebar {
   }
 
   logout() {
-    localStorage.removeItem('current_user');
-    this.router.navigate(['/']);
+    this.auth.logout();
   }
 }

@@ -1,4 +1,5 @@
-import { Component, OnInit, signal, computed, inject } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { Component, input, OnInit, signal, computed, inject } from '@angular/core';
 import { Api } from '../../../../api/api';
 import { LotKpi } from '../lot-kpi/lot-kpi';
 import { LotSidebar, Proveedor, EstadoLote, ProductoFiltro, ConsultaRapidaOption } from '../lot-sidebar/lot-sidebar';
@@ -26,6 +27,7 @@ import { DecimalPipe } from '@angular/common';
 export class LotGetall implements OnInit {
   private readonly api = inject(Api);
 
+  readonly embedded = input(false);
   lotes = signal<any[]>([]);
   quickFilteredLots = signal<any[] | null>(null);
   loading = signal<boolean>(true);
@@ -153,7 +155,11 @@ export class LotGetall implements OnInit {
       acc + (Number(l.currentStock) * Number(l.purchasePrice)), 0)
   );
 
+  private readonly route = inject(ActivatedRoute, { optional: true });
+
   ngOnInit(): void {
+    const productId = this.route?.snapshot.queryParamMap.get('producto');
+    if (productId) this.productoSeleccionado.set(productId);
     this.loadLotes();
   }
 

@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Sidebar } from './sidebar';
 import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
+import { Api } from '../../../../api/api';
 import { LayoutService } from '../../../../services/layout.service';
 import { MockLayoutService } from '../../../../shared/utils/test-helpers';
 import { Subject } from 'rxjs';
@@ -25,6 +26,7 @@ describe('Sidebar', () => {
     await TestBed.configureTestingModule({
       imports: [Sidebar],
       providers: [
+        { provide: Api, useValue: {} },
         { provide: LayoutService, useValue: mockLayoutService },
         { provide: Router, useValue: mockRouter },
         { provide: ActivatedRoute, useValue: { snapshot: { paramMap: new Map() } } }
@@ -72,10 +74,10 @@ describe('Sidebar', () => {
     expect(component.userMenuOpen()).toBe(false);
   });
 
-  it('should logout and navigate to root', () => {
+  it('clears the session and opens login', () => {
     component.logout();
     expect(localStorage.getItem('current_user')).toBeNull();
-    expect(mockRouter.navigate).toHaveBeenCalledWith(['/']);
+    expect(mockRouter.navigate).toHaveBeenCalledWith(['/login'], { queryParams: undefined });
   });
 
   it('should close sidebar layout on navigation end', () => {

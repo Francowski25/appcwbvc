@@ -5,6 +5,7 @@ import { MessageService, ConfirmationService } from 'primeng/api';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 
 import { Api } from '../../../../api/api';
+import { apiErrorMessage } from '../../../../api/api-error';
 import { userUpdatePassword, UserUpdatePassword$Params } from '../../../../api/functions';
 
 @Component({
@@ -123,6 +124,7 @@ export class PasswordSettings {
     const bodyParams: UserUpdatePassword$Params = {
       body: {
         idUser: userId,
+        currentPassword: this.passwordForm.get('currentPassword')?.value,
         password: this.passwordForm.get('newPassword')?.value
       }
     };
@@ -150,11 +152,11 @@ export class PasswordSettings {
           });
         }
       })
-      .catch(() => {
+      .catch((error: unknown) => {
         this.messageService.add({
           severity: 'error',
-          summary: 'Sin conexión',
-          detail: 'No se pudo conectar con el servidor.',
+          summary: 'Cambio de contraseña',
+          detail: apiErrorMessage(error, 'No se pudo cambiar la contraseña.'),
           life: 5000
         });
       })

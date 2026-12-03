@@ -53,6 +53,7 @@ describe('authInterceptor', () => {
   });
 
   it('should call logout on 401 response', () => {
+    mockAuthService.getToken.mockReturnValue('expired-token');
     httpClient.get('/api/test').subscribe({
       next: () => {},
       error: (err) => {
@@ -66,7 +67,8 @@ describe('authInterceptor', () => {
     expect(mockAuthService.logout).toHaveBeenCalled();
   });
 
-  it('should call logout on 403 response', () => {
+  it('preserves the session on a 403 response', () => {
+    mockAuthService.getToken.mockReturnValue('valid-token');
     httpClient.get('/api/test').subscribe({
       next: () => {},
       error: (err) => {
@@ -77,6 +79,6 @@ describe('authInterceptor', () => {
     const req = httpMock.expectOne('/api/test');
     req.flush('Forbidden', { status: 403, statusText: 'Forbidden' });
 
-    expect(mockAuthService.logout).toHaveBeenCalled();
+    expect(mockAuthService.logout).not.toHaveBeenCalled();
   });
 });

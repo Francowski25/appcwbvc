@@ -1,8 +1,8 @@
-<div class="p-3 sm:p-4 lg:p-6 flex flex-col gap-6">
+<div class="work-view report-view">
 
     <!-- HEADER -->
     <div
-        class="bg-white rounded-2xl border border-pink-100 shadow-sm p-6 flex items-center justify-between flex-wrap gap-4">
+        class="report-heading">
         <div>
             <h1 class="text-xl font-extrabold text-gray-900 flex items-center gap-3 m-0">
                 <span class="p-2 bg-pink-50 text-pink-600 rounded-xl">
@@ -20,7 +20,7 @@
     </div>
 
     @if (error()) {
-    <div class="p-3 bg-red-50 border border-red-100 rounded-xl text-red-600 text-xs flex items-center gap-2">
+    <div role="alert" class="p-3 bg-red-50 border border-red-100 rounded-xl text-red-600 text-xs flex items-center gap-2">
         <i class="pi pi-exclamation-circle"></i> {{ error() }}
     </div>
     }

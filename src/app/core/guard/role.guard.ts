@@ -31,6 +31,8 @@ export const roleGuard = (allowedRoles: string[]): CanActivateFn => {
 
     if (userRole === 'vendedor') {
       router.navigate(['/seller']);
+    } else if (userRole === 'quimico') {
+      router.navigate(['/seller/inventory/current-stock']);
     } else if (userRole === 'administrador') {
       router.navigate(['/admin']);
     } else {

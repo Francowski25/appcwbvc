@@ -117,7 +117,9 @@ describe('AuthService', () => {
     const result = await service.login('juan@test.com', 'password');
     expect(result.ok).toBe(true);
     expect(result.message).toBe('Bienvenido');
-    expect(service.currentUser()).toEqual(successBody);
+    expect(service.currentUser()).toMatchObject({ email: successBody.email, role: successBody.role });
+    expect(service.currentUser()).not.toHaveProperty('token');
+    expect(service.getToken()).toBe('jwt-ok');
   });
 
   it('should return error when login fails', async () => {

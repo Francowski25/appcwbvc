@@ -7,6 +7,7 @@ import { MessageService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
 import { ExportPDFData, ExportService } from '../../../../services/export.service';
 import { environment } from '../../../../environments/environments';
+import { apiErrorMessage } from '../../../../api/api-error';
 import { debounceTime, distinctUntilChanged, filter, switchMap, catchError } from 'rxjs/operators';
 import { of, Subject } from 'rxjs';
 
@@ -267,7 +268,13 @@ export class SalesNew implements OnInit {
       const raw: any = await this.api.invoke$Response(lotByproduct, { idProduct: producto.idProduct });
       const data = typeof raw.body === 'string' ? JSON.parse(raw.body) : raw.body;
       const lotes = data.type === 'success' ? (data.listLots ?? []) : [];
-      const primerLote = lotes.find((l: any) => Number(l.currentStock) > 0);
+      const hoyLima = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Lima' }).format(new Date());
+      const vigentes = lotes.filter((lot: any) =>
+        Number(lot.currentStock) > 0 && (!lot.expirationDate || lot.expirationDate >= hoyLima)
+      ).sort((left: any, right: any) =>
+        (left.expirationDate ?? '').localeCompare(right.expirationDate ?? '')
+      );
+      const primerLote = vigentes[0];
 
       if (!primerLote) {
         this.messageService.add({
@@ -289,7 +296,7 @@ export class SalesNew implements OnInit {
         quantity: 1,
         unitPrice: Number(producto.priceSale),
         subtotal: Number(producto.priceSale),
-        lotes,
+        lotes: vigentes,
       }]);
       this.busquedaProducto.set('');
       this.showProductSearch.set(false);
@@ -427,7 +434,7 @@ export class SalesNew implements OnInit {
           <body>
             <div class="container">
               <div class="loader" style="margin: 0 auto 15px auto;"></div>
-              <p>Generando su boleta electrónica de venta, por favor espere...</p>
+              <p>Preparando el comprobante de la venta…</p>
             </div>
           </body>
         </html>
@@ -461,12 +468,11 @@ export class SalesNew implements OnInit {
       const raw: any = await this.api.invoke$Response(saleInsert, payload);
       data = typeof raw.body === 'string' ? JSON.parse(raw.body) : raw.body;
     } catch (httpError) {
-      console.error('Error de red:', httpError);
       if (nuevaPestana) nuevaPestana.close();
       this.messageService.add({
         severity: 'error',
-        summary: 'Sin conexión',
-        detail: 'No se pudo establecer conexión con el servidor.',
+        summary: 'Error en registro',
+        detail: apiErrorMessage(httpError, 'No se pudo registrar la venta.'),
         life: 5000
       });
       this.loading.set(false);
@@ -492,7 +498,7 @@ export class SalesNew implements OnInit {
       life: 4000
     });
 
-    const idNuevaVenta = data?.idSale || 'VENTA_TEMP';
+    const idNuevaVenta = data?.saleNumber ?? data?.idSale ?? '';
 
     const exportData: ExportPDFData = {
       idSale: idNuevaVenta,

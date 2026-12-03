@@ -1,6 +1,8 @@
+import { ActivatedRoute } from '@angular/router';
 import { Component, inject, OnInit, signal, computed } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { Api } from '../../../../api/api';
+import { apiErrorMessage } from '../../../../api/api-error';
 import {
   movementDetail,
   kardexProduct,
@@ -66,7 +68,10 @@ export class Movements implements OnInit {
     return this.movimientos().reduce((acc, m) => acc + Number(m.costoTotal ?? m.cost ?? m.monto ?? 0), 0);
   });
 
+  private readonly route = inject(ActivatedRoute, { optional: true });
+
   ngOnInit(): void {
+    if (this.route?.snapshot.queryParamMap.get('nuevo') === '1') this.abrirModalCrearMovimiento();
     this.initialization();
   }
 
@@ -99,19 +104,20 @@ export class Movements implements OnInit {
    * Registro de un nuevo movimiento usando Api.invoke$Response
    */
   crearMovimientoBackend(paramsBody: MovementCreate$Params['body']): void {
+    if (this.guardandoMovimiento()) return;
     this.guardandoMovimiento.set(true);
 
     this.api.invoke$Response(movementCreate, { body: paramsBody }).then((raw: any) => {
       const res = typeof raw.body === 'string' ? JSON.parse(raw.body) : raw.body;
 
-      if (res?.type === 'success' || raw.status === 200 || raw.status === 201) {
+      if (res?.type === 'success' || (!res && (raw.status === 200 || raw.status === 201))) {
         this.mostrarCrearMovimiento.set(false);
+        this.initialization();
       } else {
         alert(res?.listMessage?.[0] ?? 'No se pudo registrar el movimiento.');
       }
     }).catch((err) => {
-      console.error('❌ Error al crear movimiento:', err);
-      alert('Error al conectar con el servidor.');
+      alert(apiErrorMessage(err, 'No se pudo registrar el movimiento.'));
     }).finally(() => {
       this.guardandoMovimiento.set(false);
     });

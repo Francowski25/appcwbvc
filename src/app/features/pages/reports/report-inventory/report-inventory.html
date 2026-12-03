@@ -1,8 +1,8 @@
-<div class="p-3 sm:p-4 lg:p-6 flex flex-col gap-6">
+<div class="work-view report-view">
 
     <!-- HEADER -->
     <div
-        class="bg-white rounded-2xl border border-pink-100 shadow-sm p-6 flex items-center justify-between flex-wrap gap-4">
+        class="report-heading">
         <div>
             <h1 class="text-xl font-extrabold text-gray-900 flex items-center gap-3 m-0">
                 <span class="p-2 bg-pink-50 text-pink-600 rounded-xl">
@@ -16,13 +16,13 @@
         <div class="flex items-center gap-3 flex-wrap">
             <div class="flex items-center gap-2">
                 <div class="flex flex-col gap-1">
-                    <label class="text-[10px] font-bold text-slate-400 uppercase">Desde</label>
-                    <input type="date" [value]="from()" (change)="from.set($any($event.target).value)"
+                    <label for="report-Desde" class="text-[10px] font-bold text-slate-400 uppercase">Desde</label>
+                    <input id="report-Desde" type="date" [value]="from()" (change)="from.set($any($event.target).value)"
                         class="text-xs border border-gray-200 rounded-xl px-3 py-2 outline-none focus:border-pink-300 cursor-pointer" />
                 </div>
                 <div class="flex flex-col gap-1">
-                    <label class="text-[10px] font-bold text-slate-400 uppercase">Hasta</label>
-                    <input type="date" [value]="to()" (change)="to.set($any($event.target).value)"
+                    <label for="report-Hasta" class="text-[10px] font-bold text-slate-400 uppercase">Hasta</label>
+                    <input id="report-Hasta" type="date" [value]="to()" (change)="to.set($any($event.target).value)"
                         class="text-xs border border-gray-200 rounded-xl px-3 py-2 outline-none focus:border-pink-300 cursor-pointer" />
                 </div>
             </div>
@@ -41,7 +41,7 @@
     </div>
 
     @if (error()) {
-    <div class="p-3 bg-red-50 border border-red-100 rounded-xl text-red-600 text-xs flex items-center gap-2">
+    <div role="alert" class="p-3 bg-red-50 border border-red-100 rounded-xl text-red-600 text-xs flex items-center gap-2">
         <i class="pi pi-exclamation-circle"></i> {{ error() }}
     </div>
     }

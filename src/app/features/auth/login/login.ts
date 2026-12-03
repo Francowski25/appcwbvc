@@ -1,11 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 import { ButtonModule } from 'primeng/button';
-import { CheckboxModule } from 'primeng/checkbox';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputIconModule } from 'primeng/inputicon';
 import { InputTextModule } from 'primeng/inputtext';
 import { MessageModule } from 'primeng/message';
 import { PasswordModule } from 'primeng/password';
@@ -18,12 +15,8 @@ import { AuthService } from '../../../services/auth.service';
   selector: 'app-login',
   standalone: true,
   imports: [
-    RouterLink,
     FormsModule,
     ButtonModule,
-    CheckboxModule,
-    IconFieldModule,
-    InputIconModule,
     InputTextModule,
     MessageModule,
     PasswordModule,
@@ -38,19 +31,18 @@ export class Login {
 
   email = signal('');
   passwd = signal('');
-  remember = signal(false);
   loading = signal(false);
   error = signal('');
 
   async onSubmit(): Promise<void> {
-    if (!this.email() || !this.passwd()) return;
+    if (!this.email().trim() || !this.passwd() || this.loading()) return;
 
     this.loading.set(true);
     this.error.set('');
 
     try {
       const params: Auth$Params = {
-        body: { email: this.email(), password: this.passwd() }
+        body: { email: this.email().trim(), password: this.passwd() }
       };
 
       const raw = await this.api.invoke$Response(auth, params);

@@ -1,3 +1,4 @@
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Component, OnInit, signal, computed, inject } from '@angular/core';
 import { Api } from '../../../../api/api';
 import { productGetall } from '../../../../api/functions';
@@ -10,6 +11,7 @@ import { InventoryTable } from '../inventory-table/inventory-table';
   selector: 'app-current-stock',
   standalone: true,
   imports: [
+    RouterLink,
     ChartModule,
     ProgressBarModule,
     InventoryKpi,
@@ -20,6 +22,10 @@ import { InventoryTable } from '../inventory-table/inventory-table';
 })
 export class CurrentStock implements OnInit {
   private readonly api = inject(Api);
+
+  private readonly route = inject(ActivatedRoute, { optional: true });
+  readonly alertsOnly = this.route?.snapshot.routeConfig?.path === 'alertas';
+  readonly canManage = this.route?.snapshot.pathFromRoot.some(node => node.routeConfig?.path === 'admin') ?? false;
 
   productos = signal<any[]>([]);
   loading = signal<boolean>(true);
@@ -65,7 +71,7 @@ export class CurrentStock implements OnInit {
       .slice(0, 5)
       .map(p => ({
         ...p,
-        porcentaje: Math.round((Number(p.totalStock) / Number(p.stockMinimum)) * 100)
+        porcentaje: Number(p.stockMinimum) > 0 ? Math.round(Number(p.totalStock) / Number(p.stockMinimum) * 100) : 0
       }));
   });
 
@@ -77,8 +83,9 @@ export class CurrentStock implements OnInit {
 
   filtradosAlerta = computed(() => {
     const q = this.busquedaTabla().toLowerCase().trim();
-    if (!q) return this.enAlerta();
-    return this.enAlerta().filter(p => p.name?.toLowerCase().includes(q));
+    const rows = this.alertsOnly ? this.enAlerta() : this.productos();
+    if (!q) return rows;
+    return rows.filter(p => p.name?.toLowerCase().includes(q) || p.barcode?.toLowerCase().includes(q));
   });
 
   barChartData = computed(() => ({
@@ -109,11 +116,6 @@ export class CurrentStock implements OnInit {
     this.busquedaTabla.set((event.target as HTMLInputElement).value);
   }
 
-  onVerLotes(product: any): void {
-  }
-
-  onRegistrarIngreso(product: any): void {
-  }
   protected readonly Number = Number;
   private loadProducts(): void {
     this.loading.set(true);

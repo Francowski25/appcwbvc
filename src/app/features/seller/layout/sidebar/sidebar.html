@@ -4,7 +4,7 @@
 }
 
 <aside
-    class="fixed inset-y-0 left-0 z-50 flex flex-col h-screen bg-slate-950 border-r border-slate-800/80 text-slate-300 transition-all duration-300 overflow-hidden -translate-x-full lg:static lg:z-auto lg:translate-x-0"
+    class="workspace-nav fixed inset-y-0 left-0 z-50 flex flex-col border-r border-slate-800/80 text-slate-300 transition-all duration-300 overflow-hidden -translate-x-full lg:static lg:z-auto lg:translate-x-0"
     [class.translate-x-0]="layout.sidebarOpen()" [class.w-72]="!collapsed()" [class.w-16]="collapsed()"
     [class.max-lg:w-72]="true">
 
@@ -29,20 +29,20 @@
                 </div>
 
                 @if (!collapsed()) {
-                <button (click)="toggle()"
+                <button (click)="toggle()" type="button" aria-label="Cambiar tamaño del menú"
                     class="hidden lg:flex w-7 h-7 items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors border border-white/10">
                     <i class="pi pi-angle-left"></i>
                 </button>
                 }
 
-                <button (click)="layout.close()"
+                <button type="button" aria-label="Cerrar menú" (click)="layout.close()"
                     class="lg:hidden w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors border border-white/10">
                     <i class="pi pi-times"></i>
                 </button>
             </div>
 
             @if (collapsed()) {
-            <button (click)="toggle()"
+            <button (click)="toggle()" type="button" aria-label="Cambiar tamaño del menú"
                 class="hidden lg:flex mt-3 items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors border border-white/10 py-1">
                 <i class="pi pi-angle-right"></i>
             </button>
@@ -51,8 +51,10 @@
 
         <div class="flex-1 overflow-y-auto pr-1 py-3 custom-scrollbar">
 
+            @if (!isPharmacy()) {
             <nav class="px-2 flex flex-col gap-0.5 mb-2">
                 <a routerLink="/seller/dashboard" (click)="layout.close()"
+                    ariaCurrentWhenActive="page" aria-label="Dashboard"
                     routerLinkActive="bg-pink-500/15 text-pink-300 font-semibold border-r-2 border-pink-500"
                     class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-colors text-sm"
                     [class.lg:justify-center]="collapsed()">
@@ -67,6 +69,7 @@
             <nav class="px-2 flex flex-col gap-0.5 mb-2">
 
                 <a routerLink="/seller/sales/new" (click)="layout.close()"
+                    ariaCurrentWhenActive="page" aria-label="Nueva Venta"
                     routerLinkActive="bg-pink-500/15 text-pink-300 font-semibold border-r-2 border-pink-500"
                     class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-colors text-sm"
                     [class.lg:justify-center]="collapsed()">
@@ -75,6 +78,7 @@
                 </a>
 
                 <a routerLink="/seller/sales/history" (click)="layout.close()"
+                    ariaCurrentWhenActive="page" aria-label="Historial de ventas"
                     routerLinkActive="bg-pink-500/15 text-pink-300 font-semibold border-r-2 border-pink-500"
                     class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-colors text-sm"
                     [class.lg:justify-center]="collapsed()">
@@ -83,6 +87,7 @@
                 </a>
 
                 <a routerLink="/seller/customers" (click)="layout.close()"
+                    ariaCurrentWhenActive="page" aria-label="Clientes"
                     routerLinkActive="bg-pink-500/15 text-pink-300 font-semibold border-r-2 border-pink-500"
                     class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-colors text-sm"
                     [class.lg:justify-center]="collapsed()">
@@ -91,13 +96,15 @@
                 </a>
 
             </nav>
+            }
 
             <p class="px-4 py-1 text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-2"
-                [class.lg:hidden]="collapsed()">Consultas</p>
+                [class.lg:hidden]="collapsed()">Inventario</p>
 
             <nav class="px-2 flex flex-col gap-0.5 mb-2">
                 <!---
                 <a routerLink="/seller/products" (click)="layout.close()"
+                    ariaCurrentWhenActive="page" aria-label="Catálogo de productos"
                     routerLinkActive="bg-pink-500/15 text-pink-300 font-semibold border-r-2 border-pink-500"
                     class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-colors text-sm"
                     [class.lg:justify-center]="collapsed()">
@@ -107,11 +114,12 @@
                 -->
 
                 <a routerLink="/seller/inventory/current-stock" (click)="layout.close()"
+                    ariaCurrentWhenActive="page" aria-label="Existencias y alertas"
                     routerLinkActive="bg-pink-500/15 text-pink-300 font-semibold border-r-2 border-pink-500"
                     class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-colors text-sm"
                     [class.lg:justify-center]="collapsed()">
                     <i class="pi pi-exclamation-triangle text-base flex-shrink-0"></i>
-                    <span [class.lg:hidden]="collapsed()">Alertas de stock</span>
+                    <span [class.lg:hidden]="collapsed()">Existencias y alertas</span>
                 </a>
 
             </nav>
@@ -121,7 +129,8 @@
         <div class="border-t border-white/10 p-3 flex-shrink-0 bg-slate-950/60 backdrop-blur-md">
 
             <a routerLink="/seller/help" (click)="layout.close()"
-                routerLinkActive="bg-pink-500/15 text-pink-300 font-semibold border-r-2 border-pink-500"
+                ariaCurrentWhenActive="page" aria-label="Ayuda"
+                    routerLinkActive="bg-pink-500/15 text-pink-300 font-semibold border-r-2 border-pink-500"
                 class="flex items-center gap-3 px-2 py-2 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-colors text-sm font-medium"
                 [class.lg:justify-center]="collapsed()">
                 <i class="pi pi-question-circle text-base flex-shrink-0"></i>

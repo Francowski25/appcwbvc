@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router';
 import { Component, computed, input, output, signal } from '@angular/core';
 import { TableModule } from 'primeng/table';
 import { ButtonModule } from 'primeng/button';
@@ -12,6 +13,7 @@ import { PaginatorModule } from 'primeng/paginator';
   selector: 'app-inventory-table',
   standalone: true,
   imports: [
+    RouterLink,
     TableModule,
     ButtonModule,
     InputTextModule,
@@ -29,8 +31,8 @@ export class InventoryTable {
   loading = input<boolean>(false);
 
   busqueda = output<string>();
-  verLotes = output<any>();
-  registrarIngreso = output<any>();
+  canManage = input(false);
+  alertsOnly = input(false);
 
   protected readonly Number = Number;
 
