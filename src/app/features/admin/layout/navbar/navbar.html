@@ -19,7 +19,12 @@
     <button type="button" aria-label="Notificaciones" (click)="layout.toggleDrawer('notifications')"
       class="w-9 h-9 flex-shrink-0 relative flex items-center justify-center rounded-lg text-slate-300 hover:text-white hover:bg-white/10 lg:text-gray-500 lg:hover:text-gray-700 lg:hover:bg-gray-100 transition-colors">
       <i class="pi pi-bell text-lg"></i>
-      <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
+      @if (notificationService.unreadCount() > 0) {
+      <span
+        class="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 bg-rose-500 text-white text-[9px] font-black rounded-full flex items-center justify-center shadow-xs">
+        {{ notificationService.unreadCount() > 99 ? '99+' : notificationService.unreadCount() }}
+      </span>
+      }
     </button>
 
     <button type="button" aria-label="Configuración" (click)="layout.toggleDrawer('settings')"

@@ -1,0 +1,77 @@
+<aside class="w-full bg-white p-4 sm:p-5 rounded-2xl border border-pink-100/70 shadow-sm flex flex-col gap-4">
+
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+            <h3 class="text-sm font-bold text-gray-700 flex items-center gap-2 m-0">
+                <i class="pi pi-sliders-h text-pink-500"></i> Filtros del Historial
+            </h3>
+            <p class="text-[11px] text-gray-400 mt-0.5 m-0">Filtra alertas por tipo, lectura, texto y rango de fechas (America/Lima).</p>
+        </div>
+
+        @if (hasFilters()) {
+        <button type="button" (click)="limpiarTodo()"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-gray-500 bg-gray-100 hover:bg-rose-50 hover:text-rose-600 transition-all border-none cursor-pointer self-start sm:self-auto">
+            <i class="pi pi-filter-slash text-[11px]"></i>
+            <span>Limpiar todo</span>
+        </button>
+        }
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+        @for (t of typeOptions; track t.key) {
+        <button type="button" (click)="onTypeSelect(t.key)" [disabled]="loading()"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border"
+            [ngClass]="type() === t.key
+              ? 'bg-pink-600 text-white border-pink-600 shadow-xs'
+              : 'bg-gray-50 text-slate-600 border-gray-200 hover:bg-pink-50 hover:text-pink-600'">
+            {{ t.label }}
+        </button>
+        }
+
+        <span class="hidden sm:inline-block h-5 w-px bg-gray-200 mx-1"></span>
+
+        @for (r of readOptions; track r.key) {
+        <button type="button" (click)="onReadSelect(r.key)" [disabled]="loading()"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border"
+            [ngClass]="readState() === r.key
+              ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
+              : 'bg-white text-slate-600 border-gray-200 hover:bg-slate-50'">
+            {{ r.label }}
+        </button>
+        }
+    </div>
+
+    <hr class="border-gray-100 my-0">
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+        <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Buscar</label>
+            <p-iconfield class="w-full">
+                <p-inputicon styleClass="pi pi-search text-gray-400 text-xs" />
+                <input pInputText type="text" placeholder="Lote, producto o mensaje..."
+                    class="w-full text-xs py-2 rounded-xl border-gray-200 focus:border-pink-300 bg-white"
+                    [value]="query()" (input)="onQueryInput($event)" />
+            </p-iconfield>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Desde (Lima)</label>
+            <input type="date" [ngModel]="dateFrom()" (ngModelChange)="dateFrom.set($event); onDateChange()"
+                class="w-full text-xs py-2 px-3 rounded-xl border border-gray-200 focus:border-pink-300 focus:outline-none bg-white text-slate-700" />
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Hasta (Lima)</label>
+            <input type="date" [ngModel]="dateTo()" (ngModelChange)="dateTo.set($event); onDateChange()"
+                class="w-full text-xs py-2 px-3 rounded-xl border border-gray-200 focus:border-pink-300 focus:outline-none bg-white text-slate-700" />
+        </div>
+    </div>
+
+    @if (dateError()) {
+    <div class="bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl px-4 py-2.5 flex items-center gap-2">
+        <i class="pi pi-exclamation-circle text-rose-500"></i>
+        <span>{{ dateError() }}</span>
+    </div>
+    }
+
+</aside>

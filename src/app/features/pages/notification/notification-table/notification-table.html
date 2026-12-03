@@ -1,0 +1,126 @@
+<div class="bg-white rounded-2xl border border-slate-200 shadow-[0_4px_25px_-4px_rgba(236,72,153,0.08)] flex flex-col overflow-hidden">
+
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 bg-gradient-to-r from-pink-50/80 via-white to-rose-50/50 border-b border-pink-100/60">
+        <div class="flex items-center gap-3">
+            <div class="bg-pink-500 text-white p-2.5 rounded-xl shadow-md shadow-pink-500/25">
+                <i class="pi pi-bell text-base"></i>
+            </div>
+            <div>
+                <h2 class="text-sm font-black text-slate-900 tracking-tight">Historial de Notificaciones</h2>
+                <p class="text-[11px] text-pink-600 font-bold mt-0.5">
+                    {{ notifications().length }} {{ notifications().length === 1 ? 'registro encontrado' : 'registros encontrados' }}
+                </p>
+            </div>
+        </div>
+
+        @if (unreadCount() > 0) {
+        <button type="button" (click)="onMarkAllRead.emit()"
+            class="flex items-center justify-center gap-2 rounded-xl bg-slate-900 hover:bg-slate-800 px-4 py-2 text-xs font-black text-white shadow-sm transition-all cursor-pointer border-none">
+            <i class="pi pi-check-square text-xs"></i>
+            <span>Marcar todas como leídas</span>
+        </button>
+        }
+    </div>
+
+    @if (error()) {
+    <div class="mx-5 mt-4 p-4 bg-rose-50 border border-rose-200 rounded-2xl text-rose-700 text-xs flex items-start gap-3">
+        <i class="pi pi-exclamation-circle text-base text-rose-600 mt-0.5"></i>
+        <div class="flex-1">
+            <p class="font-black text-rose-800">Ha ocurrido un error</p>
+            <p class="text-rose-600/90 font-medium mt-0.5">{{ error() }}</p>
+        </div>
+    </div>
+    }
+
+    @if (loading()) {
+    <div class="p-5 space-y-3">
+        @for (i of [1, 2, 3, 4]; track i) {
+        <div class="h-20 rounded-2xl bg-slate-100 animate-pulse border border-slate-200/60"></div>
+        }
+    </div>
+    } @else if (notifications().length > 0) {
+    <div class="p-5 space-y-3 bg-slate-50/50">
+        @for (n of paginadas(); track n.idNotification) {
+        @let badge = getTypeBadge(n.type);
+        <div class="bg-white rounded-2xl border-2 p-4 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            [ngClass]="n.isRead ? 'border-slate-100 opacity-80' : 'border-pink-200 shadow-sm'">
+
+            <div class="flex items-start gap-3.5 min-w-0 flex-1">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border"
+                    [ngClass]="badge.style">
+                    <i [class]="badge.icon" class="text-base"></i>
+                </div>
+
+                <div class="min-w-0 flex-1 space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-black text-slate-900">{{ n.title }}</span>
+                        <span class="inline-flex items-center gap-1 text-[10px] font-bold border px-2 py-0.5 rounded-full"
+                            [ngClass]="badge.style">
+                            {{ badge.label }}
+                        </span>
+                        @if (!n.isRead) {
+                        <span class="inline-flex items-center gap-1 text-[10px] font-bold bg-rose-500 text-white px-2 py-0.5 rounded-full">
+                            Nueva
+                        </span>
+                        } @else {
+                        <span class="inline-flex items-center gap-1 text-[10px] font-semibold bg-slate-100 text-slate-500 px-2 py-0.5 rounded-full">
+                            Leída
+                        </span>
+                        }
+                    </div>
+
+                    <p class="text-xs text-slate-600 leading-relaxed">{{ n.message }}</p>
+
+                    <div class="flex flex-wrap items-center gap-2 pt-0.5 text-[10px] text-slate-500">
+                        <span class="inline-flex items-center gap-1 bg-slate-100 px-2 py-0.5 rounded-md">
+                            <i class="pi pi-calendar text-[9px]"></i>
+                            Fecha: {{ formatIsoDate(n.referenceDate) }}
+                        </span>
+                        @if (n.lotCode && n.lotCode !== '—') {
+                        <span class="inline-flex items-center gap-1 bg-pink-50 text-pink-700 px-2 py-0.5 rounded-md border border-pink-100 font-semibold">
+                            Lote: {{ n.lotCode }}
+                        </span>
+                        }
+                        @if (n.expirationDate) {
+                        <span class="inline-flex items-center gap-1 bg-amber-50 text-amber-700 px-2 py-0.5 rounded-md border border-amber-100 font-semibold">
+                            Vence: {{ formatIsoDate(n.expirationDate) }}
+                        </span>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="shrink-0 flex items-center justify-end">
+                @if (!n.isRead) {
+                <button type="button" (click)="onMarkRead.emit(n)"
+                    class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-pink-500 hover:bg-pink-600 text-white text-xs font-bold shadow-xs transition-all cursor-pointer border-none">
+                    <i class="pi pi-check text-xs"></i>
+                    <span>Marcar leída</span>
+                </button>
+                }
+            </div>
+        </div>
+        }
+    </div>
+
+    <div class="border-t border-slate-100 py-2 px-4 sm:px-5 bg-white flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span class="text-xs text-slate-400 font-medium text-center sm:text-left">
+            Mostrando <strong class="text-slate-700 font-bold">{{ primerRegistro() }}</strong> - <strong
+                class="text-slate-700 font-bold">{{ ultimoRegistro() }}</strong> de <strong
+                class="text-slate-700 font-bold">{{ notifications().length }}</strong> registros
+        </span>
+        <p-paginator [rows]="filasPorPagina()" [totalRecords]="notifications().length" (onPageChange)="onPageChange($event)"
+            styleClass="!bg-transparent !border-0 text-xs">
+        </p-paginator>
+    </div>
+    } @else {
+    <div class="flex flex-col items-center justify-center py-16 bg-white text-center">
+        <div class="w-14 h-14 rounded-2xl bg-pink-50 text-pink-500 flex items-center justify-center mb-3 shadow-md shadow-pink-500/10 border border-pink-100">
+            <i class="pi pi-bell-slash text-2xl"></i>
+        </div>
+        <h3 class="text-sm font-black text-slate-900">Sin notificaciones</h3>
+        <p class="text-xs text-slate-400 font-medium mt-0.5">No hay alertas que coincidan con los filtros aplicados.</p>
+    </div>
+    }
+
+</div>
