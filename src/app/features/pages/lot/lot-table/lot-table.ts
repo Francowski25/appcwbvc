@@ -1,4 +1,4 @@
-import { Component, input, signal, computed } from '@angular/core';
+import { Component, input, output, signal, computed } from '@angular/core';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { PaginatorModule } from 'primeng/paginator';
 
@@ -16,6 +16,8 @@ export class LotTable {
   lotes = input.required<any[]>();
   loading = input<boolean>(false);
   error = input<string>('');
+
+  onEdit = output<any>();
 
   paginaActual = signal<number>(0);
   filasPorPagina = signal<number>(10);
@@ -70,5 +72,29 @@ export class LotTable {
       badge: 'bg-slate-100 text-slate-600 border-slate-200',
       icon: 'pi pi-info-circle text-slate-400'
     };
+  }
+
+  formatIsoDate(dateStr?: string | null): string {
+    if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+      return dateStr || 'No registrada';
+    }
+    const [y, m, d] = dateStr.split('-');
+    return `${d}/${m}/${y}`;
+  }
+
+  getDaysLabel(lote: any): string {
+    if (lote?.daysToExpire === null || lote?.daysToExpire === undefined) {
+      return '';
+    }
+    const d = Number(lote.daysToExpire);
+    if (Number.isNaN(d)) return '';
+    if (d < 0) {
+      const abs = Math.abs(d);
+      return `Vencido hace ${abs} ${abs === 1 ? 'día' : 'días'}`;
+    }
+    if (d === 0) {
+      return 'Vence hoy';
+    }
+    return `Vence en ${d} ${d === 1 ? 'día' : 'días'}`;
   }
 }

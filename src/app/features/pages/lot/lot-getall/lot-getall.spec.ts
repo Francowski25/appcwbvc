@@ -1,15 +1,18 @@
 import { TestBed } from '@angular/core/testing';
 import { LotGetall } from './lot-getall';
 import { Api } from '../../../../api/api';
-import { MockApi } from '../../../../shared/utils/test-helpers';
+import { MessageService } from 'primeng/api';
+import { MockApi, MockMessageService } from '../../../../shared/utils/test-helpers';
 import { vi } from 'vitest';
 
 describe('LotGetall', () => {
   let component: LotGetall;
   let mockApi: MockApi;
+  let mockMessageService: MockMessageService;
 
   beforeEach(async () => {
     mockApi = new MockApi();
+    mockMessageService = new MockMessageService();
 
     mockApi.invoke$Response.mockImplementation((fn: any) => {
       if (fn && (fn.name === 'lotGetall' || fn.toString().includes('lotGetall'))) {
@@ -17,8 +20,18 @@ describe('LotGetall', () => {
           body: {
             type: 'success',
             listLots: [
-              { code: 'L1', supplierName: 'Prov A', expirationStatus: 'Vigente', currentStock: 10, purchasePrice: 100 },
-              { code: 'L2', supplierName: 'Prov B', expirationStatus: 'Por vencer', currentStock: 0, purchasePrice: 50 }
+              { idLot: '1', idProduct: 'p1', productName: 'Paracetamol', code: 'L1', supplierName: 'Prov A', expirationStatus: 'Vigente', currentStock: 10, purchasePrice: 100, isLowStock: true },
+              { idLot: '2', idProduct: 'p2', productName: 'Ibuprofeno', code: 'L2', supplierName: 'Prov B', expirationStatus: 'Por vencer', currentStock: 0, purchasePrice: 50, isLowStock: false }
+            ]
+          }
+        });
+      }
+      if (fn && (fn.name === 'lotQuickSearch' || fn.toString().includes('lotQuickSearch'))) {
+        return Promise.resolve({
+          body: {
+            type: 'success',
+            listLots: [
+              { idLot: '1', idProduct: 'p1', productName: 'Paracetamol', code: 'L1', supplierName: 'Prov A', expirationStatus: 'Vigente', currentStock: 10, purchasePrice: 100, isLowStock: true }
             ]
           }
         });
@@ -29,7 +42,8 @@ describe('LotGetall', () => {
     await TestBed.configureTestingModule({
       imports: [LotGetall],
       providers: [
-        { provide: Api, useValue: mockApi }
+        { provide: Api, useValue: mockApi },
+        { provide: MessageService, useValue: mockMessageService }
       ]
     }).compileComponents();
 
@@ -94,5 +108,21 @@ describe('LotGetall', () => {
     await new Promise(resolve => setTimeout(resolve, 100));
 
     expect(component.error()).toBe('Error al cargar lotes.');
+  });
+
+  it('should run quick search and open edit modal', async () => {
+    component.ngOnInit();
+    await new Promise(resolve => setTimeout(resolve, 100));
+
+    expect(component.stockMinimo()).toBe(1);
+
+    component.onConsultaRapidaChange('LOW_STOCK');
+    await new Promise(resolve => setTimeout(resolve, 100));
+    expect(component.filtrados().length).toBe(1);
+    expect(component.filtrados()[0].code).toBe('L1');
+
+    component.onEditar(component.lotes()[0]);
+    expect(component.showEditDialog()).toBe(true);
+    expect(component.selectedLot().code).toBe('L1');
   });
 });

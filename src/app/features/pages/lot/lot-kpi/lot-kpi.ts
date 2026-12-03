@@ -13,5 +13,6 @@ export class LotKpi {
   porVencer = input.required<number>();
   vencidos = input.required<number>();
   agotados = input.required<number>();
+  stockMinimo = input<number>(0);
   valorAlmacen = input.required<number>();
 }

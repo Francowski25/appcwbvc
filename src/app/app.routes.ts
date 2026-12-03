@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { CanActivateFn, Router } from '@angular/router';
+import { roleGuard } from './core/guard/role.guard';
 import { Login } from './features/auth/login/login';
 import { Admin } from './features/admin/admin';
 import { Dashboard } from './features/admin/dashboard/dashboard';
@@ -41,7 +42,7 @@ export const routes: Routes = [
   {
     path: 'admin',
     component: Admin,
-    canActivate: [authGuard],
+    canActivate: [authGuard, roleGuard(['administrador'])],
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: Dashboard },
@@ -63,7 +64,7 @@ export const routes: Routes = [
         children: [
           { path: '', redirectTo: 'current-stock', pathMatch: 'full' },
           { path: 'current-stock', component: CurrentStock },
-          { path: 'lots', component: LotGetall },
+          { path: 'lots', component: LotGetall, canActivate: [roleGuard(['administrador'])] },
           { path: 'movements', component: Movements }
         ]
       },

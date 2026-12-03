@@ -78,6 +78,14 @@
                             Sin proveedor
                         </span>
                         }
+
+                        @if (lote.isLowStock) {
+                        <span
+                            class="inline-flex items-center gap-1 text-[10px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
+                            <i class="pi pi-exclamation-triangle text-[9px] text-amber-600"></i>
+                            Stock mín. ({{ lote.productTotalStock ?? lote.currentStock }}/{{ lote.stockMinimum ?? 0 }})
+                        </span>
+                        }
                     </div>
                 </div>
 
@@ -89,12 +97,18 @@
                     </div>
                     <span class="text-[9px] font-black uppercase tracking-wider text-slate-400">Vencimiento</span>
                     <span class="text-xs font-black text-slate-800 mt-0.5">
-                        {{ lote.expirationDate || 'No registrada' }}
+                        {{ formatIsoDate(lote.expirationDate) }}
                     </span>
+                    @if (getDaysLabel(lote)) {
+                    <span class="text-[10px] font-semibold mt-0.5"
+                        [ngClass]="Number(lote.daysToExpire) < 0 ? 'text-rose-600' : (Number(lote.daysToExpire) <= 30 ? 'text-amber-600' : 'text-emerald-600')">
+                        {{ getDaysLabel(lote) }}
+                    </span>
+                    }
                 </div>
             </div>
 
-            <div class="pt-2 border-t border-slate-100">
+            <div class="pt-2 border-t border-slate-100 space-y-2">
                 <div
                     class="grid grid-cols-2 gap-1 bg-slate-900 text-white p-2.5 rounded-xl border border-slate-800 shadow-inner">
                     <div>
@@ -116,6 +130,12 @@
                         </span>
                     </div>
                 </div>
+
+                <button type="button" (click)="onEdit.emit(lote)"
+                    class="w-full cursor-pointer flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-black text-xs shadow-sm shadow-pink-500/20 transition-all active:scale-95">
+                    <i class="pi pi-pencil text-xs"></i>
+                    <span>Editar Lote</span>
+                </button>
             </div>
 
         </div>

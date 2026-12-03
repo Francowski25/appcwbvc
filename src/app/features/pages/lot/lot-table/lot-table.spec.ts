@@ -54,4 +54,11 @@ describe('LotTable', () => {
     const fallback = component.getBadgeEstado('unknown');
     expect(fallback.badge).toContain('slate');
   });
+
+  it('should format ISO date without UTC day shift and build days label', () => {
+    expect(component.formatIsoDate('2026-11-30')).toBe('30/11/2026');
+    expect(component.getDaysLabel({ daysToExpire: -3 })).toBe('Vencido hace 3 días');
+    expect(component.getDaysLabel({ daysToExpire: 0 })).toBe('Vence hoy');
+    expect(component.getDaysLabel({ daysToExpire: 5 })).toBe('Vence en 5 días');
+  });
 });
