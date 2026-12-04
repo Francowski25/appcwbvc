@@ -1,3 +1,4 @@
+import { FilterPanel } from '../../../../shared/components/filter-panel/filter-panel';
 import { Component, input, output, signal, computed, effect } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { IconFieldModule } from 'primeng/iconfield';
@@ -30,14 +31,14 @@ export interface ConsultaRapidaOption {
 @Component({
   selector: 'app-lot-sidebar',
   standalone: true,
-  imports: [
+  imports: [FilterPanel, 
     NgClass,
     IconFieldModule,
     InputIconModule,
     InputTextModule
   ],
   templateUrl: './lot-sidebar.html',
-  styleUrl: './lot-sidebar.css',
+
 })
 export class LotSidebar {
   proveedores = input<Proveedor[]>([]);

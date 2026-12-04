@@ -1,3 +1,8 @@
+import { SectionHeading } from '../../../../shared/components/section-heading/section-heading';
+import { IndicatorCard } from '../../../../shared/components/indicator-card/indicator-card';
+import { CollapsibleSummary } from '../../../../shared/components/collapsible-summary/collapsible-summary';
+import { DatePipe } from '@angular/common';
+import { downloadReport } from '../../../../shared/utils/report-export';
 import { Component, OnInit, signal, computed, inject } from '@angular/core';
 import { Api } from '../../../../api/api';
 import { customerGetall, saleGetall } from '../../../../api/functions';
@@ -7,10 +12,14 @@ import { DecimalPipe } from '@angular/common';
 
 @Component({
   selector: 'app-report-customers',
-  imports: [ChartModule, TableModule, DecimalPipe],
+  imports: [SectionHeading, IndicatorCard, CollapsibleSummary, DatePipe, ChartModule, TableModule, DecimalPipe],
   templateUrl: './report-customers.html',
 })
 export class ReportCustomers implements OnInit {
+  exportCsv() {
+    downloadReport("reporte-clientes", {"customerName":"Cliente","customerDocument":"Documento","totalCompras":"Compras","totalGastado":"Importe total"}, this.clientesFrecuentes());
+  }
+
   private readonly api = inject(Api);
 
   loading = signal<boolean>(true);
@@ -68,7 +77,7 @@ export class ReportCustomers implements OnInit {
         this.conRuc(),
         this.totalClientes() - this.conDni() - this.conRuc()
       ],
-      backgroundColor: ['#ec4899', '#3b82f6', '#f97316'],
+      backgroundColor: ['#175b49', '#437866', '#779c8d'],
       hoverOffset: 8,
     }]
   }));
@@ -87,7 +96,7 @@ export class ReportCustomers implements OnInit {
       datasets: [{
         label: 'Total gastado (S/)',
         data: top.map(c => c.totalGastado),
-        backgroundColor: '#ec4899',
+        backgroundColor: '#175b49',
         borderRadius: 6,
       }]
     };

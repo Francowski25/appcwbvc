@@ -1,3 +1,4 @@
+import { CollapsibleSummary } from '../../../shared/components/collapsible-summary/collapsible-summary';
 import { Component, OnInit, signal, computed, inject } from '@angular/core';
 import { DatePipe, registerLocaleData } from '@angular/common';
 import localeEs from '@angular/common/locales/es';
@@ -8,13 +9,13 @@ import { DashboardBottomPanels } from './dashboard-bottom-panels/dashboard-botto
 import { DashboardGraphics } from './dashboard-graphics/dashboard-graphics';
 import { DashboardKpi } from './dashboard-kpi/dashboard-kpi';
 import { DashboardMiddlePanels } from './dashboard-middle-panels/dashboard-middle-panels';
-import { AuthService } from '../../../services/auth.service';
+import { AuthService } from '../../../core/services/auth.service';
 
 registerLocaleData(localeEs, 'es');
 
 @Component({
   selector: 'app-dashboard',
-  imports: [
+  imports: [CollapsibleSummary, 
     ChartModule,
     DashboardBottomPanels,
     DashboardGraphics,
@@ -23,7 +24,7 @@ registerLocaleData(localeEs, 'es');
     DatePipe
   ],
   templateUrl: './dashboard.html',
-  styleUrl: './dashboard.css',
+
 })
 export class Dashboard implements OnInit {
   private readonly api = inject(Api);
@@ -96,11 +97,11 @@ export class Dashboard implements OnInit {
     datasets: [{
       label: 'Ventas (S/)',
       data: this.salesWeek().map(s => s.total),
-      borderColor: '#d946ef',
-      backgroundColor: 'rgba(217, 70, 239, 0.08)',
+      borderColor: '#175b49',
+      backgroundColor: 'rgba(23, 91, 73, 0.08)',
       tension: 0.4,
       fill: true,
-      pointBackgroundColor: '#d946ef',
+      pointBackgroundColor: '#175b49',
       pointRadius: 4,
     }]
   }));

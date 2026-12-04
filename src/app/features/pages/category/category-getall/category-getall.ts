@@ -1,7 +1,10 @@
+import { SectionHeading } from '../../../../shared/components/section-heading/section-heading';
+import { IndicatorCard } from '../../../../shared/components/indicator-card/indicator-card';
+import { CollapsibleSummary } from '../../../../shared/components/collapsible-summary/collapsible-summary';
 import { Component, inject, OnInit, signal, computed, viewChild } from '@angular/core';
 import { Api } from '../../../../api/api';
 import { categoryGetall, categoryStatus, productGetall } from '../../../../api/functions';
-import { CategorySidebar } from '../category-sidebar/category-sidebar';
+import { CatalogStatusFilter } from '../../../../shared/components/catalog-status-filter/catalog-status-filter';
 import { CategoryTable } from '../category-table/category-table';
 import { MessageService, ConfirmationService } from 'primeng/api';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
@@ -12,8 +15,8 @@ import { CategoryDetail } from '../category-detail/category-detail';
 @Component({
   selector: 'app-category-getall',
   standalone: true,
-  imports: [
-    CategorySidebar,
+  imports: [SectionHeading, IndicatorCard, CollapsibleSummary, 
+    CatalogStatusFilter,
     CategoryTable,
     CategoryInsert,
     ConfirmDialogModule,
@@ -22,7 +25,7 @@ import { CategoryDetail } from '../category-detail/category-detail';
   ],
   providers: [ConfirmationService],
   templateUrl: './category-getall.html',
-  styleUrl: './category-getall.css'
+
 })
 export class CategoryGetall implements OnInit {
   private readonly api = inject(Api);

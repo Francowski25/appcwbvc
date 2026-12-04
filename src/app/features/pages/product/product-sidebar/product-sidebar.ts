@@ -1,3 +1,4 @@
+import { FilterPanel } from '../../../../shared/components/filter-panel/filter-panel';
 import { Component, input, output, signal, computed, effect } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { IconFieldModule } from 'primeng/iconfield';
@@ -17,14 +18,14 @@ interface Laboratorio {
 @Component({
   selector: 'app-product-sidebar',
   standalone: true,
-  imports: [
+  imports: [FilterPanel, 
     NgClass,
     IconFieldModule,
     InputIconModule,
     InputTextModule
   ],
   templateUrl: './product-sidebar.html',
-  styleUrl: './product-sidebar.css',
+
 })
 export class ProductSidebar {
   categorias = input<Categoria[]>([]);

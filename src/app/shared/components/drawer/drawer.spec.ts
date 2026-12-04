@@ -1,8 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { Drawer } from './drawer';
-import { LayoutService } from '../../../services/layout.service';
-import { NotificationService } from '../../../services/notification.service';
+import { LayoutService } from '../../../core/services/layout.service';
+import { NotificationService } from '../../../core/services/notification.service';
 import { MockLayoutService, MockNotificationService } from '../../utils/test-helpers';
 import { vi } from 'vitest';
 
@@ -36,7 +36,7 @@ describe('Drawer', () => {
     mockLayoutService.activeDrawer.set(null);
     expect(component.isVisible).toBe(false);
 
-    mockLayoutService.activeDrawer.set('settings');
+    mockLayoutService.activeDrawer.set('notifications');
     expect(component.isVisible).toBe(true);
   });
 

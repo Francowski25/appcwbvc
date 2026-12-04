@@ -1,3 +1,5 @@
+import { ListError } from '../../../../shared/components/list-error/list-error';
+import { DatePipe } from '@angular/common';
 import { Component, input, output } from '@angular/core';
 import { TableModule } from 'primeng/table';
 import { ButtonModule } from 'primeng/button';
@@ -7,7 +9,7 @@ import { DecimalPipe } from '@angular/common';
 
 @Component({
   selector: 'app-purchase-table',
-  imports: [TableModule, ButtonModule, TooltipModule, TagModule, DecimalPipe],
+  imports: [ListError, DatePipe, TableModule, ButtonModule, TooltipModule, TagModule, DecimalPipe],
   templateUrl: './purchase-table.html',
 })
 export class PurchaseTable {

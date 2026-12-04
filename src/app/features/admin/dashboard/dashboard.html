@@ -14,9 +14,11 @@
       <div class="shift-account"><strong>{{ user()?.firstName || user()?.surName }}</strong><span>{{ user()?.role }} · {{ hoy | date:'dd/MM/yyyy' }}</span></div>
     </header>
 
+    <app-collapsible-summary title="Resumen de la botica" panelId="dashboard-summary">
     <app-dashboard-kpi [kpi]="kpi()" [pctVentas]="pctVentas()" [valorAlmacen]="valorAlmacen()"
         [productosOk]="productosOk()" [stockCriticoLocal]="stockCriticoLocal()" [agotadosLocal]="agotadosLocal()">
     </app-dashboard-kpi>
+  </app-collapsible-summary>
 
     <app-dashboard-middle-panels [topProductos]="topProductosConPct()" [alertasStock]="alertasStock()"
         [alertasVencimiento]="alertasVencimiento()" [totalAlertas]="totalAlertas()" [recentSales]="recentSales()"

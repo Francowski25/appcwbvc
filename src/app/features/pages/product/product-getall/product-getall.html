@@ -1,55 +1,39 @@
-<div class="work-view">
+<div class="shared-page work-view list-page stacked-list">
 
   <header class="view-heading">
-    <div><h1>Productos</h1><p>Consulta precios, disponibilidad y necesidades de reposición.</p></div>
+    <app-section-heading heading="Productos" description="Consulta precios, disponibilidad y necesidades de reposición." />
     <dl class="view-metrics">
       <div><dt>Por vencer</dt><dd>{{ productosPorVencerQty() }}</dd></div>
       <div><dt>Para reabastecer</dt><dd>{{ productosStockBajoQty() + productosAgotadosQty() }}</dd></div>
     </dl>
   </header>
 
-  <details class="view-indicators">
-      <summary>Indicadores del catálogo</summary>
+  <app-collapsible-summary title="Resumen de productos" panelId="product-getall-summary">
     <app-product-kpi [total]="totalProductosQty()" [agotados]="productosAgotadosQty()"
       [stockBajo]="productosStockBajoQty()" [porVencer]="productosPorVencerQty()"
       [totalCategorias]="totalCategoriasQty()" [totalLaboratorios]="totalLaboratoriosQty()"
       [valor]="valorInventarioMonto()" [promocionesActivas]="promocionesActivasQty()">
     </app-product-kpi>
-  </details>
+  </app-collapsible-summary>
 
-  <section class="flex flex-col gap-5">
-
-    <app-product-sidebar class="w-full shrink-0" [categorias]="categorias()" [laboratorios]="laboratorios()"
+  <app-product-sidebar [categorias]="categorias()" [laboratorios]="laboratorios()"
       [categoriaSeleccionada]="categoriaSeleccionada()" [laboratorioSeleccionado]="laboratorioSeleccionado()"
       (categoriaChange)="onCategoriaChange($event)" (laboratorioChange)="onLaboratorioChange($event)"
       (searchChange)="onBusqueda($event)" />
 
-    <app-products-table class="w-full min-w-0" [total]="totalProductosQty()" [filtrados]="filtrados()"
+  <app-products-table [total]="totalProductosQty()" [filtrados]="filtrados()"
       [loading]="loading()" [error]="error()" (seleccionar)="onSeleccionar($event)" (crearProducto)="onCrearProducto()"
       (exportarCSV)="onExportarCSV()" (exportarPDF)="onExportarPDF()" />
-
-  </section>
 
 </div>
 
 <p-dialog [visible]="showCreate()" (visibleChange)="showCreate.set($event)" [modal]="true" [draggable]="false"
   [resizable]="false" [style]="{ width: '52rem' }" [breakpoints]="{ '768px': '95vw' }" [dismissableMask]="false"
-  styleClass="!rounded-2xl !p-0 overflow-hidden" (onHide)="productInsertComp()?.resetForm()">
+  styleClass="shared-dialog !p-0 overflow-hidden" (onHide)="productInsertComp()?.resetForm()">
 
   <ng-template #header>
-    <div class="flex items-center gap-3.5 py-1">
-      <div
-        class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center shrink-0">
-        <i class="pi pi-plus-circle text-lg"></i>
-      </div>
-      <div>
-        <h2 class="font-bold text-base md:text-lg text-slate-800 leading-tight">Registrar Nuevo Producto</h2>
-        <p class="text-xs text-slate-500 mt-0.5 leading-normal">
-          Complete la información técnica, categoría y stock inicial del medicamento o insumo.
-        </p>
-      </div>
-    </div>
-  </ng-template>
+      <app-section-heading heading="Registrar Nuevo Producto" description="Complete la información técnica, categoría y stock inicial del medicamento o insumo." [level]="2" icon="pi-plus-circle" />
+    </ng-template>
 
   <ng-template #icons>
     <button class="p-dialog-header-icon p-link" (click)="showCreate.set(false)" aria-label="Cerrar">
@@ -62,22 +46,11 @@
 
 <p-dialog [visible]="showDetails()" (visibleChange)="showDetails.set($event)" [modal]="true" [draggable]="false"
   [resizable]="false" [style]="{ width: '48rem' }" [breakpoints]="{ '768px': '95vw' }" [dismissableMask]="false"
-  styleClass="!rounded-2xl !p-0 overflow-hidden">
+  styleClass="shared-dialog !p-0 overflow-hidden">
 
   <ng-template #header>
-    <div class="flex items-center gap-3.5 py-1">
-      <div
-        class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center shrink-0">
-        <i class="pi pi-info-circle text-lg"></i>
-      </div>
-      <div>
-        <h2 class="font-bold text-base md:text-lg text-slate-800 leading-tight">Información del Producto</h2>
-        <p class="text-xs text-slate-500 mt-0.5 leading-normal">
-          Detalles de stock, lote, fechas de vencimiento y precios del elemento seleccionado.
-        </p>
-      </div>
-    </div>
-  </ng-template>
+      <app-section-heading heading="Información del Producto" description="Detalles de stock, lote, fechas de vencimiento y precios del elemento seleccionado." [level]="2" icon="pi-info-circle" />
+    </ng-template>
 
   <ng-template #icons>
     <button class="p-dialog-header-icon p-link" (click)="showDetails.set(false)" aria-label="Cerrar">

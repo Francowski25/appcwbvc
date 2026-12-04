@@ -1,15 +1,17 @@
+import { notificationBadge } from '../../../utils/notification-badge';
+import { formatIsoDate } from '../../../utils/format-iso-date';
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { NotificationService } from '../../../../services/notification.service';
-import { LayoutService } from '../../../../services/layout.service';
+import { NotificationService } from '../../../../core/services/notification.service';
+import { LayoutService } from '../../../../core/services/layout.service';
 
 @Component({
   selector: 'app-drawer-notifications',
   standalone: true,
   imports: [CommonModule],
   templateUrl: './drawer-notifications.html',
-  styleUrl: './drawer-notifications.css',
+
 })
 export class DrawerNotifications implements OnInit {
   notificationService = inject(NotificationService);
@@ -37,24 +39,7 @@ export class DrawerNotifications implements OnInit {
     void this.router.navigate(['/admin/notificaciones']);
   }
 
-  formatIsoDate(dateStr?: string | null): string {
-    if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
-      return dateStr || '';
-    }
-    const [y, m, d] = dateStr.split('-');
-    return `${d}/${m}/${y}`;
-  }
+  readonly formatIsoDate = (value?: string | null) => formatIsoDate(value, '');
 
-  getIcon(type?: string): string {
-    switch (type) {
-      case 'VENCIDO':
-        return 'pi pi-times-circle';
-      case 'POR_VENCER':
-        return 'pi pi-calendar-times';
-      case 'STOCK_MINIMO':
-        return 'pi pi-exclamation-triangle';
-      default:
-        return 'pi pi-bell';
-    }
-  }
+  readonly getBadge = notificationBadge;
 }

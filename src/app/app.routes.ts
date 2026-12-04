@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { CanActivateFn, Router } from '@angular/router';
 import { roleGuard } from './core/guard/role.guard';
-import { AuthService } from './services/auth.service';
+import { AuthService } from './core/services/auth.service';
 import { Login } from './features/auth/login/login';
 import { inject } from '@angular/core';
 

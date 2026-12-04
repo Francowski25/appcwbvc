@@ -2,11 +2,9 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { DrawerModule } from 'primeng/drawer';
-import { LayoutService } from '../../../services/layout.service';
-import { NotificationService } from '../../../services/notification.service';
-import { DrawerMessages } from './drawer-messages/drawer-messages';
+import { LayoutService } from '../../../core/services/layout.service';
+import { NotificationService } from '../../../core/services/notification.service';
 import { DrawerNotifications } from './drawer-notifications/drawer-notifications';
-import { DrawerSettings } from './drawer-settings/drawer-settings';
 
 @Component({
   selector: 'app-drawer',
@@ -14,12 +12,10 @@ import { DrawerSettings } from './drawer-settings/drawer-settings';
   imports: [
     CommonModule,
     DrawerModule,
-    DrawerMessages,
-    DrawerNotifications,
-    DrawerSettings
+    DrawerNotifications
   ],
   templateUrl: './drawer.html',
-  styleUrls: ['./drawer.css']
+
 })
 export class Drawer {
   public layout = inject(LayoutService);

@@ -1,5 +1,5 @@
 <form (ngSubmit)="guardarCambios()" class="record-panel w-full max-w-2xl mx-auto p-2 sm:p-4 animate-fade-in">
-    <div class="card bg-white rounded-2xl border border-pink-100 w-full p-4 sm:p-6 shadow-sm flex flex-col gap-6">
+    <div class="surface-panel card bg-white rounded-2xl border border-pink-100 w-full p-4 sm:p-6 shadow-sm flex flex-col gap-6">
 
         <div
             class="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-2xl bg-pink-50/40 border border-pink-100/60">
@@ -50,7 +50,7 @@
                 <label class="text-xs font-bold text-slate-400 uppercase tracking-wider">
                     Nombres <span class="text-pink-500">*</span>
                 </label>
-                <input pInputText type="text" [value]="editFirstName()"
+                <input aria-label="Ej. Ricardo" pInputText type="text" [value]="editFirstName()"
                     (input)="editFirstName.set($any($event.target).value)" placeholder="Ej. Ricardo"
                     class="w-full text-xs py-2 px-3 rounded-xl border-gray-200 focus:border-pink-300" />
             </div>
@@ -59,7 +59,7 @@
                 <label class="text-xs font-bold text-slate-400 uppercase tracking-wider">
                     Apellidos <span class="text-pink-500">*</span>
                 </label>
-                <input pInputText type="text" [value]="editSurName()"
+                <input aria-label="Ej. Palomino Ortiz" pInputText type="text" [value]="editSurName()"
                     (input)="editSurName.set($any($event.target).value)" placeholder="Ej. Palomino Ortiz"
                     class="w-full text-xs py-2 px-3 rounded-xl border-gray-200 focus:border-pink-300" />
             </div>
@@ -68,7 +68,7 @@
                 <label class="text-xs font-bold text-slate-400 uppercase tracking-wider">
                     DNI / Documento <span class="text-pink-500">*</span>
                 </label>
-                <input pInputText type="text" [value]="editDni()" (input)="editDni.set($any($event.target).value)"
+                <input aria-label="Ej. 25841397" pInputText type="text" [value]="editDni()" (input)="editDni.set($any($event.target).value)"
                     placeholder="Ej. 25841397" maxlength="8"
                     class="w-full text-xs py-2 px-3 rounded-xl border-gray-200 focus:border-pink-300" />
             </div>
@@ -77,7 +77,7 @@
                 <label class="text-xs font-bold text-slate-400 uppercase tracking-wider">
                     Celular <span class="text-pink-500">*</span>
                 </label>
-                <input pInputText type="text" [value]="editCellPhone()"
+                <input aria-label="Ej. 932145678" pInputText type="text" [value]="editCellPhone()"
                     (input)="editCellPhone.set($any($event.target).value)" placeholder="Ej. 932145678" maxlength="9"
                     class="w-full text-xs py-2 px-3 rounded-xl border-gray-200 focus:border-pink-300" />
             </div>
@@ -86,7 +86,7 @@
                 <label class="text-xs font-bold text-slate-400 uppercase tracking-wider">
                     Correo Electrónico <span class="text-pink-500">*</span>
                 </label>
-                <input pInputText type="email" [value]="editEmail()" (input)="editEmail.set($any($event.target).value)"
+                <input aria-label="ejemplo@botica.com" pInputText type="email" [value]="editEmail()" (input)="editEmail.set($any($event.target).value)"
                     placeholder="ejemplo@botica.com"
                     class="w-full text-xs py-2 px-3 rounded-xl border-gray-200 focus:border-pink-300" />
             </div>

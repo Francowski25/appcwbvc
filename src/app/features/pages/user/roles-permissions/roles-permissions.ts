@@ -1,3 +1,4 @@
+import { SectionHeading } from '../../../../shared/components/section-heading/section-heading';
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Api } from '../../../../api/api';
@@ -6,7 +7,7 @@ import { userGetall } from '../../../../api/functions';
 
 @Component({
   selector: 'app-roles-permisos',
-  imports: [RouterLink],
+  imports: [SectionHeading, RouterLink],
   templateUrl: './roles-permissions.html',
   styleUrl: './roles-permissions.css',
 })

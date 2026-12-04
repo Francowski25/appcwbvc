@@ -1,6 +1,6 @@
 <div class="record-panel px-3 sm:px-6 max-w-4xl mx-auto w-full">
 
-    <div class="card bg-white rounded-2xl border border-pink-100 w-full p-4 sm:p-6 md:p-8 shadow-sm">
+    <div class="surface-panel card bg-white rounded-2xl border border-pink-100 w-full p-4 sm:p-6 md:p-8 shadow-sm">
         <form [formGroup]="frmInsertUser">
 
             <p class="text-xs font-bold text-pink-500 uppercase tracking-widest mb-4 flex items-center gap-2">
@@ -14,7 +14,7 @@
                         Dni <span class="text-pink-500">*</span>
                     </label>
                     <div class="relative">
-                        <input pInputText formControlName="dni" placeholder="Ej. 12345678" maxlength="8"
+                        <input aria-label="Ej. 12345678" pInputText formControlName="dni" placeholder="Ej. 12345678" maxlength="8"
                             class="w-full text-xs py-2.5 pr-8 rounded-xl border-gray-200 focus:border-pink-300 transition-colors" />
                         @if(isLoadingDni()) {
                         <i
@@ -22,13 +22,13 @@
                         }
                     </div>
                     @if((dniFb.touched || dniFb.dirty) && dniFb.hasError('required')) {
-                    <small class="text-[11px] text-red-500 font-medium flex items-center gap-1 mt-0.5">
-                        <i class="pi pi-exclamation-circle text-[10px]"></i> Campo requerido.
+                    <small class="text-xs text-red-500 font-medium flex items-center gap-1 mt-0.5">
+                        <i class="pi pi-exclamation-circle text-xs"></i> Campo requerido.
                     </small>
                     }
                     @if((dniFb.touched || dniFb.dirty) && dniFb.hasError('pattern')) {
-                    <small class="text-[11px] text-red-500 font-medium flex items-center gap-1 mt-0.5">
-                        <i class="pi pi-exclamation-circle text-[10px]"></i> El DNI debe contener 8 números.
+                    <small class="text-xs text-red-500 font-medium flex items-center gap-1 mt-0.5">
+                        <i class="pi pi-exclamation-circle text-xs"></i> El DNI debe contener 8 números.
                     </small>
                     }
                 </div>
@@ -37,16 +37,16 @@
                     <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">
                         Celular <span class="text-pink-500">*</span>
                     </label>
-                    <input pInputText formControlName="cellPhone" placeholder="Ej. 987654321"
+                    <input aria-label="Ej. 987654321" pInputText formControlName="cellPhone" placeholder="Ej. 987654321"
                         class="w-full text-xs py-2.5 rounded-xl border-gray-200 focus:border-pink-300 transition-colors" />
                     @if((cellPhoneFb.touched || cellPhoneFb.dirty) && cellPhoneFb.hasError('required')) {
-                    <small class="text-[11px] text-red-500 font-medium flex items-center gap-1 mt-0.5">
-                        <i class="pi pi-exclamation-circle text-[10px]"></i> Campo requerido.
+                    <small class="text-xs text-red-500 font-medium flex items-center gap-1 mt-0.5">
+                        <i class="pi pi-exclamation-circle text-xs"></i> Campo requerido.
                     </small>
                     }
                     @if((cellPhoneFb.touched || cellPhoneFb.dirty) && cellPhoneFb.hasError('pattern')) {
-                    <small class="text-[11px] text-red-500 font-medium flex items-center gap-1 mt-0.5">
-                        <i class="pi pi-exclamation-circle text-[10px]"></i> El celular debe contener 9 números.
+                    <small class="text-xs text-red-500 font-medium flex items-center gap-1 mt-0.5">
+                        <i class="pi pi-exclamation-circle text-xs"></i> El celular debe contener 9 números.
                     </small>
                     }
                 </div>
@@ -55,16 +55,16 @@
                     <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">
                         Nombres <span class="text-pink-500">*</span>
                     </label>
-                    <input pInputText formControlName="firstName" placeholder="Ej. Juan Carlos"
+                    <input aria-label="Ej. Juan Carlos" pInputText formControlName="firstName" placeholder="Ej. Juan Carlos"
                         class="w-full text-xs py-2.5 rounded-xl border-gray-200 focus:border-pink-300 disabled:bg-slate-100 disabled:text-slate-500 disabled:cursor-not-allowed transition-colors" />
                     @if((firstNameFb.touched || firstNameFb.dirty) && firstNameFb.hasError('required')) {
-                    <small class="text-[11px] text-red-500 font-medium flex items-center gap-1 mt-0.5">
-                        <i class="pi pi-exclamation-circle text-[10px]"></i> Campo requerido.
+                    <small class="text-xs text-red-500 font-medium flex items-center gap-1 mt-0.5">
+                        <i class="pi pi-exclamation-circle text-xs"></i> Campo requerido.
                     </small>
                     }
                     @if((firstNameFb.touched || firstNameFb.dirty) && firstNameFb.hasError('maxlength')) {
-                    <small class="text-[11px] text-red-500 font-medium flex items-center gap-1 mt-0.5">
-                        <i class="pi pi-exclamation-circle text-[10px]"></i> Máximo 70 caracteres.
+                    <small class="text-xs text-red-500 font-medium flex items-center gap-1 mt-0.5">
+                        <i class="pi pi-exclamation-circle text-xs"></i> Máximo 70 caracteres.
                     </small>
                     }
                 </div>
@@ -73,11 +73,11 @@
                     <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">
                         Apellidos <span class="text-pink-500">*</span>
                     </label>
-                    <input pInputText formControlName="surName" placeholder="Ej. Casas Pompa"
+                    <input aria-label="Ej. Casas Pompa" pInputText formControlName="surName" placeholder="Ej. Casas Pompa"
                         class="w-full text-xs py-2.5 rounded-xl border-gray-200 focus:border-pink-300 disabled:bg-slate-100 disabled:text-slate-500 disabled:cursor-not-allowed transition-colors" />
                     @if((surNameFb.touched || surNameFb.dirty) && surNameFb.hasError('required')) {
-                    <small class="text-[11px] text-red-500 font-medium flex items-center gap-1 mt-0.5">
-                        <i class="pi pi-exclamation-circle text-[10px]"></i> Campo requerido.
+                    <small class="text-xs text-red-500 font-medium flex items-center gap-1 mt-0.5">
+                        <i class="pi pi-exclamation-circle text-xs"></i> Campo requerido.
                     </small>
                     }
                 </div>
@@ -93,16 +93,16 @@
                     <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">
                         Correo Electrónico <span class="text-pink-500">*</span>
                     </label>
-                    <input pInputText type="email" formControlName="email" placeholder="usuario@botica.com"
+                    <input aria-label="usuario@botica.com" pInputText type="email" formControlName="email" placeholder="usuario@botica.com"
                         class="w-full text-xs py-2.5 rounded-xl border-gray-200 focus:border-pink-300 transition-colors" />
                     @if((emailFb.touched || emailFb.dirty) && emailFb.hasError('required')) {
-                    <small class="text-[11px] text-red-500 font-medium flex items-center gap-1 mt-0.5">
-                        <i class="pi pi-exclamation-circle text-[10px]"></i> Campo requerido.
+                    <small class="text-xs text-red-500 font-medium flex items-center gap-1 mt-0.5">
+                        <i class="pi pi-exclamation-circle text-xs"></i> Campo requerido.
                     </small>
                     }
                     @if((emailFb.touched || emailFb.dirty) && emailFb.hasError('email')) {
-                    <small class="text-[11px] text-red-500 font-medium flex items-center gap-1 mt-0.5">
-                        <i class="pi pi-exclamation-circle text-[10px]"></i> Formato de correo inválido.
+                    <small class="text-xs text-red-500 font-medium flex items-center gap-1 mt-0.5">
+                        <i class="pi pi-exclamation-circle text-xs"></i> Formato de correo inválido.
                     </small>
                     }
                 </div>
@@ -128,8 +128,8 @@
                     </div>
 
                     @if((roleFb.touched || roleFb.dirty) && roleFb.hasError('required')) {
-                    <small class="text-[11px] text-red-500 font-medium flex items-center gap-1 mt-0.5">
-                        <i class="pi pi-exclamation-circle text-[10px]"></i> Deberá seleccionar un rol.
+                    <small class="text-xs text-red-500 font-medium flex items-center gap-1 mt-0.5">
+                        <i class="pi pi-exclamation-circle text-xs"></i> Deberá seleccionar un rol.
                     </small>
                     }
                 </div>
@@ -175,16 +175,16 @@
                     <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">
                         Contraseña <span class="text-pink-500">*</span>
                     </label>
-                    <input pInputText type="password" formControlName="password" placeholder="Mínimo 6 caracteres"
+                    <input aria-label="Mínimo 6 caracteres" pInputText type="password" formControlName="password" placeholder="Mínimo 6 caracteres"
                         class="w-full text-xs py-2.5 rounded-xl border-gray-200 focus:border-pink-300 transition-colors" />
                     @if((passwordFb.touched || passwordFb.dirty) && passwordFb.hasError('required')) {
-                    <small class="text-[11px] text-red-500 font-medium flex items-center gap-1 mt-0.5">
-                        <i class="pi pi-exclamation-circle text-[10px]"></i> Campo requerido.
+                    <small class="text-xs text-red-500 font-medium flex items-center gap-1 mt-0.5">
+                        <i class="pi pi-exclamation-circle text-xs"></i> Campo requerido.
                     </small>
                     }
                     @if((passwordFb.touched || passwordFb.dirty) && passwordFb.hasError('minlength')) {
-                    <small class="text-[11px] text-red-500 font-medium flex items-center gap-1 mt-0.5">
-                        <i class="pi pi-exclamation-circle text-[10px]"></i> Mínimo 6 caracteres.
+                    <small class="text-xs text-red-500 font-medium flex items-center gap-1 mt-0.5">
+                        <i class="pi pi-exclamation-circle text-xs"></i> Mínimo 6 caracteres.
                     </small>
                     }
                 </div>
@@ -193,19 +193,19 @@
                     <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">
                         Confirmar Contraseña <span class="text-pink-500">*</span>
                     </label>
-                    <input pInputText type="password" formControlName="confirmPassword"
+                    <input aria-label="Repite la contraseña" pInputText type="password" formControlName="confirmPassword"
                         placeholder="Repite la contraseña"
                         class="w-full text-xs py-2.5 rounded-xl border-gray-200 focus:border-pink-300 transition-colors" />
                     @if((confirmPasswordFb.touched || confirmPasswordFb.dirty) &&
                     confirmPasswordFb.hasError('required')) {
-                    <small class="text-[11px] text-red-500 font-medium flex items-center gap-1 mt-0.5">
-                        <i class="pi pi-exclamation-circle text-[10px]"></i> Campo requerido.
+                    <small class="text-xs text-red-500 font-medium flex items-center gap-1 mt-0.5">
+                        <i class="pi pi-exclamation-circle text-xs"></i> Campo requerido.
                     </small>
                     }
                     @if((confirmPasswordFb.touched || confirmPasswordFb.dirty) &&
                     frmInsertUser.hasError('passwordMismatch')) {
-                    <small class="text-[11px] text-red-500 font-medium flex items-center gap-1 mt-0.5">
-                        <i class="pi pi-exclamation-circle text-[10px]"></i> Las contraseñas no coinciden.
+                    <small class="text-xs text-red-500 font-medium flex items-center gap-1 mt-0.5">
+                        <i class="pi pi-exclamation-circle text-xs"></i> Las contraseñas no coinciden.
                     </small>
                     }
                 </div>
@@ -217,7 +217,7 @@
 
         <div class="flex flex-col-reverse sm:flex-row sm:justify-between sm:items-center gap-4">
 
-            <small class="text-[11px] text-slate-400 text-center sm:text-left">
+            <small class="text-xs text-slate-400 text-center sm:text-left">
                 <span class="text-pink-500 font-bold">*</span> Campos obligatorios
             </small>
 

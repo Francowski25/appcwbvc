@@ -7,7 +7,7 @@ import { ChartData, ChartOptions } from 'chart.js';
   standalone: true,
   imports: [ChartModule],
   templateUrl: './category-graphic.html',
-  styleUrl: './category-graphic.scss',
+
 })
 export class CategoryGraphic {
 

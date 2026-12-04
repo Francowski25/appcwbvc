@@ -13,17 +13,17 @@ import { authInterceptor } from './core/interceptor/auth.interceptor';
 const MyCustomPreset = definePreset(Aura, {
     semantic: {
         primary: {
-            50: '{slate.50}',
-            100: '{slate.100}',
-            200: '{slate.200}',
-            300: '{slate.300}',
-            400: '{slate.400}',
-            500: '{slate.900}',
-            600: '{slate.800}',
-            700: '{slate.700}',
-            800: '{slate.600}',
-            900: '{slate.500}',
-            950: '{slate.400}'
+            50: 'var(--color-pink-50)',
+            100: 'var(--color-pink-100)',
+            200: 'var(--color-pink-200)',
+            300: 'var(--color-pink-300)',
+            400: 'var(--color-pink-400)',
+            500: 'var(--color-pink-500)',
+            600: 'var(--color-pink-600)',
+            700: 'var(--color-pink-700)',
+            800: 'var(--color-pink-800)',
+            900: 'var(--color-pink-900)',
+            950: 'var(--color-pink-950)'
         }
     }
 });

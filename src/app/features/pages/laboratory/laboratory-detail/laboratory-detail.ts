@@ -15,7 +15,7 @@ import { InputTextModule } from 'primeng/inputtext';
     DatePipe
   ],
   templateUrl: './laboratory-detail.html',
-  styleUrl: './laboratory-detail.css',
+
 })
 export class LaboratoryDetail {
   laboratorio = input<any>(null);

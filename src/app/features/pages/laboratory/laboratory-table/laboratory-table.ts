@@ -1,3 +1,5 @@
+import { ListLoading } from '../../../../shared/components/list-loading/list-loading';
+import { ListError } from '../../../../shared/components/list-error/list-error';
 import { TitleCasePipe } from '@angular/common';
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { PaginatorModule } from 'primeng/paginator';
@@ -7,12 +9,12 @@ import { ConfirmationService } from 'primeng/api';
 @Component({
   selector: 'app-laboratory-table',
   standalone: true,
-  imports: [
+  imports: [ListLoading, ListError, 
     PaginatorModule,
     TooltipModule
   ],
   templateUrl: './laboratory-table.html',
-  styleUrl: './laboratory-table.css',
+
 })
 export class LaboratoryTable {
   private readonly confirmationService = inject(ConfirmationService);

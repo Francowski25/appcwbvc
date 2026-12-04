@@ -1,22 +1,20 @@
-<div class="work-view">
+<div class="shared-page work-view list-page stacked-list">
 
   <header class="view-heading">
-    <div><h1>Notificaciones</h1><p>Revisa avisos de vencimiento y reposición.</p></div>
+    <app-section-heading heading="Notificaciones" description="Revisa avisos de vencimiento y reposición." />
     <dl class="view-metrics">
       <div><dt>Sin leer</dt><dd>{{ unreadCount() }}</dd></div>
     </dl>
   </header>
 
-    <details class="view-indicators">
-      <summary>Resumen de notificaciones</summary>
-        <app-notification-kpi [total]="totalCount()" [noLeidas]="unreadCount()" [porVencer]="porVencerCount()"
+    <app-collapsible-summary title="Resumen de notificaciones" panelId="notification-getall-summary">
+    <app-notification-kpi [total]="totalCount()" [noLeidas]="unreadCount()" [porVencer]="porVencerCount()"
             [vencidas]="vencidasCount()" [stockMinimo]="stockMinimoCount()" />
-    </details>
+  </app-collapsible-summary>
 
-    <section class="flex flex-col gap-5">
-        <app-notification-sidebar [loading]="loading()" (filtersChange)="onFiltersChange($event)" />
-        <app-notification-table [notifications]="notifications()" [loading]="loading()" [error]="error()"
+    <app-notification-sidebar [loading]="loading()" (filtersChange)="onFiltersChange($event)" />
+
+  <app-notification-table [notifications]="notifications()" [loading]="loading()" [error]="error()"
             [unreadCount]="unreadCount()" (onMarkRead)="onMarkRead($event)" (onMarkAllRead)="onMarkAllRead()" />
-    </section>
 
 </div>

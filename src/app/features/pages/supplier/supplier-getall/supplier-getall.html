@@ -1,27 +1,36 @@
-<div class="work-view">
+<div class="shared-page work-view list-page stacked-list">
 
   <header class="view-heading">
-    <div><h1>Proveedores</h1><p>Consulta contactos, RUC y estado de cada proveedor.</p></div>
+    <app-section-heading heading="Proveedores" description="Consulta contactos, RUC y estado de cada proveedor." />
     <dl class="view-metrics">
       <div><dt>Registrados</dt><dd>{{ totalProveedores() }}</dd></div>
       <div><dt>Activos</dt><dd>{{ activos() }}</dd></div>
     </dl>
   </header>
 
-    <aside class="md:col-span-2 lg:col-span-1 min-w-0">
-        <app-supplier-sidebar [busqueda]="busqueda()" [estadoSeleccionado]="estadoSeleccionado()"
+    <app-collapsible-summary title="Resumen de proveedores" panelId="supplier-getall-summary">
+    <div class="metric-grid">
+    <app-indicator-card icon="pi pi-check-circle">
+      <span indicatorLabel>Activos</span>
+      <span class="font-black">{{ activos() }}</span>
+    </app-indicator-card>
+    <app-indicator-card icon="pi pi-minus-circle">
+      <span indicatorLabel>Inactivos</span>
+      <span class="font-black">{{ inactivos() }}</span>
+    </app-indicator-card>
+    <app-indicator-card icon="pi pi-id-card">
+      <span indicatorLabel>Con RUC</span>
+      <span class="font-black">{{ conRuc() }}</span>
+    </app-indicator-card>
+  </div>
+  </app-collapsible-summary>
+
+  <app-supplier-sidebar [busqueda]="busqueda()" [estadoSeleccionado]="estadoSeleccionado()"
             (busquedaChange)="onBusqueda($event)" (estadoChange)="onEstadoChange($event)"
             (limpiarFiltros)="onLimpiarFiltros()" />
-    </aside>
 
-    <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-start">
-
-        <div class="md:col-span-2 lg:col-span-4 min-w-0">
-            <app-supplier-table [proveedores]="filtrados()" [loading]="loading()" [error]="error()"
+  <app-supplier-table [proveedores]="filtrados()" [loading]="loading()" [error]="error()"
                 (editar)="onEditar($event)" (toggleStatus)="onToggleStatus($event)" (nuevo)="onNuevo()" />
-        </div>
-
-    </main>
 
     @if (showForm()) {
     <app-supplier-new [visible]="showForm()" [proveedor]="proveedorSeleccionado()"

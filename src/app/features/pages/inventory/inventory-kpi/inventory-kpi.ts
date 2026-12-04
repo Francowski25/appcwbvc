@@ -1,11 +1,12 @@
+import { IndicatorCard } from '../../../../shared/components/indicator-card/indicator-card';
 import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-inventory-kpi',
   standalone: true,
-  imports: [],
+  imports: [IndicatorCard],
   templateUrl: './inventory-kpi.html',
-  styleUrl: './inventory-kpi.css',
+
 })
 export class InventoryKpi {
   totalProductos = input.required<number>();

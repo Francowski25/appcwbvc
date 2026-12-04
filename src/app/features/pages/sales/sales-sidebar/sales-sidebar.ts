@@ -1,3 +1,5 @@
+import { FilterSearch } from '../../../../shared/components/filter-search/filter-search';
+import { FilterPanel } from '../../../../shared/components/filter-panel/filter-panel';
 import { Component, input, output, computed } from '@angular/core';
 import { InputTextModule } from 'primeng/inputtext';
 import { IconFieldModule } from 'primeng/iconfield';
@@ -7,7 +9,7 @@ import { NgClass } from '@angular/common';
 @Component({
   selector: 'app-sales-sidebar',
   standalone: true,
-  imports: [InputTextModule, IconFieldModule, InputIconModule, NgClass],
+  imports: [FilterSearch, FilterPanel, InputTextModule, IconFieldModule, InputIconModule, NgClass],
   templateUrl: './sales-sidebar.html',
 })
 export class SalesSidebar {

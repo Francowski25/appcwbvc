@@ -1,3 +1,5 @@
+import { SectionHeading } from '../../../../shared/components/section-heading/section-heading';
+import { CollapsibleSummary } from '../../../../shared/components/collapsible-summary/collapsible-summary';
 import { Component, inject, OnInit, signal, computed } from '@angular/core';
 import { Api } from '../../../../api/api';
 import { userGetall, userStatus } from '../../../../api/functions';
@@ -13,7 +15,7 @@ import { UserDetails } from '../user-details/user-details';
 @Component({
   selector: 'app-users-list',
   standalone: true,
-  imports: [
+  imports: [SectionHeading, CollapsibleSummary, 
     UsersSidebar,
     UserDetails,
     UsersTable,
@@ -23,7 +25,7 @@ import { UserDetails } from '../user-details/user-details';
     ConfirmDialogModule,
   ],
   templateUrl: './users-getall.html',
-  styleUrl: './users-getall.css',
+
 })
 export class UsersGetall implements OnInit {
 

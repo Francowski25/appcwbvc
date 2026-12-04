@@ -1,10 +1,11 @@
+import { DatePipe } from '@angular/common';
 import { Component, input, output } from '@angular/core';
 import { DialogModule } from 'primeng/dialog';
 import { DecimalPipe } from '@angular/common';
 
 @Component({
   selector: 'app-purchase-detail',
-  imports: [DialogModule, DecimalPipe],
+  imports: [DatePipe, DialogModule, DecimalPipe],
   templateUrl: './purchase-detail.html',
 })
 export class PurchaseDetail {

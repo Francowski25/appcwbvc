@@ -9,7 +9,7 @@ import { PasswordSettings } from './password-settings/password-settings';
   standalone: true,
   imports: [DatePipe, DialogModule, EditProfile, PasswordSettings],
   templateUrl: './profile.html',
-  styleUrl: './profile.css',
+
 })
 export class Profile {
   user = signal<any>(this.getUserFromStorage());

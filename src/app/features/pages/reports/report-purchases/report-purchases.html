@@ -1,44 +1,56 @@
-<div class="work-view report-view">
+<div class="shared-page work-view report-view">
 
     <!-- HEADER -->
     <div
         class="report-heading">
-        <div>
-            <h1 class="text-xl font-extrabold text-gray-900 flex items-center gap-3 m-0">
-                <span class="p-2 bg-pink-50 text-pink-600 rounded-xl">
-                    <i class="pi pi-shopping-cart text-lg"></i>
-                </span>
-                Reporte de Compras
-            </h1>
-            <p class="text-xs text-gray-400 mt-1 m-0">Análisis de compras e inversión por período</p>
-        </div>
+    <app-section-heading heading="Reporte de Compras" description="Análisis de compras e inversión por período" icon="pi-shopping-cart" />
+        <button type="button" class="workspace-action" (click)="exportCsv()" [disabled]="loading() || !detalle().length">Exportar compras a CSV</button>
 
-        <div class="flex items-center gap-3 flex-wrap">
-            <div class="flex items-center gap-2">
-                <div class="flex flex-col gap-1">
-                    <label for="report-Desde" class="text-[10px] font-bold text-slate-400 uppercase">Desde</label>
-                    <input id="report-Desde" type="date" [value]="from()" (change)="from.set($any($event.target).value)"
-                        class="text-xs border border-gray-200 rounded-xl px-3 py-2 outline-none focus:border-pink-300 cursor-pointer" />
-                </div>
-                <div class="flex flex-col gap-1">
-                    <label for="report-Hasta" class="text-[10px] font-bold text-slate-400 uppercase">Hasta</label>
-                    <input id="report-Hasta" type="date" [value]="to()" (change)="to.set($any($event.target).value)"
-                        class="text-xs border border-gray-200 rounded-xl px-3 py-2 outline-none focus:border-pink-300 cursor-pointer" />
-                </div>
-            </div>
-            <div class="flex items-center gap-2 mt-4">
-                <button (click)="onGenerar()" [disabled]="loading()"
-                    class="flex items-center gap-2 bg-pink-500 hover:bg-pink-600 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer disabled:opacity-50">
-                    <i [class]="loading() ? 'pi pi-spin pi-spinner' : 'pi pi-refresh'" class="text-xs"></i>
-                    {{ loading() ? 'Generando...' : 'Generar' }}
-                </button>
-                <button (click)="onLimpiar()"
-                    class="flex items-center gap-2 bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer">
-                    <i class="pi pi-times text-xs"></i> Limpiar
-                </button>
-            </div>
-        </div>
+        
     </div>
+
+    @if (generated()) {
+    <app-collapsible-summary title="Resumen de compras" panelId="report-purchases-summary">
+    <div class="metric-grid">
+        <app-indicator-card icon="pi pi-shopping-cart">
+      <span indicatorLabel>Total Compras</span>
+      <span class="text-3xl font-black text-gray-800 m-0">{{ resumen()?.totalCompras ?? 0 }}</span>
+<span class="text-xs font-bold text-pink-400 mt-1 flex items-center gap-1">
+                        <i class="pi pi-list"></i> Movimientos
+                    </span>
+    </app-indicator-card>
+
+        <app-indicator-card icon="pi pi-dollar">
+      <span indicatorLabel>Inversión Total</span>
+      <span class="text-2xl font-black text-gray-800 m-0">S/ {{ resumen()?.totalMonto | number:'1.2-2'
+                        }}</span>
+<span class="text-xs font-bold text-green-400 mt-1 flex items-center gap-1">
+                        <i class="pi pi-dollar"></i> En el período
+                    </span>
+    </app-indicator-card>
+
+        <app-indicator-card icon="pi pi-calculator">
+      <span indicatorLabel>Promedio/Compra</span>
+      <span class="text-2xl font-black text-gray-800 m-0">S/ {{ resumen()?.promedio | number:'1.2-2'
+                        }}</span>
+<span class="text-xs font-bold text-blue-400 mt-1 flex items-center gap-1">
+                        <i class="pi pi-calculator"></i> Por orden
+                    </span>
+    </app-indicator-card>
+
+        <app-indicator-card icon="pi pi-truck">
+      <span indicatorLabel>Proveedores</span>
+      <span class="text-3xl font-black text-gray-800 m-0">{{ resumen()?.totalProveedores ?? 0 }}</span>
+<span class="text-xs font-bold text-orange-400 mt-1 flex items-center gap-1">
+                        <i class="pi pi-truck"></i> Distintos
+                    </span>
+    </app-indicator-card>
+    </div>
+  </app-collapsible-summary>
+    }
+
+    <app-report-period-filter [(from)]="from" [(to)]="to" [loading]="loading()" actionLabel="Generar"
+      (generate)="onGenerar()" (resetPeriod)="onLimpiar()" />
 
     @if (error()) {
     <div role="alert" class="p-3 bg-red-50 border border-red-100 rounded-xl text-red-600 text-xs flex items-center gap-2">
@@ -48,75 +60,10 @@
 
     @if (generated()) {
 
-    <!-- KPIs -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-2xl border border-pink-100 shadow-sm p-5">
-            <div class="flex items-start justify-between">
-                <div class="flex flex-col">
-                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Total Compras</span>
-                    <span class="text-3xl font-black text-gray-800 m-0">{{ resumen()?.totalCompras ?? 0 }}</span>
-                    <span class="text-xs font-bold text-pink-400 mt-1 flex items-center gap-1">
-                        <i class="pi pi-list"></i> Movimientos
-                    </span>
-                </div>
-                <div class="w-12 h-12 rounded-2xl bg-pink-50 flex items-center justify-center">
-                    <i class="pi pi-shopping-cart text-pink-500 text-xl"></i>
-                </div>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-green-100 shadow-sm p-5">
-            <div class="flex items-start justify-between">
-                <div class="flex flex-col">
-                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Inversión Total</span>
-                    <span class="text-2xl font-black text-gray-800 m-0">S/ {{ resumen()?.totalMonto | number:'1.2-2'
-                        }}</span>
-                    <span class="text-xs font-bold text-green-400 mt-1 flex items-center gap-1">
-                        <i class="pi pi-dollar"></i> En el período
-                    </span>
-                </div>
-                <div class="w-12 h-12 rounded-2xl bg-green-50 flex items-center justify-center">
-                    <i class="pi pi-dollar text-green-500 text-xl"></i>
-                </div>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-blue-100 shadow-sm p-5">
-            <div class="flex items-start justify-between">
-                <div class="flex flex-col">
-                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Promedio/Compra</span>
-                    <span class="text-2xl font-black text-gray-800 m-0">S/ {{ resumen()?.promedio | number:'1.2-2'
-                        }}</span>
-                    <span class="text-xs font-bold text-blue-400 mt-1 flex items-center gap-1">
-                        <i class="pi pi-calculator"></i> Por orden
-                    </span>
-                </div>
-                <div class="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center">
-                    <i class="pi pi-calculator text-blue-500 text-xl"></i>
-                </div>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-orange-100 shadow-sm p-5">
-            <div class="flex items-start justify-between">
-                <div class="flex flex-col">
-                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Proveedores</span>
-                    <span class="text-3xl font-black text-gray-800 m-0">{{ resumen()?.totalProveedores ?? 0 }}</span>
-                    <span class="text-xs font-bold text-orange-400 mt-1 flex items-center gap-1">
-                        <i class="pi pi-truck"></i> Distintos
-                    </span>
-                </div>
-                <div class="w-12 h-12 rounded-2xl bg-orange-50 flex items-center justify-center">
-                    <i class="pi pi-truck text-orange-500 text-xl"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- GRÁFICAS -->
+<!-- GRÁFICAS -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
-        <div class="lg:col-span-2 bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+        <div class="surface-panel lg:col-span-2 bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
             <div class="flex items-center justify-between mb-4">
                 <div>
                     <p class="text-sm font-bold text-slate-700 m-0">Inversión por proveedor</p>
@@ -131,7 +78,7 @@
             </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+        <div class="surface-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
             <div class="flex items-center justify-between mb-4">
                 <div>
                     <p class="text-sm font-bold text-slate-700 m-0">Distribución proveedores</p>
@@ -149,7 +96,7 @@
     </div>
 
     <!-- TOP PROVEEDORES -->
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+    <div class="surface-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
         <div class="flex items-center justify-between mb-4">
             <div>
                 <p class="text-sm font-bold text-slate-700 m-0">Ranking de proveedores</p>
@@ -183,7 +130,7 @@
     </div>
 
     <!-- TABLA DETALLE -->
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex flex-col gap-4">
+    <div class="surface-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex flex-col gap-4">
         <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-700 flex items-center gap-2 m-0">
                 <i class="pi pi-table text-pink-400"></i> Detalle de compras
@@ -214,7 +161,7 @@
                 </ng-template>
                 <ng-template #body let-c>
                     <tr class="hover:bg-pink-50/30 transition-colors">
-                        <td class="px-4 py-3"><span class="text-xs text-gray-600">{{ c.movementDate }}</span></td>
+                        <td class="px-4 py-3"><span class="text-xs text-gray-600">{{ (c.movementDate | date:'dd/MM/yyyy HH:mm') ?? '—' }}</span></td>
                         <td class="px-4 py-3">
                             <div class="flex items-center gap-2">
                                 <div class="w-7 h-7 rounded-full bg-blue-100 flex items-center justify-center shrink-0">

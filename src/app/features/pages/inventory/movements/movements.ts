@@ -1,3 +1,5 @@
+import { SectionHeading } from '../../../../shared/components/section-heading/section-heading';
+import { CollapsibleSummary } from '../../../../shared/components/collapsible-summary/collapsible-summary';
 import { ActivatedRoute } from '@angular/router';
 import { Component, inject, OnInit, signal, computed } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
@@ -22,7 +24,7 @@ import { MovementsNew } from './movements-new/movements-new';
 @Component({
   selector: 'app-movements',
   standalone: true,
-  imports: [
+  imports: [SectionHeading, CollapsibleSummary, 
     MovementsSidebar,
     MovementsTable,
     InventoryDetail,
@@ -32,7 +34,7 @@ import { MovementsNew } from './movements-new/movements-new';
     MovementsNew
   ],
   templateUrl: './movements.html',
-  styleUrl: './movements.css',
+
 })
 export class Movements implements OnInit {
   private readonly api = inject(Api);

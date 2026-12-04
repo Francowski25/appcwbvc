@@ -2,14 +2,14 @@
     class="data-panel bg-white rounded-2xl border border-slate-200 shadow-[0_4px_25px_-4px_rgba(236,72,153,0.08)] flex flex-col overflow-hidden">
 
     <div
-        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 bg-gradient-to-r from-pink-50/80 via-white to-rose-50/50 border-b border-pink-100/60">
+        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 bg-slate-50 border-b border-pink-100/60">
         <div class="flex items-center gap-3">
             <div class="bg-pink-500 text-white p-2.5 rounded-xl shadow-md shadow-pink-500/25">
                 <i class="pi pi-users text-base"></i>
             </div>
             <div>
                 <h2 class="text-sm font-black text-slate-900 tracking-tight">Directorio de Clientes</h2>
-                <p class="text-[11px] text-pink-600 font-bold mt-0.5">
+                <p class="text-xs text-pink-600 font-bold mt-0.5">
                     {{ filtrados().length }} {{ filtrados().length === 1 ? 'cliente encontrado' : 'clientes encontrados'
                     }}
                 </p>
@@ -32,27 +32,16 @@
     </div>
 
     @if (error()) {
-    <div
-        class="mx-5 mt-4 p-4 bg-rose-50 border border-rose-200 rounded-2xl text-rose-700 text-xs flex items-start gap-3 shadow-2xs">
-        <i class="pi pi-exclamation-circle text-base text-rose-600 mt-0.5"></i>
-        <div class="flex-1">
-            <p class="font-black text-rose-800">Ha ocurrido un error</p>
-            <p class="text-rose-600/90 font-medium mt-0.5">{{ error() }}</p>
-        </div>
-    </div>
+    <app-list-error [message]="error()" />
     }
 
     @if (loading()) {
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-3.5 p-5">
-        @for (i of [1, 2, 3, 4, 5, 6, 7, 8, 9]; track i) {
-        <div class="h-[290px] rounded-2xl bg-slate-100 animate-pulse border border-slate-200/60"></div>
-        }
-    </div>
+    <app-list-loading [count]="9" />
     }
 
     @else if (filtrados().length > 0) {
     <div
-        class="p-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-3.5 bg-slate-50/50">
+        class="p-5 listing-cards gap-3.5 bg-slate-50/50">
         @for (cliente of paginados(); track cliente.id ?? cliente.documentNumber) {
         <div (click)="seleccionar.emit(cliente)"
             class="group relative bg-white border-2 border-slate-100 hover:border-pink-400 rounded-2xl p-4 shadow-xs hover:shadow-xl hover:shadow-pink-500/10 transition-all duration-300 flex flex-col justify-between cursor-pointer">
@@ -61,7 +50,7 @@
                 <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
                     <div class="flex-1 min-w-0">
                         <span
-                            class="text-[9px] font-black tracking-wider text-pink-500 uppercase block mb-0.5">CLIENTE</span>
+                            class="text-xs font-black tracking-wider text-pink-500 uppercase block mb-0.5">CLIENTE</span>
                     </div>
 
                     <button type="button" (click)="$event.stopPropagation(); cambiarEstado.emit(cliente)"
@@ -69,14 +58,14 @@
                         class="shrink-0 cursor-pointer border-none bg-transparent p-0">
                         @if (cliente.status?.toLowerCase() === 'activo' || !cliente.status) {
                         <span
-                            class="inline-flex items-center gap-1.5 text-[10px] font-black text-emerald-800 bg-emerald-100/90 hover:bg-emerald-200 border border-emerald-300 px-2.5 py-0.5 rounded-full transition-colors shadow-2xs">
-                            <i class="pi pi-check-circle text-emerald-600 text-[11px]"></i>
+                            class="inline-flex items-center gap-1.5 text-xs font-black text-emerald-800 bg-emerald-100/90 hover:bg-emerald-200 border border-emerald-300 px-2.5 py-0.5 rounded-full transition-colors shadow-2xs">
+                            <i class="pi pi-check-circle text-emerald-600 text-xs"></i>
                             <span>Activo</span>
                         </span>
                         } @else {
                         <span
-                            class="inline-flex items-center gap-1.5 text-[10px] font-black text-rose-600 bg-rose-100/80 hover:bg-rose-200 border border-rose-300 px-2.5 py-0.5 rounded-full transition-colors shadow-2xs">
-                            <i class="pi pi-ban text-rose-600 text-[11px]"></i>
+                            class="inline-flex items-center gap-1.5 text-xs font-black text-rose-600 bg-rose-100/80 hover:bg-rose-200 border border-rose-300 px-2.5 py-0.5 rounded-full transition-colors shadow-2xs">
+                            <i class="pi pi-ban text-rose-600 text-xs"></i>
                             <span>Inactivo</span>
                         </span>
                         }
@@ -92,8 +81,8 @@
                     <div class="flex flex-wrap gap-1.5 mt-2">
                         @if (cliente.documentType) {
                         <span
-                            class="inline-flex items-center gap-1 text-[10px] font-bold text-pink-700 bg-pink-50/80 px-2 py-0.5 rounded-md border border-pink-200 uppercase">
-                            <i class="pi pi-id-card text-[9px] text-pink-500"></i>
+                            class="inline-flex items-center gap-1 text-xs font-bold text-pink-700 bg-pink-50/80 px-2 py-0.5 rounded-md border border-pink-200 uppercase">
+                            <i class="pi pi-id-card text-xs text-pink-500"></i>
                             {{ cliente.documentType }}
                         </span>
                         }
@@ -104,7 +93,7 @@
                     class="my-3 w-full h-32 rounded-xl bg-gradient-to-b from-slate-50 via-pink-50/20 to-pink-50/30 border border-pink-100/70 flex flex-col items-center justify-center p-3 relative overflow-hidden group-hover:border-pink-300/80 transition-all duration-300">
 
                     <div
-                        class="relative w-14 h-14 rounded-2xl bg-gradient-to-tr from-pink-500 to-rose-400 text-white flex items-center justify-center shadow-lg shadow-pink-500/20 border-2 border-white transition-transform duration-300 group-hover:scale-110">
+                        class="relative w-14 h-14 rounded-2xl bg-pink-700 text-white flex items-center justify-center shadow-lg shadow-pink-500/20 border-2 border-white transition-transform duration-300 group-hover:scale-110">
                         <span class="text-xl font-black tracking-tight drop-shadow-xs">
                             {{ cliente.name?.charAt(0)?.toUpperCase() ?? 'C' }}
                         </span>
@@ -112,9 +101,9 @@
 
                     <div
                         class="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/80 border border-pink-100 shadow-2xs group-hover:border-pink-300 group-hover:bg-pink-50/60 transition-all duration-300">
-                        <i class="pi pi-id-card text-pink-500 text-[10px]"></i>
+                        <i class="pi pi-id-card text-pink-500 text-xs"></i>
                         <span
-                            class="text-[10px] font-black text-slate-600 font-mono tracking-wider group-hover:text-pink-700 transition-colors">
+                            class="text-xs font-black text-slate-600 font-mono tracking-wider group-hover:text-pink-700 transition-colors">
                             {{ cliente.documentNumber ?? cliente.dni ?? 'Sin DNI' }}
                         </span>
                     </div>
@@ -125,9 +114,9 @@
             <div class="pt-2 border-t border-slate-100">
                 <div
                     class="flex items-center justify-between bg-slate-900 text-white px-3 py-2 rounded-xl border border-slate-800 shadow-inner">
-                    <span class="text-[8px] font-black text-slate-400 uppercase tracking-wider">Fecha Registro</span>
+                    <span class="text-xs font-black text-slate-400 uppercase tracking-wider">Fecha Registro</span>
                     <span class="text-xs font-black text-pink-400 font-mono">
-                        {{ cliente.createdAt ?? 'Reciente' }}
+                        {{ (cliente.createdAt | date:'dd/MM/yyyy HH:mm') ?? 'Reciente' }}
                     </span>
                 </div>
             </div>

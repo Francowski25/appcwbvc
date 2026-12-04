@@ -14,7 +14,7 @@ import { Tooltip } from 'primeng/tooltip';
     Tooltip
   ],
   templateUrl: './user-details.html',
-  styleUrl: './user-details.css'
+
 })
 export class UserDetails {
   usuario = input<any>(null);

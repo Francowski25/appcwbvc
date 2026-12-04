@@ -1,5 +1,5 @@
 <div class="record-panel px-6 max-w-4xl mx-auto animate-fade-in">
-    <div class="card bg-white rounded-2xl border border-pink-100 w-full p-6 shadow-sm">
+    <div class="surface-panel card bg-white rounded-2xl border border-pink-100 w-full p-6 shadow-sm">
         <form [formGroup]="frmInsertProduct" (ngSubmit)="sendInsertProduct($event)" novalidate>
 
             <div class="flex flex-col sm:flex-row items-center gap-5 mb-6 pb-6 border-b border-pink-50">
@@ -36,12 +36,12 @@
                     <label class="text-xs font-bold text-slate-400 uppercase tracking-wider">
                         Nombre del Producto <span class="text-pink-400">*</span>
                     </label>
-                    <input pInputText formControlName="name" placeholder="Ej. Paracetamol 500mg"
+                    <input aria-label="Ej. Paracetamol 500mg" pInputText formControlName="name" placeholder="Ej. Paracetamol 500mg"
                         [readonly]="formDisabled()"
                         class="w-full text-xs py-2.5 rounded-xl border-gray-200 focus:border-pink-300" />
                     @if((nameFb.touched || nameFb.dirty) && nameFb.hasError('required')) {
-                    <small class="text-[11px] text-red-500 font-medium flex items-center gap-1 animate-slide-down">
-                        <i class="pi pi-exclamation-circle text-[10px]"></i> El nombre es requerido.
+                    <small class="text-xs text-red-500 font-medium flex items-center gap-1 animate-slide-down">
+                        <i class="pi pi-exclamation-circle text-xs"></i> El nombre es requerido.
                     </small>
                     }
                 </div>
@@ -50,12 +50,12 @@
                     <label class="text-xs font-bold text-slate-400 uppercase tracking-wider">
                         Código de Barras <span class="text-pink-400">*</span>
                     </label>
-                    <input pInputText formControlName="barcode" placeholder="Ej. 7501234567891"
+                    <input aria-label="Ej. 7501234567891" pInputText formControlName="barcode" placeholder="Ej. 7501234567891"
                         [readonly]="formDisabled()"
                         class="w-full text-xs py-2.5 rounded-xl border-gray-200 focus:border-pink-300" />
                     @if((barcodeFb.touched || barcodeFb.dirty) && barcodeFb.hasError('required')) {
-                    <small class="text-[11px] text-red-500 font-medium flex items-center gap-1 animate-slide-down">
-                        <i class="pi pi-exclamation-circle text-[10px]"></i> El código de barras es requerido.
+                    <small class="text-xs text-red-500 font-medium flex items-center gap-1 animate-slide-down">
+                        <i class="pi pi-exclamation-circle text-xs"></i> El código de barras es requerido.
                     </small>
                     }
                 </div>
@@ -66,7 +66,7 @@
                     </label>
 
                     <div class="relative">
-                        <input pInputText type="text" [value]="categorySearchText()" (input)="onSearchCategory($event)"
+                        <input aria-label="Buscar categoría..." pInputText type="text" [value]="categorySearchText()" (input)="onSearchCategory($event)"
                             (focus)="onFocusCategory()" (blur)="onBlurCategory()" [disabled]="formDisabled()"
                             placeholder="Buscar categoría..."
                             class="w-full text-xs py-2.5 rounded-xl border-gray-200 focus:border-pink-300" />
@@ -91,8 +91,8 @@
                     </div>
 
                     @if((categoryFb.touched || categoryFb.dirty) && categoryFb.hasError('required')) {
-                    <small class="text-[11px] text-red-500 font-medium flex items-center gap-1 animate-slide-down">
-                        <i class="pi pi-exclamation-circle text-[10px]"></i> Debe seleccionar una categoría.
+                    <small class="text-xs text-red-500 font-medium flex items-center gap-1 animate-slide-down">
+                        <i class="pi pi-exclamation-circle text-xs"></i> Debe seleccionar una categoría.
                     </small>
                     }
                 </div>
@@ -103,7 +103,7 @@
                     </label>
 
                     <div class="relative">
-                        <input pInputText type="text" [value]="laboratorySearchText()"
+                        <input aria-label="Buscar laboratorio..." pInputText type="text" [value]="laboratorySearchText()"
                             (input)="onSearchLaboratory($event)" (focus)="onFocusLaboratory()"
                             (blur)="onBlurLaboratory()" [disabled]="formDisabled()" placeholder="Buscar laboratorio..."
                             class="w-full text-xs py-2.5 rounded-xl border-gray-200 focus:border-pink-300" />
@@ -129,8 +129,8 @@
                     </div>
 
                     @if((laboratoryFb.touched || laboratoryFb.dirty) && laboratoryFb.hasError('required')) {
-                    <small class="text-[11px] text-red-500 font-medium flex items-center gap-1 animate-slide-down">
-                        <i class="pi pi-exclamation-circle text-[10px]"></i> Debe seleccionar un laboratorio.
+                    <small class="text-xs text-red-500 font-medium flex items-center gap-1 animate-slide-down">
+                        <i class="pi pi-exclamation-circle text-xs"></i> Debe seleccionar un laboratorio.
                     </small>
                     }
                 </div>
@@ -148,8 +148,8 @@
                         placeholder="S/ 0.00" [disabled]="isLoading()" styleClass="w-full"
                         inputStyleClass="w-full text-xs py-2.5 rounded-xl border-gray-200 focus:border-pink-300" />
                     @if((priceSaleFb.touched || priceSaleFb.dirty) && priceSaleFb.hasError('required')) {
-                    <small class="text-[11px] text-red-500 font-medium flex items-center gap-1 animate-slide-down">
-                        <i class="pi pi-exclamation-circle text-[10px]"></i> Campo requerido.
+                    <small class="text-xs text-red-500 font-medium flex items-center gap-1 animate-slide-down">
+                        <i class="pi pi-exclamation-circle text-xs"></i> Campo requerido.
                     </small>
                     }
                 </div>
@@ -162,8 +162,8 @@
                         styleClass="w-full"
                         inputStyleClass="w-full text-xs py-2.5 rounded-xl border-gray-200 focus:border-pink-300" />
                     @if((totalStockFb.touched || totalStockFb.dirty) && totalStockFb.hasError('required')) {
-                    <small class="text-[11px] text-red-500 font-medium flex items-center gap-1 animate-slide-down">
-                        <i class="pi pi-exclamation-circle text-[10px]"></i> Campo requerido.
+                    <small class="text-xs text-red-500 font-medium flex items-center gap-1 animate-slide-down">
+                        <i class="pi pi-exclamation-circle text-xs"></i> Campo requerido.
                     </small>
                     }
                 </div>
@@ -176,8 +176,8 @@
                         [disabled]="isLoading()" styleClass="w-full"
                         inputStyleClass="w-full text-xs py-2.5 rounded-xl border-gray-200 focus:border-pink-300" />
                     @if((stockMinimumFb.touched || stockMinimumFb.dirty) && stockMinimumFb.hasError('required')) {
-                    <small class="text-[11px] text-red-500 font-medium flex items-center gap-1 animate-slide-down">
-                        <i class="pi pi-exclamation-circle text-[10px]"></i> Campo requerido.
+                    <small class="text-xs text-red-500 font-medium flex items-center gap-1 animate-slide-down">
+                        <i class="pi pi-exclamation-circle text-xs"></i> Campo requerido.
                     </small>
                     }
                 </div>
@@ -227,7 +227,7 @@
             <hr class="border-pink-50 my-4">
 
             <div class="flex justify-between items-center flex-wrap gap-3">
-                <small class="text-[11px] text-gray-400">
+                <small class="text-xs text-gray-400">
                     <span class="text-pink-400">*</span> Campos obligatorios
                 </small>
                 <div class="flex gap-3 items-center">

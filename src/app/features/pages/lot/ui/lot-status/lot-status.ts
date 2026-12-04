@@ -5,7 +5,7 @@ import { ChartModule } from 'primeng/chart';
   selector: 'app-lot-status',
   imports: [ChartModule],
   templateUrl: './lot-status.html',
-  styleUrl: './lot-status.css',
+
 })
 export class LotStatus {
   lotes = input.required<any[]>();

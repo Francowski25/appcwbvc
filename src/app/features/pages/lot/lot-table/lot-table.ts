@@ -1,3 +1,6 @@
+import { ListLoading } from '../../../../shared/components/list-loading/list-loading';
+import { formatIsoDate } from '../../../../shared/utils/format-iso-date';
+import { ListError } from '../../../../shared/components/list-error/list-error';
 import { Component, input, output, signal, computed } from '@angular/core';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { PaginatorModule } from 'primeng/paginator';
@@ -5,7 +8,7 @@ import { PaginatorModule } from 'primeng/paginator';
 @Component({
   selector: 'app-lot-table',
   standalone: true,
-  imports: [
+  imports: [ListLoading, ListError, 
     CommonModule,
     PaginatorModule,
     DecimalPipe
@@ -74,13 +77,7 @@ export class LotTable {
     };
   }
 
-  formatIsoDate(dateStr?: string | null): string {
-    if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
-      return dateStr || 'No registrada';
-    }
-    const [y, m, d] = dateStr.split('-');
-    return `${d}/${m}/${y}`;
-  }
+  readonly formatIsoDate = (value?: string | null) => formatIsoDate(value, 'No registrada');
 
   getDaysLabel(lote: any): string {
     if (lote?.daysToExpire === null || lote?.daysToExpire === undefined) {

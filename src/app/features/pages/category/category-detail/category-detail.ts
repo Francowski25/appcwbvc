@@ -15,7 +15,7 @@ import { InputTextModule } from 'primeng/inputtext';
     InputTextModule
   ],
   templateUrl: './category-detail.html',
-  styleUrl: './category-detail.css',
+
 })
 export class CategoryDetail {
   categoria = input<any>(null);

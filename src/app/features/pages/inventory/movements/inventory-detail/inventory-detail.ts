@@ -11,7 +11,7 @@ import { DialogModule } from 'primeng/dialog';
     DialogModule
   ],
   templateUrl: './inventory-detail.html',
-  styleUrl: './inventory-detail.css',
+
 })
 export class InventoryDetail {
   visible = input<boolean>(false);

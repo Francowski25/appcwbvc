@@ -1,53 +1,37 @@
-<div class="work-view">
+<div class="shared-page work-view list-page stacked-list">
 
   <header class="view-heading">
-    <div><h1>Personal</h1><p>Busca cuentas y revisa su rol y estado de acceso.</p></div>
+    <app-section-heading heading="Personal" description="Busca cuentas y revisa su rol y estado de acceso." />
     <dl class="view-metrics">
       <div><dt>Cuentas</dt><dd>{{ totalUsuarios() }}</dd></div>
-      <div><dt>Activas / inactivas</dt><dd>{{ totalActivos() }} / {{ totalInactivos() }}</dd></div>
+      <div><dt>Activas</dt><dd>{{ totalActivos() }}</dd></div>
     </dl>
   </header>
 
-  <details class="view-indicators">
-      <summary>Resumen del personal</summary>
+  <app-collapsible-summary title="Resumen del personal" panelId="users-getall-summary">
     <app-user-kpi [total]="totalUsuarios()" [activos]="totalActivos()" [inactivos]="totalInactivos()"
       [admins]="totalesPorRol().administrador" [quimicos]="totalesPorRol().quimico"
       [vendedores]="totalesPorRol().vendedor" class="w-full block" />
-  </details>
+  </app-collapsible-summary>
 
-  <main class="flex flex-col lg:flex-row gap-6 items-start w-full">
-
-    <app-users-table class="block w-full flex-1 min-w-0" [usuariosData]="filtrados()" [loadingState]="loading()"
-      (editarUser)="onEditar($event)" (cambiarPassword)="onChangePassword($event)"
-      (cambiarEstado)="onToggleStatus($event)" (crearUsuario)="onCrearUsuario()" />
-
-    <app-users-sidebar class="block w-full lg:w-80 shrink-0" [busquedaValue]="busqueda()" [roleValue]="rol()"
+  <app-users-sidebar [busquedaValue]="busqueda()" [roleValue]="rol()"
       [estadoValue]="estado()" [totalUsuarios]="totalUsuarios()" [activo]="totalActivos()" [inactivo]="totalInactivos()"
       [countsByRole]="totalesPorRol()" (busquedaChange)="onBusquedaChange($event)" (roleChange)="rol.set($event)"
       (estadoChange)="estado.set($event)" />
 
-  </main>
+  <app-users-table [usuariosData]="filtrados()" [loadingState]="loading()"
+      (editarUser)="onEditar($event)" (cambiarPassword)="onChangePassword($event)"
+      (cambiarEstado)="onToggleStatus($event)" (crearUsuario)="onCrearUsuario()" />
 
   <p-confirmDialog />
 
   <p-dialog [visible]="showInsertDialog()" (visibleChange)="showInsertDialog.set($event)" [modal]="true"
     [draggable]="false" [resizable]="false" [style]="{ width: '52rem' }" [breakpoints]="{ '768px': '95vw' }"
-    [dismissableMask]="false" styleClass="!rounded-2xl !p-0 overflow-hidden shadow-2xl border-0"
+    [dismissableMask]="false" styleClass="shared-dialog !p-0 overflow-hidden"
     (onHide)="insertUserComp.resetForm()">
 
     <ng-template #header>
-      <div class="flex items-center gap-3.5 py-1">
-        <div
-          class="w-11 h-11 rounded-2xl bg-pink-100/80 flex items-center justify-center text-pink-600 border border-pink-200/60 shrink-0 shadow-xs">
-          <i class="pi pi-user-plus text-xl"></i>
-        </div>
-        <div class="text-left">
-          <h2 class="font-bold text-base md:text-lg text-slate-800 leading-tight">Registrar Nuevo Usuario</h2>
-          <p class="text-[11px] md:text-xs text-slate-500 mt-0.5 leading-normal font-normal">
-            Complete el formulario para crear una nueva cuenta en el sistema de la botica.
-          </p>
-        </div>
-      </div>
+      <app-section-heading heading="Registrar Nuevo Usuario" description="Complete el formulario para crear una nueva cuenta en el sistema de la botica." [level]="2" icon="pi-user-plus" />
     </ng-template>
 
     <ng-template #icons>
@@ -65,21 +49,10 @@
 
   <p-dialog [visible]="showDetailsDialog()" (visibleChange)="showDetailsDialog.set($event)" [modal]="true"
     [draggable]="false" [resizable]="false" [style]="{ width: '52rem' }" [breakpoints]="{ '768px': '95vw' }"
-    [dismissableMask]="false" styleClass="!rounded-2xl !p-0 overflow-hidden shadow-2xl border-0">
+    [dismissableMask]="false" styleClass="shared-dialog !p-0 overflow-hidden">
 
     <ng-template #header>
-      <div class="flex items-center gap-3.5 py-1">
-        <div
-          class="w-11 h-11 rounded-2xl bg-pink-100/80 flex items-center justify-center text-pink-600 border border-pink-200/60 shrink-0 shadow-xs">
-          <i class="pi pi-user text-xl"></i>
-        </div>
-        <div class="text-left">
-          <h2 class="font-bold text-base md:text-lg text-slate-800 leading-tight">Detalles y Edición de Usuario</h2>
-          <p class="text-[11px] md:text-xs text-slate-500 mt-0.5 leading-normal font-normal">
-            Consulte o modifique la información de la cuenta de usuario seleccionada.
-          </p>
-        </div>
-      </div>
+      <app-section-heading heading="Detalles y Edición de Usuario" description="Consulte o modifique la información de la cuenta de usuario seleccionada." [level]="2" icon="pi-user" />
     </ng-template>
 
     <ng-template #icons>

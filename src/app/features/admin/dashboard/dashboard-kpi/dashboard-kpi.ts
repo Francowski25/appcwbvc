@@ -1,10 +1,12 @@
+import { IndicatorCard } from '../../../../shared/components/indicator-card/indicator-card';
+import { AnimatedCount } from '../../../../shared/components/animated-count/animated-count';
 import { Component, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-dashboard-kpi',
   standalone: true,
-  imports: [CommonModule],
+  imports: [IndicatorCard, AnimatedCount, CommonModule],
   templateUrl: './dashboard-kpi.html'
 })
 export class DashboardKpi {

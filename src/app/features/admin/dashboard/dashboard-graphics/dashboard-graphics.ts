@@ -6,7 +6,7 @@ import { UIChart } from 'primeng/chart';
   selector: 'app-dashboard-graphics',
   imports: [DecimalPipe, UIChart],
   templateUrl: './dashboard-graphics.html',
-  styleUrl: './dashboard-graphics.css',
+
 })
 
 export class DashboardGraphics {

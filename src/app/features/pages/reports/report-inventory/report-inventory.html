@@ -1,44 +1,52 @@
-<div class="work-view report-view">
+<div class="shared-page work-view report-view">
 
     <!-- HEADER -->
     <div
         class="report-heading">
-        <div>
-            <h1 class="text-xl font-extrabold text-gray-900 flex items-center gap-3 m-0">
-                <span class="p-2 bg-pink-50 text-pink-600 rounded-xl">
-                    <i class="pi pi-box text-lg"></i>
-                </span>
-                Reporte de Inventario
-            </h1>
-            <p class="text-xs text-gray-400 mt-1 m-0">Estado del inventario y movimientos por período</p>
-        </div>
+    <app-section-heading heading="Reporte de Inventario" description="Estado del inventario y movimientos por período" icon="pi-box" />
+        <button type="button" class="workspace-action" (click)="exportCsv()" [disabled]="loading() || !movimientos().length">Exportar movimientos a CSV</button>
 
-        <div class="flex items-center gap-3 flex-wrap">
-            <div class="flex items-center gap-2">
-                <div class="flex flex-col gap-1">
-                    <label for="report-Desde" class="text-[10px] font-bold text-slate-400 uppercase">Desde</label>
-                    <input id="report-Desde" type="date" [value]="from()" (change)="from.set($any($event.target).value)"
-                        class="text-xs border border-gray-200 rounded-xl px-3 py-2 outline-none focus:border-pink-300 cursor-pointer" />
-                </div>
-                <div class="flex flex-col gap-1">
-                    <label for="report-Hasta" class="text-[10px] font-bold text-slate-400 uppercase">Hasta</label>
-                    <input id="report-Hasta" type="date" [value]="to()" (change)="to.set($any($event.target).value)"
-                        class="text-xs border border-gray-200 rounded-xl px-3 py-2 outline-none focus:border-pink-300 cursor-pointer" />
-                </div>
-            </div>
-            <div class="flex items-center gap-2 mt-4">
-                <button (click)="onGenerar()" [disabled]="loading()"
-                    class="flex items-center gap-2 bg-pink-500 hover:bg-pink-600 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer disabled:opacity-50">
-                    <i [class]="loading() ? 'pi pi-spin pi-spinner' : 'pi pi-refresh'" class="text-xs"></i>
-                    {{ loading() ? 'Generando...' : 'Generar movimientos' }}
-                </button>
-                <button (click)="onLimpiar()"
-                    class="flex items-center gap-2 bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer">
-                    <i class="pi pi-times text-xs"></i> Limpiar
-                </button>
-            </div>
-        </div>
+        
     </div>
+
+    <app-collapsible-summary title="Resumen de inventario" panelId="report-inventory-summary">
+    <div class="metric-grid">
+        <app-indicator-card icon="pi pi-box">
+      <span indicatorLabel>Total Productos</span>
+      <span class="text-3xl font-black text-gray-800 m-0">{{ productos().length }}</span>
+<span class="text-xs font-bold text-pink-400 mt-1 flex items-center gap-1">
+                        <i class="pi pi-box"></i> En catálogo
+                    </span>
+    </app-indicator-card>
+
+        <app-indicator-card icon="pi pi-exclamation-triangle">
+      <span indicatorLabel>Stock Crítico</span>
+      <span class="text-3xl font-black text-gray-800 m-0">{{ stockCritico() }}</span>
+<span class="text-xs font-bold text-red-400 mt-1 flex items-center gap-1">
+                        <i class="pi pi-exclamation-triangle"></i> Bajo el mínimo
+                    </span>
+    </app-indicator-card>
+
+        <app-indicator-card icon="pi pi-ban">
+      <span indicatorLabel>Agotados</span>
+      <span class="text-3xl font-black text-gray-800 m-0">{{ agotados() }}</span>
+<span class="text-xs font-bold text-orange-400 mt-1 flex items-center gap-1">
+                        <i class="pi pi-ban"></i> Stock cero
+                    </span>
+    </app-indicator-card>
+
+        <app-indicator-card icon="pi pi-dollar">
+      <span indicatorLabel>Valor Almacén</span>
+      <span class="text-2xl font-black text-gray-800 m-0">S/ {{ valorAlmacen() | number:'1.2-2' }}</span>
+<span class="text-xs font-bold text-green-400 mt-1 flex items-center gap-1">
+                        <i class="pi pi-dollar"></i> Inversión total
+                    </span>
+    </app-indicator-card>
+    </div>
+  </app-collapsible-summary>
+
+    <app-report-period-filter [(from)]="from" [(to)]="to" [loading]="loading()" actionLabel="Generar movimientos"
+      (generate)="onGenerar()" (resetPeriod)="onLimpiar()" />
 
     @if (error()) {
     <div role="alert" class="p-3 bg-red-50 border border-red-100 rounded-xl text-red-600 text-xs flex items-center gap-2">
@@ -46,71 +54,8 @@
     </div>
     }
 
-    <!-- KPIs ESTÁTICOS (siempre visibles) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-2xl border border-pink-100 shadow-sm p-5">
-            <div class="flex items-start justify-between">
-                <div class="flex flex-col">
-                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Total Productos</span>
-                    <span class="text-3xl font-black text-gray-800 m-0">{{ productos().length }}</span>
-                    <span class="text-xs font-bold text-pink-400 mt-1 flex items-center gap-1">
-                        <i class="pi pi-box"></i> En catálogo
-                    </span>
-                </div>
-                <div class="w-12 h-12 rounded-2xl bg-pink-50 flex items-center justify-center">
-                    <i class="pi pi-box text-pink-500 text-xl"></i>
-                </div>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-red-100 shadow-sm p-5">
-            <div class="flex items-start justify-between">
-                <div class="flex flex-col">
-                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Stock Crítico</span>
-                    <span class="text-3xl font-black text-gray-800 m-0">{{ stockCritico() }}</span>
-                    <span class="text-xs font-bold text-red-400 mt-1 flex items-center gap-1">
-                        <i class="pi pi-exclamation-triangle"></i> Bajo el mínimo
-                    </span>
-                </div>
-                <div class="w-12 h-12 rounded-2xl bg-red-50 flex items-center justify-center">
-                    <i class="pi pi-exclamation-triangle text-red-500 text-xl"></i>
-                </div>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-orange-100 shadow-sm p-5">
-            <div class="flex items-start justify-between">
-                <div class="flex flex-col">
-                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Agotados</span>
-                    <span class="text-3xl font-black text-gray-800 m-0">{{ agotados() }}</span>
-                    <span class="text-xs font-bold text-orange-400 mt-1 flex items-center gap-1">
-                        <i class="pi pi-ban"></i> Stock cero
-                    </span>
-                </div>
-                <div class="w-12 h-12 rounded-2xl bg-orange-50 flex items-center justify-center">
-                    <i class="pi pi-ban text-orange-500 text-xl"></i>
-                </div>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-green-100 shadow-sm p-5">
-            <div class="flex items-start justify-between">
-                <div class="flex flex-col">
-                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Valor Almacén</span>
-                    <span class="text-2xl font-black text-gray-800 m-0">S/ {{ valorAlmacen() | number:'1.2-2' }}</span>
-                    <span class="text-xs font-bold text-green-400 mt-1 flex items-center gap-1">
-                        <i class="pi pi-dollar"></i> Inversión total
-                    </span>
-                </div>
-                <div class="w-12 h-12 rounded-2xl bg-green-50 flex items-center justify-center">
-                    <i class="pi pi-dollar text-green-500 text-xl"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- GRÁFICA STOCK CRÍTICO (siempre visible) -->
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+<!-- GRÁFICA STOCK CRÍTICO (siempre visible) -->
+    <div class="surface-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
         <div class="flex items-center justify-between mb-4">
             <div>
                 <p class="text-sm font-bold text-slate-700 m-0">Productos con stock bajo</p>
@@ -126,7 +71,7 @@
     </div>
 
     <!-- TABLA STOCK CRÍTICO (siempre visible) -->
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex flex-col gap-4">
+    <div class="surface-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex flex-col gap-4">
         <h3 class="text-sm font-bold text-slate-700 flex items-center gap-2 m-0">
             <i class="pi pi-exclamation-triangle text-red-400"></i> Productos con stock bajo
         </h3>
@@ -150,7 +95,7 @@
                     <tr class="hover:bg-pink-50/30 transition-colors">
                         <td class="px-4 py-3">
                             <p class="text-xs font-semibold text-gray-800 m-0">{{ p.name }}</p>
-                            <p class="text-[10px] text-gray-400 m-0">{{ p.barcode }}</p>
+                            <p class="text-xs text-gray-400 m-0">{{ p.barcode }}</p>
                         </td>
                         <td class="px-4 py-3"><span class="text-xs text-gray-600">{{ p.category }}</span></td>
                         <td class="px-4 py-3">
@@ -194,7 +139,7 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
-        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+        <div class="surface-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
             <div class="flex items-center justify-between mb-4">
                 <div>
                     <p class="text-sm font-bold text-slate-700 m-0">Movimientos por tipo</p>
@@ -209,7 +154,7 @@
             </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex flex-col gap-3">
+        <div class="surface-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex flex-col gap-3">
             <p class="text-sm font-bold text-slate-700 m-0 flex items-center gap-2">
                 <i class="pi pi-calendar-times text-orange-400"></i> Lotes por vencer (30 días)
             </p>
@@ -224,11 +169,11 @@
                 <div class="flex items-center justify-between p-2.5 bg-orange-50 rounded-xl border border-orange-100">
                     <div>
                         <p class="text-xs font-bold text-gray-800 m-0">{{ l.productName }}</p>
-                        <p class="text-[10px] text-gray-400 m-0">{{ l.code }} · Stock: {{ l.currentStock }} u.</p>
+                        <p class="text-xs text-gray-400 m-0">{{ l.code }} · Stock: {{ l.currentStock }} u.</p>
                     </div>
                     <div class="text-right">
                         <p class="text-xs font-bold text-orange-600 m-0">{{ l.expirationDate }}</p>
-                        <p class="text-[10px] text-orange-400 m-0">Vence pronto</p>
+                        <p class="text-xs text-orange-400 m-0">Vence pronto</p>
                     </div>
                 </div>
                 }
@@ -239,7 +184,7 @@
     </div>
 
     <!-- TABLA MOVIMIENTOS -->
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex flex-col gap-4">
+    <div class="surface-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex flex-col gap-4">
         <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-700 flex items-center gap-2 m-0">
                 <i class="pi pi-arrows-v text-pink-400"></i> Movimientos del período
@@ -277,7 +222,7 @@
                                 {{ m.type }}
                             </span>
                         </td>
-                        <td class="px-4 py-3"><span class="text-xs text-gray-600">{{ m.movementDate }}</span></td>
+                        <td class="px-4 py-3"><span class="text-xs text-gray-600">{{ (m.movementDate | date:'dd/MM/yyyy HH:mm') ?? '—' }}</span></td>
                         <td class="px-4 py-3"><span class="text-xs text-gray-700 font-medium">{{ m.userName }}</span>
                         </td>
                         <td class="px-4 py-3"><span class="text-xs text-gray-700">{{ m.productName }}</span></td>

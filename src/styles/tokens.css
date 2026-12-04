@@ -1,0 +1,93 @@
+/* Subconjuntos latinos con acentos del español, servidos por Angular. */
+@font-face {
+  font-family: "Inter Variable";
+  src: url("@fontsource-variable/inter/files/inter-latin-standard-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jost Variable";
+  src: url("@fontsource-variable/jost/files/jost-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bodoni Moda Variable";
+  src: url("@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-standard-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Baskerville Variable";
+  src: url("@fontsource-variable/libre-baskerville/files/libre-baskerville-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@theme static {
+  --font-helvetica: Helvetica, "Helvetica Neue", "Inter Variable", Inter, Arial, sans-serif;
+  --font-futura: Futura, "Futura PT", "Jost Variable", Jost, Arial, sans-serif;
+  --font-bodoni: "Bodoni 72", "Bodoni MT", "Bodoni Moda Variable", "Bodoni Moda", Georgia, serif;
+  --font-baskerville: Baskerville, "Libre Baskerville Variable", "Libre Baskerville", Georgia, serif;
+  --font-sans: var(--font-helvetica);
+}
+@theme static {
+  --text-xs: .75rem;
+  --text-xs--line-height: 1.4;
+  --text-xs--letter-spacing: .012em;
+  --text-sm: .875rem;
+  --text-sm--line-height: 1.45;
+  --text-sm--letter-spacing: .004em;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-base--letter-spacing: 0em;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.4;
+  --text-lg--letter-spacing: -.01em;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.3;
+  --text-xl--letter-spacing: -.018em;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 1.2;
+  --text-2xl--letter-spacing: -.026em;
+  --text-3xl: 2.125rem;
+  --text-3xl--line-height: 1.14;
+  --text-3xl--letter-spacing: -.034em;
+  --text-4xl: 2.75rem;
+  --text-4xl--line-height: 1.08;
+  --text-4xl--letter-spacing: -.04em;
+  --color-pink-50: #effbf7;
+  --color-pink-100: #d8f3e9;
+  --color-pink-200: #b1e7d6;
+  --color-pink-300: #82d7bc;
+  --color-pink-400: #54c4a4;
+  --color-pink-500: #20694f;
+  --color-pink-600: #08715d;
+  --color-pink-700: #095b4c;
+  --color-pink-800: #104a41;
+  --color-pink-900: #123e37;
+  --color-pink-950: #072823;
+}
+
+:root {
+  --botica-surface: #fff;
+  --botica-canvas: #f2f6f5;
+  --botica-ink: #152b2b;
+  --botica-muted: #526665;
+  --botica-line: #dce7e4;
+  --botica-accent: #175b49;
+  --botica-focus: #167e6d;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --radius-control: .625rem;
+  --radius-panel: .875rem;
+  --shadow-panel: 0 2px 8px #18392d0d;
+  --shadow-overlay: 0 12px 40px #16352c29;
+  --botica-warning: #805500;
+  --botica-error: #a12d30;
+  --botica-motion: 180ms;
+  --ease-interface: cubic-bezier(.2,.8,.2,1);
+  color-scheme: light;
+}

@@ -1,8 +1,10 @@
+import { SectionHeading } from '../../../../shared/components/section-heading/section-heading';
+import { CollapsibleSummary } from '../../../../shared/components/collapsible-summary/collapsible-summary';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { MessageService } from 'primeng/api';
 import { Api } from '../../../../api/api';
 import { notificationGetall } from '../../../../api/functions';
-import { NotificationService } from '../../../../services/notification.service';
+import { NotificationService } from '../../../../core/services/notification.service';
 import { NotificationKpi } from '../notification-kpi/notification-kpi';
 import { NotificationFilterState, NotificationSidebar } from '../notification-sidebar/notification-sidebar';
 import { NotificationTable } from '../notification-table/notification-table';
@@ -10,7 +12,7 @@ import { NotificationTable } from '../notification-table/notification-table';
 @Component({
   selector: 'app-notification-getall',
   standalone: true,
-  imports: [NotificationKpi, NotificationSidebar, NotificationTable],
+  imports: [SectionHeading, CollapsibleSummary, NotificationKpi, NotificationSidebar, NotificationTable],
   templateUrl: './notification-getall.html',
 })
 export class NotificationGetall implements OnInit {

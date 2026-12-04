@@ -1,4 +1,4 @@
-<p-dialog [visible]="visible()" (visibleChange)="visibleChange.emit($event)" [modal]="true" [draggable]="false"
+<p-dialog styleClass="shared-dialog" [visible]="visible()" (visibleChange)="visibleChange.emit($event)" [modal]="true" [draggable]="false"
     [resizable]="false" [style]="{ width: '500px' }" [breakpoints]="{ '768px': '95vw' }" [header]="esEdicion() ? 'Editar Proveedor' : 'Nuevo Proveedor'">
 
     <div class="flex flex-col gap-4 py-2">
@@ -14,32 +14,32 @@
             <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">
                 Nombre <span class="text-red-400">*</span>
             </label>
-            <input pInputText type="text" placeholder="Nombre del proveedor" class="w-full text-sm"
+            <input aria-label="Nombre del proveedor" pInputText type="text" placeholder="Nombre del proveedor" class="w-full text-sm"
                 [value]="form().name" (input)="updateField('name', $any($event.target).value)" />
         </div>
 
         <div class="flex flex-col gap-1.5">
             <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">RUC</label>
-            <input pInputText type="text" placeholder="20512345678" class="w-full text-sm" [value]="form().ruc"
+            <input aria-label="20512345678" pInputText type="text" placeholder="20512345678" class="w-full text-sm" [value]="form().ruc"
                 (input)="updateField('ruc', $any($event.target).value)" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="flex flex-col gap-1.5">
                 <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Teléfono</label>
-                <input pInputText type="text" placeholder="01-1234567" class="w-full text-sm" [value]="form().phone"
+                <input aria-label="01-1234567" pInputText type="text" placeholder="01-1234567" class="w-full text-sm" [value]="form().phone"
                     (input)="updateField('phone', $any($event.target).value)" />
             </div>
             <div class="flex flex-col gap-1.5">
                 <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Email</label>
-                <input pInputText type="text" placeholder="contacto@empresa.com" class="w-full text-sm"
+                <input aria-label="contacto@empresa.com" pInputText type="text" placeholder="contacto@empresa.com" class="w-full text-sm"
                     [value]="form().email" (input)="updateField('email', $any($event.target).value)" />
             </div>
         </div>
 
         <div class="flex flex-col gap-1.5">
             <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Dirección</label>
-            <input pInputText type="text" placeholder="Av. Principal 123, Ciudad" class="w-full text-sm"
+            <input aria-label="Av. Principal 123, Ciudad" pInputText type="text" placeholder="Av. Principal 123, Ciudad" class="w-full text-sm"
                 [value]="form().address" (input)="updateField('address', $any($event.target).value)" />
         </div>
 

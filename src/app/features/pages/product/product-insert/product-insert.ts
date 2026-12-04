@@ -26,7 +26,7 @@ interface CatalogoItem {
     ProgressSpinnerModule
   ],
   templateUrl: './product-insert.html',
-  styleUrl: './product-insert.css',
+
 })
 export class ProductInsert implements OnInit {
   private readonly confirmationService = inject(ConfirmationService);

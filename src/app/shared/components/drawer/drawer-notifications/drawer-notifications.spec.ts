@@ -1,8 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { DrawerNotifications } from './drawer-notifications';
-import { NotificationService } from '../../../../services/notification.service';
-import { LayoutService } from '../../../../services/layout.service';
+import { NotificationService } from '../../../../core/services/notification.service';
+import { LayoutService } from '../../../../core/services/layout.service';
 import { MockLayoutService, MockNotificationService } from '../../../utils/test-helpers';
 
 describe('DrawerNotifications', () => {

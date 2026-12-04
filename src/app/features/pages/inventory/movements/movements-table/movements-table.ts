@@ -1,3 +1,5 @@
+import { ListLoading } from '../../../../../shared/components/list-loading/list-loading';
+import { ListError } from '../../../../../shared/components/list-error/list-error';
 import { Component, input, output, signal, computed } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { PaginatorModule } from 'primeng/paginator';
@@ -5,12 +7,12 @@ import { PaginatorModule } from 'primeng/paginator';
 @Component({
   selector: 'app-movements-table',
   standalone: true,
-  imports: [
+  imports: [ListLoading, ListError, 
     DatePipe,
     PaginatorModule
   ],
   templateUrl: './movements-table.html',
-  styleUrl: './movements-table.css',
+
 })
 export class MovementsTable {
   filtrados = input<any[]>([]);

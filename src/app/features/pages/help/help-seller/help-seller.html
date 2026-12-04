@@ -1,11 +1,16 @@
-<div class="work-view help-view">
+@if (pharmacy()) {
+<section class="shared-page work-view help-view"><header class="view-heading">
+    <app-section-heading heading="Ayuda de inventario" description="Consulta las unidades disponibles por producto y revisa las alertas de reposición." /></header><div><a class="workspace-action" routerLink="/seller/inventory/current-stock">Consultar existencias</a></div></section>
+} @else {
+<div class="shared-page work-view help-view">
     <!-- Encabezado -->
-    <header class="view-heading"><div><h1>Ayuda de mostrador</h1><p>Consulta las guías de ventas, clientes y disponibilidad.</p></div></header>
+    <header class="view-heading">
+    <app-section-heading heading="Ayuda de mostrador" description="Consulta las guías de ventas, clientes y disponibilidad." /></header>
 
     <!-- Tarjetas de Canales de Soporte -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div class="listing-cards gap-4">
         <!-- Tarjeta 1: Nueva venta -->
-        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex flex-col justify-between">
+        <div class="surface-panel bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex flex-col justify-between">
             <div>
                 <div class="w-10 h-10 rounded-lg bg-pink-50 text-pink-600 flex items-center justify-center mb-4">
                     <i class="pi pi-plus-circle text-lg"></i>
@@ -20,7 +25,7 @@
         </div>
 
         <!-- Tarjeta 2: Catálogo de productos -->
-        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex flex-col justify-between">
+        <div class="surface-panel bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex flex-col justify-between">
             <div>
                 <div class="w-10 h-10 rounded-lg bg-green-50 text-green-600 flex items-center justify-center mb-4">
                     <i class="pi pi-box text-lg"></i>
@@ -36,7 +41,7 @@
         </div>
 
         <!-- Tarjeta 3: Alertas de stock -->
-        <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex flex-col justify-between">
+        <div class="surface-panel bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex flex-col justify-between">
             <div>
                 <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
                     <i class="pi pi-exclamation-triangle text-lg"></i>
@@ -53,7 +58,7 @@
     </div>
 
     <!-- Rutas y Flujos del Sistema -->
-    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 mb-8">
+    <div class="surface-panel bg-white rounded-xl border border-gray-200 shadow-sm p-6 mb-8">
         <h2 class="text-lg font-bold text-gray-800 mb-2">Rutas y Flujos del Sistema</h2>
         <p class="text-xs text-gray-400 mb-5">Sigue estos pasos en el menú lateral para realizar las acciones más
             frecuentes.</p>
@@ -206,3 +211,4 @@
         </div>
     </div>
 </div>
+}

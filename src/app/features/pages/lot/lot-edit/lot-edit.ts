@@ -1,3 +1,4 @@
+import { SectionHeading } from '../../../../shared/components/section-heading/section-heading';
 import { Component, computed, effect, inject, input, OnInit, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -27,7 +28,7 @@ export function isValidStrictIsoDate(value: string): boolean {
 @Component({
   selector: 'app-lot-edit',
   standalone: true,
-  imports: [
+  imports: [SectionHeading, 
     CommonModule,
     FormsModule,
     DialogModule,

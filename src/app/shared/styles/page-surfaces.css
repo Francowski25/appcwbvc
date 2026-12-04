@@ -1,0 +1,23 @@
+.workspace-content .shared-page :is(.view-heading, .report-heading) {
+  background: linear-gradient(110deg, var(--botica-surface), #f5f8f7);
+  border: 1px solid var(--surface-line);
+  border-inline-start: .25rem solid var(--botica-accent);
+  align-items: center;
+}
+.workspace-content .shared-page :is(.view-heading, .report-heading) h1,
+.workspace-content .shared-page .view-metrics dd { color: var(--botica-ink); }
+.workspace-content .shared-page :is(.view-heading, .report-heading) p,
+.workspace-content .shared-page .view-metrics dt { color: var(--botica-muted); }
+.shared-page .view-metrics > div { border-color: var(--surface-line); }
+.shared-page .data-panel, .shared-page .filter-panel, .shared-dialog.p-dialog {
+  background: var(--botica-surface); border: 1px solid var(--surface-line);
+  border-radius: var(--radius-panel); box-shadow: var(--shadow-panel);
+}
+.shared-dialog.p-dialog { box-shadow: var(--shadow-overlay); }
+.shared-dialog .p-dialog-header, .shared-page .data-panel > .flex:first-child {
+  background: linear-gradient(to right, #f6f9f8, white); border-bottom: 1px solid var(--botica-line);
+}
+.shared-dialog .p-dialog-content { color: var(--botica-ink); min-width: 0; }
+:is(.shared-page, .shared-dialog) :where(form) :where(input:not([type=checkbox],[type=radio],[type=file]),textarea,select) {
+  border-radius: var(--radius-control); max-width: 100%; min-width: 0;
+}

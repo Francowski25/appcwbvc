@@ -3,7 +3,7 @@ import { CommonModule, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DialogModule } from 'primeng/dialog';
 import { MessageService } from 'primeng/api';
-import { AuthService } from '../../../../../services/auth.service';
+import { AuthService } from '../../../../../core/services/auth.service';
 import { Api } from '../../../../../api/api';
 import { lotByproduct, MovementCreate$Params } from '../../../../../api/functions';
 
@@ -31,7 +31,7 @@ export interface DetalleItemUI {
     DecimalPipe
   ],
   templateUrl: './movements-new.html',
-  styleUrl: './movements-new.css',
+
 })
 export class MovementsNew {
   private readonly authService = inject(AuthService);

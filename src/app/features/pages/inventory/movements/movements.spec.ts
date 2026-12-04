@@ -4,7 +4,7 @@ import { Api } from '../../../../api/api';
 import { MockApi, MockAuthService, MockMessageService } from '../../../../shared/utils/test-helpers';
 import { vi } from 'vitest';
 import { MessageService } from 'primeng/api';
-import { AuthService } from '../../../../services/auth.service';
+import { AuthService } from '../../../../core/services/auth.service';
 
 describe('Movements', () => {
   let component: Movements;

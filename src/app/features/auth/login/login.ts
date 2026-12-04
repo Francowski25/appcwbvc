@@ -1,3 +1,4 @@
+import { ActivatedRoute } from '@angular/router';
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -9,7 +10,7 @@ import { PasswordModule } from 'primeng/password';
 
 import { Api } from '../../../api/api';
 import { auth, Auth$Params } from '../../../api/functions';
-import { AuthService } from '../../../services/auth.service';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -32,7 +33,9 @@ export class Login {
   email = signal('');
   passwd = signal('');
   loading = signal(false);
-  error = signal('');
+  private readonly reason = inject(ActivatedRoute, { optional: true })?.snapshot.queryParamMap.get('reason');
+  error = signal(this.reason === 'session_expired' ? 'Tu sesión venció. Vuelve a ingresar.' :
+    this.reason === 'inactivity' ? 'Tu sesión se cerró por inactividad. Vuelve a ingresar.' : '');
 
   async onSubmit(): Promise<void> {
     if (!this.email().trim() || !this.passwd() || this.loading()) return;

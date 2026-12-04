@@ -1,5 +1,5 @@
 <p-dialog [(visible)]="visible" (visibleChange)="visibleChange.emit($event)" [modal]="true" [style]="{ width: '48rem' }"
-    [breakpoints]="{ '960px': '90vw' }" header="Registrar Nueva Compra" styleClass="record-dialog rounded-2xl">
+    [breakpoints]="{ '960px': '90vw' }" header="Registrar Nueva Compra" styleClass="shared-dialog record-dialog">
 
     <div class="flex flex-col gap-5 pt-2">
 
@@ -20,7 +20,7 @@
 
             <div class="flex flex-col gap-1.5">
                 <label class="text-xs font-bold text-gray-500 uppercase tracking-wide">Observación</label>
-                <input type="text" pInputText [(ngModel)]="observation" placeholder="Motivo de la compra (opcional)"
+                <input aria-label="Motivo de la compra (opcional)" type="text" pInputText [(ngModel)]="observation" placeholder="Motivo de la compra (opcional)"
                     class="w-full rounded-xl" />
             </div>
         </div>
@@ -42,7 +42,7 @@
 
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex-1 flex flex-col gap-1.5">
-                            <label class="text-[11px] font-bold text-gray-400 uppercase">Producto</label>
+                            <label class="text-xs font-bold text-gray-400 uppercase">Producto</label>
                             <p-select [options]="productos()" [(ngModel)]="item.idProduct" optionLabel="name"
                                 optionValue="idProduct" placeholder="Selecciona un producto" [filter]="true"
                                 filterBy="name" styleClass="w-full rounded-lg" />
@@ -55,25 +55,25 @@
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                         <div class="flex flex-col gap-1.5">
-                            <label class="text-[11px] font-bold text-gray-400 uppercase">N° Lote</label>
-                            <input type="text" pInputText [(ngModel)]="item.code" placeholder="LOT-011"
+                            <label class="text-xs font-bold text-gray-400 uppercase">N° Lote</label>
+                            <input aria-label="LOT-011" type="text" pInputText [(ngModel)]="item.code" placeholder="LOT-011"
                                 class="w-full rounded-lg text-sm" />
                         </div>
 
                         <div class="flex flex-col gap-1.5">
-                            <label class="text-[11px] font-bold text-gray-400 uppercase">Vencimiento</label>
+                            <label class="text-xs font-bold text-gray-400 uppercase">Vencimiento</label>
                             <p-datepicker [(ngModel)]="item.expirationDate" dateFormat="yy-mm-dd"
                                 styleClass="w-full rounded-lg" />
                         </div>
 
                         <div class="flex flex-col gap-1.5">
-                            <label class="text-[11px] font-bold text-gray-400 uppercase">Cantidad</label>
+                            <label class="text-xs font-bold text-gray-400 uppercase">Cantidad</label>
                             <p-inputNumber [(ngModel)]="item.quantity" [min]="1" styleClass="w-full"
                                 inputStyleClass="w-full rounded-lg" />
                         </div>
 
                         <div class="flex flex-col gap-1.5">
-                            <label class="text-[11px] font-bold text-gray-400 uppercase">Costo unit. (S/)</label>
+                            <label class="text-xs font-bold text-gray-400 uppercase">Costo unit. (S/)</label>
                             <p-inputNumber [(ngModel)]="item.unitCost" [minFractionDigits]="2" [maxFractionDigits]="2"
                                 [min]="0" styleClass="w-full" inputStyleClass="w-full rounded-lg" />
                         </div>

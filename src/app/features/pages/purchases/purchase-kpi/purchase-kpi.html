@@ -1,63 +1,35 @@
-<div class="metric-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="metric-grid gap-6">
 
-    <div class="bg-white rounded-2xl border border-pink-100 shadow-sm p-6">
-        <div class="flex items-start justify-between">
-            <div class="flex flex-col">
-                <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Total Compras</span>
-                <span class="text-3xl font-black text-gray-800 m-0">{{ totalCompras() }}</span>
-                <span class="text-xs font-bold text-pink-400 mt-1 flex items-center gap-1">
+    <app-indicator-card icon="pi pi-shopping-cart">
+      <span indicatorLabel>Total Compras</span>
+      <span class="text-3xl font-black text-gray-800 m-0">{{ totalCompras() }}</span>
+<span class="text-xs font-bold text-pink-400 mt-1 flex items-center gap-1">
                     <i class="pi pi-list"></i> Movimientos registrados
                 </span>
-            </div>
-            <div class="w-12 h-12 rounded-2xl bg-pink-50 flex items-center justify-center">
-                <i class="pi pi-shopping-cart text-pink-500 text-xl"></i>
-            </div>
-        </div>
-    </div>
+    </app-indicator-card>
 
-    <div class="bg-white rounded-2xl border border-green-100 shadow-sm p-6">
-        <div class="flex items-start justify-between">
-            <div class="flex flex-col">
-                <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Monto Total</span>
-                <span class="text-2xl font-black text-gray-800 m-0">S/ {{ (montoTotal() || 0) | number:'1.2-2' }}</span>
-                <span class="text-xs font-bold text-green-400 mt-1 flex items-center gap-1">
+    <app-indicator-card icon="pi pi-dollar">
+      <span indicatorLabel>Monto Total</span>
+      <span class="text-2xl font-black text-gray-800 m-0">S/ {{ (montoTotal() || 0) | number:'1.2-2' }}</span>
+<span class="text-xs font-bold text-green-400 mt-1 flex items-center gap-1">
                     <i class="pi pi-dollar"></i> Inversión total
                 </span>
-            </div>
-            <div class="w-12 h-12 rounded-2xl bg-green-50 flex items-center justify-center">
-                <i class="pi pi-dollar text-green-500 text-xl"></i>
-            </div>
-        </div>
-    </div>
+    </app-indicator-card>
 
-    <div class="bg-white rounded-2xl border border-blue-100 shadow-sm p-6">
-        <div class="flex items-start justify-between">
-            <div class="flex flex-col">
-                <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Proveedores</span>
-                <span class="text-3xl font-black text-gray-800 m-0">{{ proveedoresDistintos() }}</span>
-                <span class="text-xs font-bold text-blue-400 mt-1 flex items-center gap-1">
+    <app-indicator-card icon="pi pi-truck">
+      <span indicatorLabel>Proveedores</span>
+      <span class="text-3xl font-black text-gray-800 m-0">{{ proveedoresDistintos() }}</span>
+<span class="text-xs font-bold text-blue-400 mt-1 flex items-center gap-1">
                     <i class="pi pi-truck"></i> Distintos proveedores
                 </span>
-            </div>
-            <div class="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center">
-                <i class="pi pi-truck text-blue-500 text-xl"></i>
-            </div>
-        </div>
-    </div>
+    </app-indicator-card>
 
-    <div class="bg-white rounded-2xl border border-orange-100 shadow-sm p-6">
-        <div class="flex items-start justify-between">
-            <div class="flex flex-col">
-                <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Promedio / Compra</span>
-                <span class="text-2xl font-black text-gray-800 m-0">S/ {{ (promedioPorCompra() || 0) | number:'1.2-2' }}</span>
-                <span class="text-xs font-bold text-orange-400 mt-1 flex items-center gap-1">
+    <app-indicator-card icon="pi pi-calculator">
+      <span indicatorLabel>Promedio / Compra</span>
+      <span class="text-2xl font-black text-gray-800 m-0">S/ {{ (promedioPorCompra() || 0) | number:'1.2-2' }}</span>
+<span class="text-xs font-bold text-orange-400 mt-1 flex items-center gap-1">
                     <i class="pi pi-calculator"></i> Costo promedio
                 </span>
-            </div>
-            <div class="w-12 h-12 rounded-2xl bg-orange-50 flex items-center justify-center">
-                <i class="pi pi-calculator text-orange-500 text-xl"></i>
-            </div>
-        </div>
-    </div>
+    </app-indicator-card>
 
 </div>

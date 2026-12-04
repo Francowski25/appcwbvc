@@ -1,3 +1,6 @@
+import { SectionHeading } from '../../../../shared/components/section-heading/section-heading';
+import { IndicatorCard } from '../../../../shared/components/indicator-card/indicator-card';
+import { CollapsibleSummary } from '../../../../shared/components/collapsible-summary/collapsible-summary';
 import { Component, OnInit, signal, computed, inject } from '@angular/core';
 import { Api } from '../../../../api/api';
 import { supplierGetall, supplierStatus, SupplierStatus$Params } from '../../../../api/functions';
@@ -8,13 +11,13 @@ import { MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-supplier-getall',
-  imports: [
+  imports: [SectionHeading, IndicatorCard, CollapsibleSummary, 
     SupplierSidebar,
     SupplierTable,
     SupplierNew
   ],
   templateUrl: './supplier-getall.html',
-  styleUrl: './supplier-getall.css',
+
 })
 export class SupplierGetall implements OnInit {
   private readonly api = inject(Api);

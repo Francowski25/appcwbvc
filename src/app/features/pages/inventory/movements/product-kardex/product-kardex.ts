@@ -8,7 +8,7 @@ import { PaginatorModule, PaginatorState } from 'primeng/paginator';
   standalone: true,
   imports: [DatePipe, DecimalPipe, PaginatorModule],
   templateUrl: './product-kardex.html',
-  styleUrl: './product-kardex.css',
+
 })
 export class ProductKardex {
   private readonly elementRef = inject(ElementRef);

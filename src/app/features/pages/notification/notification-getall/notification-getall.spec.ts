@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { NotificationGetall } from './notification-getall';
 import { Api } from '../../../../api/api';
 import { MessageService } from 'primeng/api';
-import { NotificationService } from '../../../../services/notification.service';
+import { NotificationService } from '../../../../core/services/notification.service';
 import { MockApi, MockMessageService, MockNotificationService } from '../../../../shared/utils/test-helpers';
 
 describe('NotificationGetall', () => {

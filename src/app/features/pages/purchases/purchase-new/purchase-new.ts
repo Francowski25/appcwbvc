@@ -22,7 +22,7 @@ interface ItemCompra {
   selector: 'app-purchase-new',
   imports: [FormsModule, InputTextModule, InputNumberModule, SelectModule, DatePickerModule, DialogModule, DecimalPipe],
   templateUrl: './purchase-new.html',
-  styleUrl: './purchase-new.css',
+
 })
 export class PurchaseNew {
   private readonly api = inject(Api);

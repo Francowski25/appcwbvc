@@ -1,3 +1,5 @@
+import { SectionHeading } from '../../../../shared/components/section-heading/section-heading';
+import { CollapsibleSummary } from '../../../../shared/components/collapsible-summary/collapsible-summary';
 import { Component, OnInit, signal, computed, inject } from '@angular/core';
 import { Api } from '../../../../api/api';
 import { customerGetall } from '../../../../api/functions';
@@ -8,9 +10,9 @@ import { CustomerTable } from '../customer-table/customer-table';
 @Component({
   selector: 'app-customer-getall',
   standalone: true,
-  imports: [CustomerKpi, CustomerSidebar, CustomerTable],
+  imports: [SectionHeading, CollapsibleSummary, CustomerKpi, CustomerSidebar, CustomerTable],
   templateUrl: './customer-getall.html',
-  styleUrl: './customer-getall.css',
+
 })
 export class CustomerGetall implements OnInit {
   private readonly api = inject(Api);

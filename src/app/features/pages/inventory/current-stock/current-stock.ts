@@ -1,3 +1,5 @@
+import { SectionHeading } from '../../../../shared/components/section-heading/section-heading';
+import { CollapsibleSummary } from '../../../../shared/components/collapsible-summary/collapsible-summary';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Component, OnInit, signal, computed, inject } from '@angular/core';
 import { Api } from '../../../../api/api';
@@ -10,7 +12,7 @@ import { InventoryTable } from '../inventory-table/inventory-table';
 @Component({
   selector: 'app-current-stock',
   standalone: true,
-  imports: [
+  imports: [SectionHeading, CollapsibleSummary, 
     RouterLink,
     ChartModule,
     ProgressBarModule,
@@ -18,7 +20,7 @@ import { InventoryTable } from '../inventory-table/inventory-table';
     InventoryTable
   ],
   templateUrl: './current-stock.html',
-  styleUrl: './current-stock.css',
+
 })
 export class CurrentStock implements OnInit {
   private readonly api = inject(Api);

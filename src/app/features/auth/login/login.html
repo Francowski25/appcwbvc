@@ -1,36 +1,73 @@
 <main class="auth-screen">
   <aside class="auth-brand" aria-label="Botica Virgen de Cocharcas">
-    <div class="auth-identity">
-      <img src="logo.png" alt="" width="44" height="44" />
-      <span>Botica Virgen de Cocharcas</span>
-    </div>
+    <img class="auth-art" src="images/login/farmacia-esmeralda.png" alt="" fetchpriority="high" />
+
+    <span class="auth-brand-name">Botica Virgen de Cocharcas</span>
+
     <div class="auth-brand-content">
-      <h2>Ventas e inventario</h2>
+      <span class="auth-tag">Sistema integral</span>
+      <h2>Ventas e <span>inventario</span></h2>
+      <p class="auth-brand-copy">
+        Control preciso de stock, dispensación y movimiento diario en un solo lugar.
+      </p>
     </div>
   </aside>
+
   <section class="auth-main" aria-labelledby="login-title">
     <div class="auth-form-panel">
-      <h1 id="login-title">Iniciar sesión</h1>
-      <p>Ingresa con tu cuenta de trabajo.</p>
-      <form (ngSubmit)="onSubmit()" [attr.aria-busy]="loading()">
+      <div class="auth-header">
+        <div class="auth-panel-logo">
+          <img src="logo.png" alt="Botica Virgen de Cocharcas" width="64" height="64" />
+        </div>
+        <h1 id="login-title">Iniciar sesión</h1>
+        <p>Ingresa con tus credenciales asignadas de trabajo.</p>
+      </div>
+
+      <form class="auth-form" (ngSubmit)="onSubmit()" [attr.aria-busy]="loading()" novalidate>
         <div class="auth-field">
           <label for="email">Correo electrónico</label>
-          <input pInputText id="email" type="email" name="email" autocomplete="username" required
-            [ngModel]="email()" (ngModelChange)="email.set($event)" />
+          <input pInputText id="email" #emailField="ngModel" email type="email" name="email" autocomplete="username"
+            placeholder="nombre@botica-cocharcas.pe" required
+            [attr.aria-invalid]="emailField.touched && emailField.invalid" [attr.aria-describedby]="
+              emailField.touched && emailField.invalid ? 'login-email-error' : null
+            " [ngModel]="email()" (ngModelChange)="email.set($event)" />
+          @if (emailField.touched && emailField.invalid) {
+          <small class="errorMessage" id="login-email-error" aria-live="polite">
+            <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+            <span>
+              {{
+              emailField.hasError('required')
+              ? 'Escribe tu correo electrónico.'
+              : 'Revisa el formato del correo electrónico.'
+              }}
+            </span>
+          </small>
+          }
         </div>
+
         <div class="auth-field">
-          <label for="passwd">Contraseña</label>
-          <p-password inputId="passwd" name="passwd" autocomplete="current-password" required
-            [ngModel]="passwd()" (ngModelChange)="passwd.set($event)"
-            [feedback]="false" [toggleMask]="true" styleClass="w-full" inputStyleClass="w-full" />
+          <div class="auth-label-row">
+            <label for="passwd">Contraseña</label>
+          </div>
+          <p-password inputId="passwd" name="passwd" autocomplete="current-password" placeholder="••••••••••••" required
+            [ngModel]="passwd()" (ngModelChange)="passwd.set($event)" [feedback]="false" [toggleMask]="true"
+            styleClass="w-full" inputStyleClass="w-full" />
         </div>
+
         @if (error()) {
-          <p-message severity="error" [text]="error()" role="alert" />
+        <p-message class="auth-alert" severity="error" [text]="error()" role="alert" />
         }
-        <p-button type="submit" label="Ingresar" icon="pi pi-arrow-right" iconPos="right"
+
+        <p-button class="auth-submit" type="submit" label="Ingresar" icon="pi pi-arrow-right" iconPos="right"
           styleClass="w-full" [loading]="loading()" [disabled]="!email() || !passwd() || loading()" />
       </form>
-      <p class="auth-help">Si tienes problemas para ingresar, contacta al administrador de la botica.</p>
+
+      <footer class="auth-help">
+        <i class="pi pi-shield" aria-hidden="true"></i>
+        <span>
+          ¿Problemas de acceso o bloqueo de cuenta? Comunícate con el administrador de la botica.
+        </span>
+      </footer>
     </div>
   </section>
 </main>

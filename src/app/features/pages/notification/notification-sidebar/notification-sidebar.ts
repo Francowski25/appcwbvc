@@ -1,3 +1,4 @@
+import { FilterPanel } from '../../../../shared/components/filter-panel/filter-panel';
 import { Component, input, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -16,7 +17,7 @@ export interface NotificationFilterState {
 @Component({
   selector: 'app-notification-sidebar',
   standalone: true,
-  imports: [
+  imports: [FilterPanel, 
     CommonModule,
     FormsModule,
     IconFieldModule,

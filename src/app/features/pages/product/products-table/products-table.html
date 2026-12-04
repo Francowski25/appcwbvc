@@ -2,14 +2,14 @@
   class="data-panel bg-white rounded-2xl border border-slate-200 shadow-[0_4px_25px_-4px_rgba(236,72,153,0.08)] flex flex-col overflow-hidden">
 
   <div
-    class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 bg-gradient-to-r from-pink-50/80 via-white to-rose-50/50 border-b border-pink-100/60">
+    class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 bg-slate-50 border-b border-pink-100/60">
     <div class="flex items-center gap-3">
       <div class="bg-pink-500 text-white p-2.5 rounded-xl shadow-md shadow-pink-500/25">
         <i class="pi pi-box text-base"></i>
       </div>
       <div>
         <h2 class="text-sm font-black text-slate-900 tracking-tight">Catálogo de Productos</h2>
-        <p class="text-[11px] text-pink-600 font-bold mt-0.5">
+        <p class="text-xs text-pink-600 font-bold mt-0.5">
           {{ filtrados().length }} {{ filtrados().length === 1 ? 'producto encontrado' : 'productos encontrados' }}
         </p>
       </div>
@@ -29,7 +29,7 @@
       </button>
 
       <button type="button" (click)="crearProducto.emit()"
-        class="flex w-full sm:w-auto cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 px-4 py-2 text-xs font-black text-white shadow-md shadow-pink-500/25 transition-all hover:from-pink-600 hover:to-rose-600 active:scale-95">
+        class="flex w-full sm:w-auto cursor-pointer items-center justify-center gap-2 rounded-xl bg-pink-700 px-4 py-2 text-xs font-black text-white shadow-md shadow-pink-500/25 transition-all hover:bg-pink-800 active:scale-95">
         <i class="pi pi-plus text-xs"></i>
         <span>Agregar producto</span>
       </button>
@@ -37,48 +37,37 @@
   </div>
 
   @if (error()) {
-  <div
-    class="mx-5 mt-4 p-4 bg-rose-50 border border-rose-200 rounded-2xl text-rose-700 text-xs flex items-start gap-3 shadow-2xs">
-    <i class="pi pi-exclamation-circle text-base text-rose-600 mt-0.5"></i>
-    <div class="flex-1">
-      <p class="font-black text-rose-800">Ha ocurrido un error</p>
-      <p class="text-rose-600/90 font-medium mt-0.5">{{ error() }}</p>
-    </div>
-  </div>
+  <app-list-error [message]="error()" />
   }
 
   @if (loading()) {
-  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-3.5 p-5">
-    @for (i of [1, 2, 3, 4, 5, 6, 7, 8, 9]; track i) {
-    <div class="h-[350px] rounded-2xl bg-slate-100 animate-pulse border border-slate-200/60"></div>
-    }
-  </div>
+  <app-list-loading [count]="9" />
   }
 
   @else if (filtrados().length > 0) {
-  <div class="p-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-3.5 bg-slate-50/50">
+  <div class="p-5 listing-cards gap-3.5 bg-slate-50/50">
     @for (product of paginados(); track product.idProduct ?? product.barcode ?? product.name) {
     <div
-      class="group relative bg-white border-2 border-slate-100 hover:border-pink-400 rounded-2xl p-4 shadow-sm hover:shadow-xl hover:shadow-pink-500/10 transition-all duration-300 flex flex-col justify-between">
+      class="surface-panel group relative bg-white border-2 border-slate-100 hover:border-pink-400 rounded-2xl p-4 shadow-sm hover:shadow-xl hover:shadow-pink-500/10 transition-all duration-300 flex flex-col justify-between">
 
       <div>
         <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
           <span
-            class="text-[10px] font-mono font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200/60 truncate">
+            class="text-xs font-mono font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200/60 truncate">
             SKU: {{ product.barcode ?? 'Sin código' }}
           </span>
 
           <div class="shrink-0">
             @if (product.status?.toLowerCase() === 'activo') {
             <span
-              class="inline-flex items-center gap-1.5 text-[10px] font-black text-emerald-800 bg-emerald-300/90 border border-emerald-400 px-2.5 py-0.5 rounded-full shadow-2xs">
-              <i class="pi pi-check-circle text-emerald-950 text-[11px]"></i>
+              class="inline-flex items-center gap-1.5 text-xs font-black text-emerald-800 bg-emerald-300/90 border border-emerald-400 px-2.5 py-0.5 rounded-full shadow-2xs">
+              <i class="pi pi-check-circle text-emerald-950 text-xs"></i>
               <span>Activo</span>
             </span>
             } @else {
             <span
-              class="inline-flex items-center gap-1.5 text-[10px] font-black text-rose-600 bg-rose-100/80 border border-rose-300 px-2.5 py-0.5 rounded-full shadow-2xs">
-              <i class="pi pi-ban text-rose-600 text-[11px]"></i>
+              class="inline-flex items-center gap-1.5 text-xs font-black text-rose-600 bg-rose-100/80 border border-rose-300 px-2.5 py-0.5 rounded-full shadow-2xs">
+              <i class="pi pi-ban text-rose-600 text-xs"></i>
               <span>Inactivo</span>
             </span>
             }
@@ -94,15 +83,15 @@
           <div class="flex flex-wrap gap-1.5 mt-2">
             @if (product.laboratory) {
             <span
-              class="inline-flex items-center gap-1 text-[10px] font-bold text-pink-700 bg-pink-50 px-2 py-0.5 rounded-md border border-pink-200">
-              <i class="pi pi-building text-[9px] text-pink-500"></i>
+              class="inline-flex items-center gap-1 text-xs font-bold text-pink-700 bg-pink-50 px-2 py-0.5 rounded-md border border-pink-200">
+              <i class="pi pi-building text-xs text-pink-500"></i>
               {{ product.laboratory }}
             </span>
             }
             @if (product.category) {
             <span
-              class="inline-flex items-center gap-1 text-[10px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">
-              <i class="pi pi-tag text-[9px] text-slate-500"></i>
+              class="inline-flex items-center gap-1 text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">
+              <i class="pi pi-tag text-xs text-slate-500"></i>
               {{ product.category }}
             </span>
             }
@@ -117,7 +106,7 @@
           } @else {
           <div class="flex flex-col items-center justify-center gap-1 text-slate-300">
             <i class="pi pi-image text-3xl"></i>
-            <span class="text-[9px] font-black tracking-wider uppercase text-slate-400">Sin Foto</span>
+            <span class="text-xs font-black tracking-wider uppercase text-slate-400">Sin Foto</span>
           </div>
           }
         </div>
@@ -127,7 +116,7 @@
         <div
           class="grid grid-cols-2 gap-1 bg-slate-900 text-white p-2.5 rounded-xl border border-slate-800 shadow-inner">
           <div>
-            <span class="block text-[8px] font-black text-slate-400 uppercase tracking-wider">Disponible</span>
+            <span class="block text-xs font-black text-slate-400 uppercase tracking-wider">Disponible</span>
             <span class="text-xs font-black" [ngClass]="{
               'text-rose-400': (product.totalStock ?? 0) <= 0,
               'text-amber-400': (product.totalStock ?? 0) > 0 && (product.totalStock ?? 0) <= 10,
@@ -137,7 +126,7 @@
             </span>
           </div>
           <div class="text-right border-l border-slate-800 pl-2">
-            <span class="block text-[8px] font-black text-slate-400 uppercase tracking-wider">Precio Venta</span>
+            <span class="block text-xs font-black text-slate-400 uppercase tracking-wider">Precio Venta</span>
             <span class="text-xs font-black text-pink-400">
               S/ {{ product.priceSale | number:'1.2-2' }}
             </span>
@@ -146,7 +135,7 @@
 
         <div class="flex items-center gap-2">
           <button type="button" (click)="seleccionar.emit(product)"
-            class="flex-1 cursor-pointer flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-black text-xs shadow-md shadow-pink-500/20 transition-all active:scale-95">
+            class="flex-1 cursor-pointer flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-pink-700 hover:bg-pink-800 text-white font-black text-xs shadow-md shadow-pink-500/20 transition-all active:scale-95">
             <i class="pi pi-eye text-xs"></i>
             <span>Ver Detalle</span>
           </button>

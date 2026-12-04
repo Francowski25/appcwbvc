@@ -1,3 +1,5 @@
+import { SectionHeading } from '../../../../shared/components/section-heading/section-heading';
+import { CollapsibleSummary } from '../../../../shared/components/collapsible-summary/collapsible-summary';
 import { Component, OnInit, signal, computed, inject, viewChild } from '@angular/core';
 import { Api } from '../../../../api/api';
 import { productGetall } from '../../../../api/functions';
@@ -15,7 +17,7 @@ interface FiltroContador {
 
 @Component({
   selector: 'app-product-getall',
-  imports: [
+  imports: [SectionHeading, CollapsibleSummary, 
     ProductsTable,
     ProductSidebar,
     ProductDetail,
@@ -24,7 +26,7 @@ interface FiltroContador {
     ProductInsert
   ],
   templateUrl: './product-getall.html',
-  styleUrl: './product-getall.css',
+
 })
 export class ProductGetall implements OnInit {
   private readonly api = inject(Api);

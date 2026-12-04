@@ -1,3 +1,6 @@
+import { ListLoading } from '../../../../shared/components/list-loading/list-loading';
+import { ListError } from '../../../../shared/components/list-error/list-error';
+import { DatePipe } from '@angular/common';
 import { Component, input, output, signal, computed } from '@angular/core';
 import { PaginatorModule } from 'primeng/paginator';
 import { TooltipModule } from 'primeng/tooltip';
@@ -5,9 +8,9 @@ import { TooltipModule } from 'primeng/tooltip';
 @Component({
   selector: 'app-customer-table',
   standalone: true,
-  imports: [PaginatorModule, TooltipModule],
+  imports: [ListLoading, ListError, DatePipe, PaginatorModule, TooltipModule],
   templateUrl: './customer-table.html',
-  styleUrl: './customer-table.css',
+
 })
 export class CustomerTable {
   clientes = input.required<any[]>();

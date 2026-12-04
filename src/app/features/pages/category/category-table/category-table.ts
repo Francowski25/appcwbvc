@@ -1,3 +1,5 @@
+import { ListLoading } from '../../../../shared/components/list-loading/list-loading';
+import { ListError } from '../../../../shared/components/list-error/list-error';
 import { Component, inject, input, output, signal, computed } from '@angular/core';
 import { TooltipModule } from 'primeng/tooltip';
 import { PaginatorModule } from 'primeng/paginator';
@@ -6,12 +8,12 @@ import { ConfirmationService } from 'primeng/api';
 @Component({
   selector: 'app-category-table',
   standalone: true,
-  imports: [
+  imports: [ListLoading, ListError, 
     TooltipModule,
     PaginatorModule
   ],
   templateUrl: './category-table.html',
-  styleUrl: './category-table.css',
+
 })
 export class CategoryTable {
   private readonly confirmationService = inject(ConfirmationService);

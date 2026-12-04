@@ -8,7 +8,7 @@ import { MenuModule } from 'primeng/menu';
 import { AvatarModule } from 'primeng/avatar';
 import { ToastModule } from 'primeng/toast';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
-import { AuthService } from './services/auth.service';
+import { AuthService } from './core/services/auth.service';
 
 @Component({
 	selector: 'app-root',
@@ -24,7 +24,7 @@ import { AuthService } from './services/auth.service';
 		ConfirmDialogModule
 	],
 	templateUrl: './app.html',
-	styleUrls: ['./app.css']
+
 })
 
 export class App implements OnInit {

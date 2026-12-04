@@ -8,7 +8,7 @@
             </div>
             <div>
                 <h2 class="text-base font-bold text-gray-800">Historial de Compras</h2>
-                <p class="text-[11px] text-gray-400 mt-0.5">
+                <p class="text-xs text-gray-400 mt-0.5">
                     {{ compras().length }} {{ compras().length === 1 ? 'compra registrada' : 'compras registradas' }}
                 </p>
             </div>
@@ -36,10 +36,7 @@
     </div>
 
     @if (error()) {
-    <div class="mx-4 mt-4 p-3 bg-red-50 border border-red-100 rounded-xl text-red-500 text-xs flex items-center gap-2">
-        <i class="pi pi-exclamation-circle"></i>
-        {{ error() }}
-    </div>
+    <app-list-error [message]="error()" />
     }
 
     <div class="w-full overflow-x-auto">
@@ -95,13 +92,13 @@
                     </td>
 
                     <td class="px-4 py-4 align-middle">
-                        <span class="font-bold text-sm text-gray-700">{{ c.movementDate }}</span>
+                        <span class="font-bold text-sm text-gray-700">{{ (c.movementDate | date:'dd/MM/yyyy HH:mm') ?? '—' }}</span>
                     </td>
 
                     <td class="px-4 py-4 align-middle">
                         @if (c.supplierName && c.supplierName !== '—') {
                         <span
-                            class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-50 text-blue-600">{{
+                            class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 text-blue-600">{{
                             c.supplierName }}</span>
                         } @else {
                         <span class="text-xs text-gray-300 italic">Sin proveedor</span>
@@ -122,7 +119,7 @@
                     <td class="px-4 py-4 align-middle">
                         <span
                             class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 text-blue-600 border border-blue-100">
-                            <i class="pi pi-box text-[10px]"></i>
+                            <i class="pi pi-box text-xs"></i>
                             {{ c.totalUnidades }} u.
                         </span>
                     </td>
@@ -155,7 +152,7 @@
                         <div class="flex flex-col items-center justify-center py-12 gap-2">
                             <i class="pi pi-inbox text-4xl text-pink-200"></i>
                             <p class="text-xs font-medium text-gray-400">No hay compras registradas.</p>
-                            <p class="text-[11px] text-gray-400/70">Registra tu primera compra</p>
+                            <p class="text-xs text-gray-400/70">Registra tu primera compra</p>
                         </div>
                     </td>
                 </tr>

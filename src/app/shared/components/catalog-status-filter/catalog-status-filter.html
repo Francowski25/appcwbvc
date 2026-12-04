@@ -1,0 +1,45 @@
+<app-filter-panel description="Refina el listado en tiempo real." [showClear]="hayFiltros()" (clearFilters)="onLimpiarTodosLosFiltros()">
+<div class="filter-fields">
+
+        <app-filter-search label="Buscar por nombre" [placeholder]="placeholder()" [value]="busquedaValue()"
+          (searchInput)="onBusquedaInput($event)" (clearSearch)="onLimpiarBusqueda()" />
+
+        <div class="filter-group flex flex-col gap-1.5">
+            <label class="text-xs font-bold text-slate-400 uppercase tracking-wider">Filtrar por Estado</label>
+            <div
+                class="bg-gray-50/60 border border-pink-100/70 rounded-xl p-1 filter-chips flex flex-wrap gap-1 items-center">
+
+                <button type="button" (click)="estadoChange.emit('')"
+                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs transition-all duration-150 cursor-pointer active:scale-95"
+                    [ngClass]="estadoValue() === ''
+                        ? 'bg-pink-500 text-white shadow-xs font-bold'
+                        : 'text-gray-500 hover:bg-pink-50 hover:text-pink-500'">
+                    <i class="pi pi-th-large text-xs"></i>
+                    <span>Todos</span>
+                    <span class="text-xs px-1.5 py-0.5 rounded-full transition-colors"
+                        [ngClass]="estadoValue() === '' ? 'bg-white/20 text-white' : 'bg-gray-200/70 text-gray-400'">
+                        {{ total() }}
+                    </span>
+                </button>
+
+                @for (e of estados; track e.name) {
+                <button type="button" (click)="estadoChange.emit(e.name)"
+                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs transition-all duration-150 cursor-pointer active:scale-95"
+                    [ngClass]="estadoValue() === e.name
+                        ? 'bg-pink-500 text-white shadow-xs font-bold'
+                        : 'text-gray-500 hover:bg-pink-50 hover:text-pink-500'">
+                    <i [class]="e.icon + ' text-xs'"></i>
+                    <span>{{ e.label }}</span>
+                    <span class="text-xs px-1.5 py-0.5 rounded-full transition-colors"
+                        [ngClass]="estadoValue() === e.name ? 'bg-white/20 text-white' : 'bg-pink-50 text-pink-400'">
+                        {{ e.count() }}
+                    </span>
+                </button>
+                }
+
+            </div>
+        </div>
+
+    </div>
+
+</app-filter-panel>

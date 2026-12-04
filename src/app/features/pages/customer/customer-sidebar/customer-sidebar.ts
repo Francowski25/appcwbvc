@@ -1,12 +1,14 @@
+import { FilterSearch } from '../../../../shared/components/filter-search/filter-search';
+import { FilterPanel } from '../../../../shared/components/filter-panel/filter-panel';
 import { Component, input, output, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-customer-sidebar',
   standalone: true,
-  imports: [CommonModule],
+  imports: [FilterSearch, FilterPanel, CommonModule],
   templateUrl: './customer-sidebar.html',
-  styleUrl: './customer-sidebar.css'
+
 })
 export class CustomerSidebar {
   // Inputs desde el padre

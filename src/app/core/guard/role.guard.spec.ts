@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { ActivatedRouteSnapshot, Router, RouterStateSnapshot } from '@angular/router';
 import { vi } from 'vitest';
 import { roleGuard } from './role.guard';
-import { AuthService } from '../../services/auth.service';
+import { AuthService } from '../services/auth.service';
 import { MockAuthService } from '../../shared/utils/test-helpers';
 
 describe('roleGuard', () => {

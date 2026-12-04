@@ -1,3 +1,5 @@
+import { ListLoading } from '../../../../shared/components/list-loading/list-loading';
+import { ListError } from '../../../../shared/components/list-error/list-error';
 import { Component, input, output, signal, computed } from '@angular/core';
 import { NgClass, DecimalPipe } from '@angular/common';
 import { TooltipModule } from 'primeng/tooltip';
@@ -6,14 +8,14 @@ import { PaginatorModule } from 'primeng/paginator';
 @Component({
   selector: 'app-products-table',
   standalone: true,
-  imports: [
+  imports: [ListLoading, ListError, 
     NgClass,
     DecimalPipe,
     TooltipModule,
     PaginatorModule
   ],
   templateUrl: './products-table.html',
-  styleUrl: './products-table.css',
+
 })
 export class ProductsTable {
   filtrados = input<any[]>([]);

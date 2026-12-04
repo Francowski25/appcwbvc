@@ -15,7 +15,7 @@ import { categoryInsert } from '../../../../api/functions';
     ProgressSpinnerModule
   ],
   templateUrl: './category-insert.html',
-  styleUrl: './category-insert.css',
+
 })
 export class CategoryInsert {
 

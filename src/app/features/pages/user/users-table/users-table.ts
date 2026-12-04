@@ -11,7 +11,7 @@ import { ConfirmationService } from 'primeng/api';
     TooltipModule,
   ],
   templateUrl: './users-table.html',
-  styleUrl: './users-table.css',
+
 })
 export class UsersTable {
   private readonly confirmationService = inject(ConfirmationService);

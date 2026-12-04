@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Seller } from './seller';
 import { provideRouter } from '@angular/router';
-import { LayoutService } from '../../services/layout.service';
+import { LayoutService } from '../../core/services/layout.service';
 import { MockLayoutService } from '../../shared/utils/test-helpers';
 import { MessageService, ConfirmationService } from 'primeng/api';
 import { vi } from 'vitest';

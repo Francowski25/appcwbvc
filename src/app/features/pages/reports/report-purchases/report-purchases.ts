@@ -1,3 +1,9 @@
+import { ReportPeriodFilter } from '../../../../shared/components/report-period-filter/report-period-filter';
+import { SectionHeading } from '../../../../shared/components/section-heading/section-heading';
+import { IndicatorCard } from '../../../../shared/components/indicator-card/indicator-card';
+import { CollapsibleSummary } from '../../../../shared/components/collapsible-summary/collapsible-summary';
+import { DatePipe } from '@angular/common';
+import { downloadReport } from '../../../../shared/utils/report-export';
 import { Component, signal, computed, inject } from '@angular/core';
 import { Api } from '../../../../api/api';
 import { purchaseReport, purchaseReportBysupplier } from '../../../../api/functions';
@@ -8,10 +14,14 @@ import { DecimalPipe } from '@angular/common';
 
 @Component({
   selector: 'app-report-purchases',
-  imports: [ChartModule, TableModule, ButtonModule, DecimalPipe],
+  imports: [ReportPeriodFilter, SectionHeading, IndicatorCard, CollapsibleSummary, DatePipe, ChartModule, TableModule, ButtonModule, DecimalPipe],
   templateUrl: './report-purchases.html',
 })
 export class ReportPurchases {
+  exportCsv() {
+    downloadReport("reporte-compras", {"movementDate":"Fecha","supplierName":"Proveedor","userName":"Responsable","totalItems":"Artículos","totalUnidades":"Unidades","costoTotal":"Costo total","observation":"Observación"}, this.detalle());
+  }
+
   private readonly api = inject(Api);
 
   from = signal<string>(this.getFirstDayOfMonth());
@@ -31,7 +41,7 @@ export class ReportPurchases {
       datasets: [{
         label: 'Inversión (S/)',
         data: top.map(p => Number(p.totalMonto)),
-        backgroundColor: '#ec4899',
+        backgroundColor: '#175b49',
         borderRadius: 6,
       }]
     };
@@ -46,7 +56,7 @@ export class ReportPurchases {
 
   donaProveedorData = computed(() => {
     const top = this.porProveedor().slice(0, 6);
-    const colores = ['#ec4899', '#3b82f6', '#f97316', '#22c55e', '#8b5cf6', '#06b6d4'];
+    const colores = ['#175b49', '#437866', '#779c8d', '#335e50', '#94afa4', '#547568'];
     return {
       labels: top.map(p => p.supplierName),
       datasets: [{

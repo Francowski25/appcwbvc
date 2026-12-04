@@ -1,56 +1,43 @@
-<div class="work-view">
+<div class="shared-page work-view list-page stacked-list">
 
   <header class="view-heading">
-    <div><h1>Categorías</h1><p>Organiza el catálogo y consulta las categorías en uso.</p></div>
+    <app-section-heading heading="Categorías" description="Organiza el catálogo y consulta las categorías en uso." />
     <dl class="view-metrics">
       <div><dt>Registradas</dt><dd>{{ totalCategorias() }}</dd></div>
-      <div><dt>Activas / inactivas</dt><dd>{{ totalActivas() }} / {{ totalInactivas() }}</dd></div>
+      <div><dt>Activas</dt><dd>{{ totalActivas() }}</dd></div>
     </dl>
   </header>
-    <section class="w-full">
-        <app-category-sidebar [busquedaValue]="busqueda()" [estadoValue]="estadoFiltro()"
-            [totalCategorias]="totalCategorias()" [totalActivas]="totalActivas()" [totalInactivas]="totalInactivas()"
-            (busquedaChange)="onBusquedaChange($event)" (estadoChange)="onEstadoChange($event)"
-            (crearCategoria)="onCrearCategoria()" />
-    </section>
+    <app-collapsible-summary title="Resumen de categorías" panelId="category-getall-summary">
+    <div class="metric-grid">
+    <app-indicator-card icon="pi pi-check-circle">
+      <span indicatorLabel>Activas</span>
+      <span class="font-black">{{ totalActivas() }}</span>
+    </app-indicator-card>
+    <app-indicator-card icon="pi pi-minus-circle">
+      <span indicatorLabel>Inactivas</span>
+      <span class="font-black">{{ totalInactivas() }}</span>
+    </app-indicator-card>
+  </div>
+  </app-collapsible-summary>
 
-    <main class="w-full">
-        <app-category-table class="w-full flex-1 flex flex-col" [categorias]="filtrados()" [total]="totalCategorias()"
+  <app-catalog-status-filter placeholder="Escribe una categoría..." [busquedaValue]="busqueda()" [estadoValue]="estadoFiltro()"
+            [total]="totalCategorias()" [totalActivas]="totalActivas()" [totalInactivas]="totalInactivas()"
+            (busquedaChange)="onBusquedaChange($event)" (estadoChange)="onEstadoChange($event)" />
+
+  <app-category-table [categorias]="filtrados()" [total]="totalCategorias()"
             [loading]="loading()" [error]="error()" (crearCategoria)="onCrearCategoria()" (onEdit)="onEditar($event)"
             (onToggleStatus)="onToggleStatus($event)" />
-
-        <!--
-    <aside class="mt-6">
-      <app-category-graphic 
-        [categorias]="categorias()" 
-        [productos]="productos()">
-      </app-category-graphic>
-    </aside> 
-    -->
-    </main>
 
     <p-confirmDialog />
 
     <p-dialog [visible]="showInsertDialog()" (visibleChange)="showInsertDialog.set($event)" [modal]="true"
         [draggable]="false" [resizable]="false" [style]="{ width: '44rem' }" [breakpoints]="{ '768px': '95vw' }"
-        [dismissableMask]="false" styleClass="!rounded-2xl !p-0 overflow-hidden shadow-2xl border-0"
+        [dismissableMask]="false" styleClass="shared-dialog !p-0 overflow-hidden"
         (onHide)="categoryInsertComp()?.resetForm()">
 
         <ng-template #header>
-            <div class="flex items-center gap-3.5 py-1">
-                <div
-                    class="w-11 h-11 rounded-2xl bg-pink-100/80 flex items-center justify-center text-pink-600 border border-pink-200/60 shrink-0 shadow-xs">
-                    <i class="pi pi-plus-circle text-xl"></i>
-                </div>
-                <div class="text-left">
-                    <h2 class="font-bold text-base md:text-lg text-slate-800 leading-tight">Registrar Nueva Categoría
-                    </h2>
-                    <p class="text-[11px] md:text-xs text-slate-500 mt-0.5 leading-normal font-normal">
-                        Complete el nombre y datos iniciales de la categoría de productos.
-                    </p>
-                </div>
-            </div>
-        </ng-template>
+      <app-section-heading heading="Registrar Nueva Categoría" description="Complete el nombre y datos iniciales de la categoría de productos." [level]="2" icon="pi-plus-circle" />
+    </ng-template>
 
         <ng-template #icons>
             <button type="button"
@@ -67,23 +54,11 @@
 
     <p-dialog [visible]="showDetailDialog()" (visibleChange)="showDetailDialog.set($event)" [modal]="true"
         [draggable]="false" [resizable]="false" [style]="{ width: '48rem' }" [breakpoints]="{ '768px': '95vw' }"
-        [dismissableMask]="false" styleClass="!rounded-2xl !p-0 overflow-hidden shadow-2xl border-0">
+        [dismissableMask]="false" styleClass="shared-dialog !p-0 overflow-hidden">
 
         <ng-template #header>
-            <div class="flex items-center gap-3.5 py-1">
-                <div
-                    class="w-11 h-11 rounded-2xl bg-pink-100/80 flex items-center justify-center text-pink-600 border border-pink-200/60 shrink-0 shadow-xs">
-                    <i class="pi pi-info-circle text-xl"></i>
-                </div>
-                <div class="text-left">
-                    <h2 class="font-bold text-base md:text-lg text-slate-800 leading-tight">Información de la Categoría
-                    </h2>
-                    <p class="text-[11px] md:text-xs text-slate-500 mt-0.5 leading-normal font-normal">
-                        Detalles de métricas, productos vinculados y auditoría de creación.
-                    </p>
-                </div>
-            </div>
-        </ng-template>
+      <app-section-heading heading="Información de la Categoría" description="Detalles de métricas, productos vinculados y auditoría de creación." [level]="2" icon="pi-info-circle" />
+    </ng-template>
 
         <ng-template #icons>
             <button type="button"

@@ -1,11 +1,13 @@
+import { FilterSearch } from '../../../../../shared/components/filter-search/filter-search';
+import { FilterPanel } from '../../../../../shared/components/filter-panel/filter-panel';
 import { Component, input, output, computed } from '@angular/core';
 import { NgClass } from '@angular/common';
 
 @Component({
   selector: 'app-movements-sidebar',
-  imports: [NgClass],
+  imports: [FilterSearch, FilterPanel, NgClass],
   templateUrl: './movements-sidebar.html',
-  styleUrl: './movements-sidebar.css',
+
 })
 export class MovementsSidebar {
   busquedaValue = input<string>('');

@@ -1,15 +1,28 @@
-import { Component, OnInit, signal, computed, inject } from '@angular/core';
+import { SectionHeading } from '../../../../shared/components/section-heading/section-heading';
+import { DestroyRef, Component, OnInit, signal, computed, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Api } from '../../../../api/api';
-import { customerGetall, customerInsert, lotByproduct, productGetall, saleInsert } from '../../../../api/functions';
+import { customerGetall, customerInsert, lotByproduct, saleInsert } from '../../../../api/functions';
 import { DecimalPipe } from '@angular/common';
 import { MessageService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
-import { ExportPDFData, ExportService } from '../../../../services/export.service';
+import { printableReceipt, ExportService } from '../../../../core/services/export.service';
 import { environment } from '../../../../environments/environments';
 import { apiErrorMessage } from '../../../../api/api-error';
 import { debounceTime, distinctUntilChanged, filter, switchMap, catchError } from 'rxjs/operators';
 import { of, Subject } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { cents, decimal, tax } from '../../../../shared/utils/money';
+import { ProductMatch, searchProducts, saleReceipt } from '../../../../api/sales-client';
+
+interface Customer { idCustomer: string; name: string; documentNumber: string; documentType: string; }
+interface Lot { idLot: string; code: string; expirationDate: string; currentStock: number; }
+interface Reply { type: string; listMessage: string[]; listCustomers?: Customer[]; listLots?: Lot[]; }
+function readReply(body: unknown): Reply {
+  const parsed = typeof body === 'string' ? JSON.parse(body) : body;
+  if (!parsed || typeof parsed.type !== 'string') throw new Error('Respuesta inválida');
+  return parsed as Reply;
+}
 
 interface ItemVenta {
   idProduct: string;
@@ -19,9 +32,10 @@ interface ItemVenta {
   lotCode: string;
   currentStock: number;
   quantity: number;
+  priceText: string;
   unitPrice: number;
   subtotal: number;
-  lotes: any[];
+  lotes: Lot[];
 }
 
 interface ReniecDniResponse {
@@ -35,7 +49,7 @@ interface ReniecDniResponse {
 @Component({
   selector: 'app-sales-new',
   standalone: true,
-  imports: [DecimalPipe, ToastModule],
+  imports: [SectionHeading, DecimalPipe, ToastModule],
   templateUrl: './sales-new.html',
 })
 export class SalesNew implements OnInit {
@@ -48,15 +62,21 @@ export class SalesNew implements OnInit {
   busquedaCliente = signal<string>('');
   showCustomerSearch = signal<boolean>(false);
 
-  clientes = signal<any[]>([]);
-  productos = signal<any[]>([]);
+  clientes = signal<Customer[]>([]);
+  productos = signal<ProductMatch[]>([]);
+  private readonly destroy = inject(DestroyRef);
+  private readonly searchTerms = new Subject<string>();
+  readonly catalogBusy = signal(false);
+  readonly catalogError = signal(false);
+  private catalogRequest = 0;
+  readonly invalidDiscount = signal(false);
   loading = signal<boolean>(false);
   loadingCliente = signal<boolean>(false);
   loadingReniec = signal<boolean>(false);
   loadingData = signal<boolean>(true);
 
   tieneCliente = signal<boolean>(false);
-  clienteSeleccionado = signal<any>(null);
+  clienteSeleccionado = signal<Customer | null>(null);
   showNuevoCliente = signal<boolean>(false);
   nuevoCliente = signal({ documentType: 'DNI', documentNumber: '', name: '' });
 
@@ -68,18 +88,14 @@ export class SalesNew implements OnInit {
 
   metodos = ['Efectivo', 'Tarjeta', 'Yape', 'Plin'];
 
-  subtotal = computed(() => this.items().reduce((acc, i) => acc + i.subtotal, 0));
-  base = computed(() => this.subtotal() - this.descuento());
-  igv = computed(() => Math.round(this.base() * 0.18 * 100) / 100);
-  total = computed(() => Math.round((this.base() + this.igv()) * 100) / 100);
-
-  productosFiltrados = computed(() => {
-    const q = this.busquedaProducto().toLowerCase().trim();
-    if (!q) return this.productos().slice(0, 8);
-    return this.productos()
-      .filter(p => p.name?.toLowerCase().includes(q) || p.barcode?.includes(q))
-      .slice(0, 8);
-  });
+  private readonly subtotalCents = computed(() => this.items().reduce((sum, item) =>
+    sum + cents(item.priceText) * BigInt(item.quantity), 0n));
+  private readonly baseCents = computed(() => this.subtotalCents() - cents(this.descuento()));
+  subtotal = computed(() => Number(decimal(this.subtotalCents())));
+  base = computed(() => Number(decimal(this.baseCents())));
+  igv = computed(() => Number(decimal(tax(this.baseCents()))));
+  total = computed(() => Number(decimal(this.baseCents() + tax(this.baseCents()))));
+  productosFiltrados = this.productos.asReadonly();
 
   clientesFiltrados = computed(() => {
     const query = this.busquedaCliente().toLowerCase().trim();
@@ -93,6 +109,7 @@ export class SalesNew implements OnInit {
 
   constructor() {
     this.listenDocumentChanges();
+    this.searchTerms.pipe(debounceTime(180), takeUntilDestroyed()).subscribe(q => void this.loadProductos(q));
   }
 
   ngOnInit(): void {
@@ -126,7 +143,8 @@ export class SalesNew implements OnInit {
             return of(null);
           })
         );
-      })
+      }),
+      takeUntilDestroyed(this.destroy)
     ).subscribe((res: ReniecDniResponse | null) => {
       this.loadingReniec.set(false);
       if (!res) return;
@@ -182,7 +200,7 @@ export class SalesNew implements OnInit {
     this.showCustomerSearch.set(false);
   }
 
-  onSeleccionarClienteExistente(cliente: any): void {
+  onSeleccionarClienteExistente(cliente: Customer): void {
     this.seleccionarCliente(cliente);
     this.showCustomerSearch.set(false);
     this.busquedaCliente.set('');
@@ -193,7 +211,7 @@ export class SalesNew implements OnInit {
     this.showCustomerSearch.set(false);
   }
 
-  seleccionarCliente(cliente: any): void {
+  seleccionarCliente(cliente: Customer): void {
     this.clienteSeleccionado.set(cliente);
   }
 
@@ -205,8 +223,8 @@ export class SalesNew implements OnInit {
 
   private async loadClientes(): Promise<void> {
     try {
-      const raw: any = await this.api.invoke$Response(customerGetall);
-      const data = typeof raw.body === 'string' ? JSON.parse(raw.body) : raw.body;
+      const raw = await this.api.invoke$Response(customerGetall);
+      const data = readReply(raw.body);
       if (data.type === 'success') {
         this.clientes.set(data.listCustomers ?? []);
       }
@@ -220,21 +238,41 @@ export class SalesNew implements OnInit {
     }
   }
 
-  private async loadProductos(): Promise<void> {
+  openCatalog() {
+    this.showProductSearch.set(true);
+    void this.loadProductos(this.busquedaProducto().trim());
+  }
+
+  leaveCatalog(event: FocusEvent) {
+    if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)) this.showProductSearch.set(false);
+  }
+
+  private async loadProductos(q = ''): Promise<void> {
+    const sequence = ++this.catalogRequest;
+    const current = () => !this.destroy.destroyed && sequence === this.catalogRequest && q === this.busquedaProducto().trim();
+    this.catalogBusy.set(true);
+    this.catalogError.set(false);
     try {
-      const raw: any = await this.api.invoke$Response(productGetall);
-      const data = typeof raw.body === 'string' ? JSON.parse(raw.body) : raw.body;
-      if (data.type === 'success') {
-        this.productos.set(data.listProducts ?? []);
-      }
+      const result = await this.api.invoke$Response(searchProducts, { q });
+      if (current()) this.productos.set(result.body);
     } catch {
-      this.messageService.add({
-        severity: 'error',
-        summary: 'Error',
-        detail: 'No se pudieron cargar los productos.',
-        life: 4000
-      });
+      if (current()) {
+        this.productos.set([]);
+        this.catalogError.set(true);
+      }
+    } finally {
+      if (current()) this.catalogBusy.set(false);
     }
+  }
+
+  async scan(event: Event): Promise<void> {
+    event.preventDefault();
+    const q = this.busquedaProducto().trim();
+    if (!q) return;
+    await this.loadProductos(q);
+    if (this.busquedaProducto().trim() !== q) return;
+    const match = this.productos().find(p => p.barcode === q || p.idProduct === q);
+    if (match) await this.onAgregarProducto(match);
   }
 
   resetForm(): void {
@@ -245,6 +283,7 @@ export class SalesNew implements OnInit {
     this.metodoPago.set('Efectivo');
     this.items.set([]);
     this.descuento.set(0);
+    this.invalidDiscount.set(false);
     this.busquedaProducto.set('');
     this.showProductSearch.set(false);
   }
@@ -254,7 +293,7 @@ export class SalesNew implements OnInit {
     if (cliente) this.clienteSeleccionado.set(cliente);
   }
 
-  async onAgregarProducto(producto: any): Promise<void> {
+  async onAgregarProducto(producto: ProductMatch): Promise<void> {
     if (this.items().find(i => i.idProduct === producto.idProduct)) {
       this.messageService.add({
         severity: 'warn',
@@ -265,13 +304,13 @@ export class SalesNew implements OnInit {
       return;
     }
     try {
-      const raw: any = await this.api.invoke$Response(lotByproduct, { idProduct: producto.idProduct });
-      const data = typeof raw.body === 'string' ? JSON.parse(raw.body) : raw.body;
+      const raw = await this.api.invoke$Response(lotByproduct, { idProduct: producto.idProduct });
+      const data = readReply(raw.body);
       const lotes = data.type === 'success' ? (data.listLots ?? []) : [];
       const hoyLima = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Lima' }).format(new Date());
-      const vigentes = lotes.filter((lot: any) =>
-        Number(lot.currentStock) > 0 && (!lot.expirationDate || lot.expirationDate >= hoyLima)
-      ).sort((left: any, right: any) =>
+      const vigentes = lotes.filter((lot) =>
+        Number(lot.currentStock) > 0 && lot.expirationDate && lot.expirationDate >= hoyLima
+      ).sort((left, right) =>
         (left.expirationDate ?? '').localeCompare(right.expirationDate ?? '')
       );
       const primerLote = vigentes[0];
@@ -286,6 +325,7 @@ export class SalesNew implements OnInit {
         return;
       }
 
+      if (this.items().some(item => item.idProduct === producto.idProduct)) return;
       this.items.update(list => [...list, {
         idProduct: producto.idProduct,
         productName: producto.name,
@@ -294,6 +334,7 @@ export class SalesNew implements OnInit {
         lotCode: primerLote.code,
         currentStock: Number(primerLote.currentStock),
         quantity: 1,
+        priceText: String(producto.priceSale),
         unitPrice: Number(producto.priceSale),
         subtotal: Number(producto.priceSale),
         lotes: vigentes,
@@ -314,8 +355,8 @@ export class SalesNew implements OnInit {
     this.items.update(list => {
       const updated = [...list];
       const item = { ...updated[index] };
-      item.quantity = Math.max(1, Math.min(value, item.currentStock));
-      item.subtotal = Math.round(item.quantity * item.unitPrice * 100) / 100;
+      item.quantity = Math.max(1, Math.min(Number.isFinite(value) ? Math.trunc(value) : 1, item.currentStock));
+      item.subtotal = Number(decimal(BigInt(item.quantity) * cents(item.priceText)));
       updated[index] = item;
       return updated;
     });
@@ -325,13 +366,13 @@ export class SalesNew implements OnInit {
     this.items.update(list => {
       const updated = [...list];
       const item = { ...updated[index] };
-      const lote = item.lotes.find((l: any) => l.idLot === idLot);
+      const lote = item.lotes.find((l) => l.idLot === idLot);
       if (lote) {
         item.idLot = lote.idLot;
         item.lotCode = lote.code;
         item.currentStock = Number(lote.currentStock);
         item.quantity = Math.min(item.quantity, item.currentStock);
-        item.subtotal = Math.round(item.quantity * item.unitPrice * 100) / 100;
+        item.subtotal = Number(decimal(BigInt(item.quantity) * cents(item.priceText)));
       }
       updated[index] = item;
       return updated;
@@ -343,12 +384,18 @@ export class SalesNew implements OnInit {
   }
 
   onDescuento(event: Event): void {
-    const val = Number((event.target as HTMLInputElement).value);
-    this.descuento.set(isNaN(val) ? 0 : val);
+    const value = (event.target as HTMLInputElement).value || '0';
+    const valid = /^\d{1,8}(?:\.\d{1,2})?$/.test(value);
+    this.invalidDiscount.set(!valid);
+    this.descuento.set(valid ? Number(value) : 0);
   }
 
   onBusquedaProducto(event: Event): void {
     this.busquedaProducto.set((event.target as HTMLInputElement).value);
+    this.productos.set([]);
+    this.catalogBusy.set(true);
+    this.catalogError.set(false);
+    this.searchTerms.next(this.busquedaProducto().trim());
     this.showProductSearch.set(true);
   }
 
@@ -364,8 +411,8 @@ export class SalesNew implements OnInit {
     }
     this.loadingCliente.set(true);
     try {
-      const raw: any = await this.api.invoke$Response(customerInsert, { body: { ...this.nuevoCliente() } });
-      const data = typeof raw.body === 'string' ? JSON.parse(raw.body) : raw.body;
+      const raw = await this.api.invoke$Response(customerInsert, { body: { ...this.nuevoCliente() } });
+      const data = readReply(raw.body);
       if (data.type !== 'success') {
         this.messageService.add({
           severity: 'error',
@@ -399,6 +446,7 @@ export class SalesNew implements OnInit {
   }
 
   async onGuardar(): Promise<void> {
+    if (this.loading() || this.invalidDiscount() || this.baseCents() < 0n) return;
     if (this.items().length === 0) {
       this.messageService.add({
         severity: 'warn',
@@ -441,32 +489,28 @@ export class SalesNew implements OnInit {
       `);
     }
 
-    const user = (() => {
-      const raw = localStorage.getItem('current_user');
-      return raw ? JSON.parse(raw) : null;
-    })();
+    const customer = this.clienteSeleccionado();
 
     const payload = {
       body: {
-        idCustomer: this.clienteSeleccionado()?.idCustomer ?? null,
-        idUser: user?.idUser ?? '',
+        idCustomer: customer?.idCustomer,
         paymentMethod: this.metodoPago(),
-        discount: this.descuento(),
+        discount: decimal(cents(this.descuento())),
         items: this.items().map(i => ({
           idProduct: i.idProduct,
           idLot: i.idLot,
           quantity: i.quantity,
-          unitPrice: i.unitPrice,
+          unitPrice: i.priceText,
         }))
       }
     };
 
     this.loading.set(true);
-    let data: any = null;
+    let data: { type: string; listMessage: string[]; idSale?: string };
 
     try {
-      const raw: any = await this.api.invoke$Response(saleInsert, payload);
-      data = typeof raw.body === 'string' ? JSON.parse(raw.body) : raw.body;
+      const raw = await this.api.invoke$Response(saleInsert, payload);
+      data = raw.body;
     } catch (httpError) {
       if (nuevaPestana) nuevaPestana.close();
       this.messageService.add({
@@ -479,7 +523,7 @@ export class SalesNew implements OnInit {
       return;
     }
 
-    if (data && data.type !== 'success') {
+    if (data.type !== 'success' || !data.idSale) {
       if (nuevaPestana) nuevaPestana.close();
       this.messageService.add({
         severity: 'error',
@@ -498,32 +542,12 @@ export class SalesNew implements OnInit {
       life: 4000
     });
 
-    const idNuevaVenta = data?.saleNumber ?? data?.idSale ?? '';
-
-    const exportData: ExportPDFData = {
-      idSale: idNuevaVenta,
-      cliente: this.clienteSeleccionado() ? {
-        name: this.clienteSeleccionado().name,
-        documentType: this.clienteSeleccionado().documentType,
-        documentNumber: this.clienteSeleccionado().documentNumber
-      } : null,
-      metodoPago: this.metodoPago(),
-      items: this.items().map(i => ({
-        productName: i.productName,
-        lotCode: i.lotCode,
-        quantity: i.quantity,
-        unitPrice: i.unitPrice,
-        subtotal: i.subtotal
-      })),
-      subtotal: this.subtotal(),
-      descuento: this.descuento(),
-      igv: this.igv(),
-      total: this.total()
-    };
-
     try {
+      const {body: saved} = await this.api.invoke$Response(saleReceipt, {id: data.idSale});
+      const exportData = printableReceipt(saved, customer?.documentType);
       this.exportService.generarPDFConPestana(exportData, nuevaPestana);
     } catch (pdfError) {
+      nuevaPestana?.close();
       this.messageService.add({
         severity: 'warn',
         summary: 'Error de Impresión',

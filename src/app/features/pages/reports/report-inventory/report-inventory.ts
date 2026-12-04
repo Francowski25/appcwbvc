@@ -1,3 +1,9 @@
+import { ReportPeriodFilter } from '../../../../shared/components/report-period-filter/report-period-filter';
+import { SectionHeading } from '../../../../shared/components/section-heading/section-heading';
+import { IndicatorCard } from '../../../../shared/components/indicator-card/indicator-card';
+import { CollapsibleSummary } from '../../../../shared/components/collapsible-summary/collapsible-summary';
+import { DatePipe } from '@angular/common';
+import { downloadReport } from '../../../../shared/utils/report-export';
 import { Component, OnInit, signal, computed, inject } from '@angular/core';
 import { Api } from '../../../../api/api';
 import { productGetall, inventoryReportMovements, inventoryReportExpiring } from '../../../../api/functions';
@@ -8,10 +14,14 @@ import { DecimalPipe } from '@angular/common';
 
 @Component({
   selector: 'app-report-inventory',
-  imports: [ChartModule, TableModule, ButtonModule, DecimalPipe],
+  imports: [ReportPeriodFilter, SectionHeading, IndicatorCard, CollapsibleSummary, DatePipe, ChartModule, TableModule, ButtonModule, DecimalPipe],
   templateUrl: './report-inventory.html',
 })
 export class ReportInventory implements OnInit {
+  exportCsv() {
+    downloadReport("reporte-movimientos", {"movementDate":"Fecha","type":"Movimiento","userName":"Responsable","productName":"Producto","lotCode":"Lote","quantity":"Cantidad","observation":"Observación"}, this.movimientos());
+  }
+
   private readonly api = inject(Api);
 
   from = signal<string>(this.getFirstDayOfMonth());
@@ -50,13 +60,13 @@ export class ReportInventory implements OnInit {
         {
           label: 'Stock actual',
           data: top10.map(p => Number(p.totalStock)),
-          backgroundColor: '#ef4444',
+          backgroundColor: '#a12d30',
           borderRadius: 4,
         },
         {
           label: 'Stock mínimo',
           data: top10.map(p => Number(p.stockMinimum)),
-          backgroundColor: '#fca5a5',
+          backgroundColor: '#d69c9d',
           borderRadius: 4,
         }
       ]
@@ -85,7 +95,7 @@ export class ReportInventory implements OnInit {
       labels: Object.keys(agrupado),
       datasets: [{
         data: Object.values(agrupado),
-        backgroundColor: ['#22c55e', '#ef4444', '#3b82f6', '#f97316'],
+        backgroundColor: ['#335e50', '#a12d30', '#437866', '#779c8d'],
         hoverOffset: 8,
       }]
     };

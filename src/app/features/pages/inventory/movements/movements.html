@@ -1,40 +1,28 @@
-<div class="work-view">
+<div class="shared-page work-view list-page stacked-list">
 
   <header class="view-heading">
-    <div><h1>Movimientos de inventario</h1><p>Revisa entradas y salidas o consulta el kardex de un producto.</p></div>
+    <app-section-heading heading="Movimientos de inventario" description="Revisa entradas y salidas o consulta el kardex de un producto." />
     <dl class="view-metrics">
       <div><dt>Movimientos</dt><dd>{{ totalMovimientosQty() }}</dd></div>
       <div><dt>Valor total</dt><dd>S/ {{ totalCostoMonto() | number:'1.2-2' }}</dd></div>
     </dl>
   </header>
 
-    <details class="view-indicators">
-      <summary>Indicadores de movimientos</summary>
-        <app-movements-kpi [movimientos]="movimientos()" />
-    </details>
+    <app-collapsible-summary title="Resumen de movimientos" panelId="movements-summary">
+    <app-movements-kpi [movimientos]="movimientos()" />
+  </app-collapsible-summary>
 
-    <section class="w-full">
-        <app-movements-sidebar [busquedaValue]="busqueda()" [tipoValue]="tipoSeleccionado()"
+    <app-movements-sidebar [busquedaValue]="busqueda()" [tipoValue]="tipoSeleccionado()"
             [usuarioValue]="usuarioSeleccionado()" [movimientos]="movimientos()" (busquedaChange)="busqueda.set($event)"
             (tipoChange)="tipoSeleccionado.set($event)" (usuarioChange)="usuarioSeleccionado.set($event)"
             (limpiarFiltros)="onResetFiltros()" />
-    </section>
 
-    <main class="w-full space-y-5">
-
-        <div class="w-full min-w-0">
-            <app-movements-table [total]="totalMovimientosQty()" [filtrados]="filtrados()" [loading]="loadingList()"
+  <app-movements-table [total]="totalMovimientosQty()" [filtrados]="filtrados()" [loading]="loadingList()"
                 [error]="errorList()" (seleccionar)="cargarDetalle($event.idMovement)"
                 (crearMovimiento)="abrirModalCrearMovimiento()" />
-        </div>
-
-        <div class="w-full min-w-0">
-            <app-product-kardex [searchResults]="resultadosBusquedaProductos()" [kardexData]="kardexProductoData()"
+      <app-product-kardex [searchResults]="resultadosBusquedaProductos()" [kardexData]="kardexProductoData()"
                 [loading]="loadingKardex()" (onSearchProduct)="buscarProductosBackend($event)"
                 (onSelectProduct)="cargarKardexProducto($event)" />
-        </div>
-
-    </main>
 
     <app-inventory-detail [(visible)]="mostrarDialogo" [detail]="detalleMovimiento()" [loading]="loadingDetail()"
         [error]="errorDetail()" />

@@ -1,147 +1,81 @@
 <div
-    class="metric-grid grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-2.5 sm:gap-3 lg:gap-4 w-full items-stretch">
+    class="metric-grid gap-2.5 sm:gap-3 lg:gap-4 w-full items-stretch">
 
-    <div
-        class="card bg-white rounded-2xl border border-pink-100 shadow-sm p-3 sm:p-4 col-span-1 flex flex-col justify-between h-full hover:shadow-md transition-shadow min-w-0">
-        <div class="flex items-start justify-between gap-1.5 min-w-0">
-            <span
-                class="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider leading-tight min-h-[22px] flex items-center truncate">Total</span>
-            <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-pink-50 flex items-center justify-center shrink-0">
-                <i class="pi pi-shopping-bag text-pink-500 text-xs sm:text-base"></i>
-            </div>
-        </div>
-        <div class="mt-2 min-w-0">
-            <span class="text-lg sm:text-2xl font-black text-gray-800 leading-none block truncate">{{ total() }}</span>
-            <span class="text-[10px] sm:text-[11px] font-bold text-pink-400 mt-1.5 flex items-center gap-1 truncate">
-                <i class="pi pi-box text-[10px] sm:text-xs shrink-0"></i> <span class="truncate">Catálogo</span>
+    <app-indicator-card icon="pi pi-shopping-bag">
+      <span indicatorLabel>Total</span>
+      <span class="text-lg sm:text-2xl font-black text-gray-800 leading-none block">{{ total() }}</span>
+            <span class="text-xs sm:text-xs font-bold text-pink-400 mt-1.5 flex items-center gap-1">
+                <i class="pi pi-box text-xs sm:text-xs shrink-0"></i> <span class="">Catálogo</span>
             </span>
-        </div>
-    </div>
+    </app-indicator-card>
 
-    <div
-        class="card bg-white rounded-2xl border border-pink-100 shadow-sm p-3 sm:p-4 col-span-1 flex flex-col justify-between h-full hover:shadow-md transition-shadow min-w-0">
-        <div class="flex items-start justify-between gap-1.5 min-w-0">
-            <span
-                class="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider leading-tight min-h-[22px] flex items-center truncate">Agotados</span>
-            <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-pink-50 flex items-center justify-center shrink-0">
-                <i class="pi pi-ban text-pink-500 text-xs sm:text-base"></i>
-            </div>
-        </div>
-        <div class="mt-2 min-w-0">
-            <span class="text-lg sm:text-2xl font-black text-gray-800 leading-none block truncate">{{ agotados()
+    <app-indicator-card icon="pi pi-ban">
+      <span indicatorLabel>Agotados</span>
+      <span class="text-lg sm:text-2xl font-black text-gray-800 leading-none block">{{ agotados()
                 }}</span>
-            <span class="text-[10px] sm:text-[11px] font-bold text-pink-400 mt-1.5 flex items-center gap-1 truncate">
-                <i class="pi pi-ban text-[10px] sm:text-xs shrink-0"></i> <span class="truncate">Stock Cero</span>
+            <span class="text-xs sm:text-xs font-bold text-pink-400 mt-1.5 flex items-center gap-1">
+                <i class="pi pi-ban text-xs sm:text-xs shrink-0"></i> <span class="">Stock Cero</span>
             </span>
-        </div>
-    </div>
+    </app-indicator-card>
 
-    <div
-        class="card bg-white rounded-2xl border border-pink-100 shadow-sm p-3 sm:p-4 col-span-1 flex flex-col justify-between h-full hover:shadow-md transition-shadow min-w-0">
-        <div class="flex items-start justify-between gap-1.5 min-w-0">
-            <span
-                class="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider leading-tight min-h-[22px] flex items-center truncate">Stock
+    <app-indicator-card icon="pi pi-exclamation-triangle">
+      <span indicatorLabel>Stock
                 Bajo</span>
-            <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-pink-50 flex items-center justify-center shrink-0">
-                <i class="pi pi-exclamation-triangle text-pink-500 text-xs sm:text-base"></i>
-            </div>
-        </div>
-        <div class="mt-2 min-w-0">
-            <span class="text-lg sm:text-2xl font-black text-gray-800 leading-none block truncate">{{ stockBajo()
+      <span class="text-lg sm:text-2xl font-black text-gray-800 leading-none block">{{ stockBajo()
                 }}</span>
-            <span class="text-[10px] sm:text-[11px] font-bold text-pink-400 mt-1.5 flex items-center gap-1 truncate">
-                <i class="pi pi-exclamation-circle text-[10px] sm:text-xs shrink-0"></i> <span class="truncate">&le; 10
+            <span class="text-xs sm:text-xs font-bold text-pink-400 mt-1.5 flex items-center gap-1">
+                <i class="pi pi-exclamation-circle text-xs sm:text-xs shrink-0"></i> <span class="">&le; 10
                     und.</span>
             </span>
-        </div>
-    </div>
+    </app-indicator-card>
 
-    <div
-        class="card bg-white rounded-2xl border border-pink-100 shadow-sm p-3 sm:p-4 col-span-1 flex flex-col justify-between h-full hover:shadow-md transition-shadow min-w-0">
-        <div class="flex items-start justify-between gap-1.5 min-w-0">
-            <span
-                class="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider leading-tight min-h-[22px] flex items-center truncate">Por
+    <app-indicator-card icon="pi pi-calendar-times">
+      <span indicatorLabel>Por
                 Vencer</span>
-            <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-pink-50 flex items-center justify-center shrink-0">
-                <i class="pi pi-calendar-times text-pink-500 text-xs sm:text-base"></i>
-            </div>
-        </div>
-        <div class="mt-2 min-w-0">
-            <span class="text-lg sm:text-2xl font-black text-gray-800 leading-none block truncate">{{ porVencer()
+      <span class="text-lg sm:text-2xl font-black text-gray-800 leading-none block">{{ porVencer()
                 }}</span>
-            <span class="text-[10px] sm:text-[11px] font-bold text-pink-400 mt-1.5 flex items-center gap-1 truncate">
-                <i class="pi pi-clock text-[10px] sm:text-xs shrink-0"></i> <span class="truncate">30 días</span>
+            <span class="text-xs sm:text-xs font-bold text-pink-400 mt-1.5 flex items-center gap-1">
+                <i class="pi pi-clock text-xs sm:text-xs shrink-0"></i> <span class="">30 días</span>
             </span>
-        </div>
-    </div>
+    </app-indicator-card>
 
-    <div
-        class="card bg-white rounded-2xl border border-pink-100 shadow-sm p-3 sm:p-4 col-span-1 flex flex-col justify-between h-full hover:shadow-md transition-shadow min-w-0">
-        <div class="flex items-start justify-between gap-1.5 min-w-0">
-            <span
-                class="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider leading-tight min-h-[22px] flex items-center truncate">Categorías</span>
-            <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-pink-50 flex items-center justify-center shrink-0">
-                <i class="pi pi-tags text-pink-500 text-xs sm:text-base"></i>
-            </div>
-        </div>
-        <div class="mt-2 min-w-0">
-            <span class="text-lg sm:text-2xl font-black text-gray-800 leading-none block truncate">{{ totalCategorias()
+    <app-indicator-card icon="pi pi-tags">
+      <span indicatorLabel>Categorías</span>
+      <span class="text-lg sm:text-2xl font-black text-gray-800 leading-none block">{{ totalCategorias()
                 }}</span>
-            <span class="text-[10px] sm:text-[11px] font-bold text-pink-400 mt-1.5 flex items-center gap-1 truncate">
-                <i class="pi pi-folder text-[10px] sm:text-xs shrink-0"></i> <span class="truncate">Secciones</span>
+            <span class="text-xs sm:text-xs font-bold text-pink-400 mt-1.5 flex items-center gap-1">
+                <i class="pi pi-folder text-xs sm:text-xs shrink-0"></i> <span class="">Secciones</span>
             </span>
-        </div>
-    </div>
+    </app-indicator-card>
 
-    <div
-        class="card bg-white rounded-2xl border border-pink-100 shadow-sm p-3 sm:p-4 col-span-1 flex flex-col justify-between h-full hover:shadow-md transition-shadow min-w-0">
-        <div class="flex items-start justify-between gap-1.5 min-w-0">
-            <span
-                class="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider leading-tight min-h-[22px] flex items-center truncate">Laboratorios</span>
-            <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-pink-50 flex items-center justify-center shrink-0">
-                <i class="pi pi-building text-pink-500 text-xs sm:text-base"></i>
-            </div>
-        </div>
-        <div class="mt-2 min-w-0">
-            <span class="text-lg sm:text-2xl font-black text-gray-800 leading-none block truncate">{{
+    <app-indicator-card icon="pi pi-building">
+      <span indicatorLabel>Laboratorios</span>
+      <span class="text-lg sm:text-2xl font-black text-gray-800 leading-none block">{{
                 totalLaboratorios() }}</span>
-            <span class="text-[10px] sm:text-[11px] font-bold text-pink-400 mt-1.5 flex items-center gap-1 truncate">
-                <i class="pi pi-verified text-[10px] sm:text-xs shrink-0"></i> <span class="truncate">Marcas</span>
+            <span class="text-xs sm:text-xs font-bold text-pink-400 mt-1.5 flex items-center gap-1">
+                <i class="pi pi-verified text-xs sm:text-xs shrink-0"></i> <span class="">Marcas</span>
             </span>
-        </div>
-    </div>
+    </app-indicator-card>
 
-    <div
-        class="card bg-pink-50/80 rounded-2xl border border-pink-200 shadow-sm p-3 sm:p-4 col-span-2 sm:col-span-2 md:col-span-2 lg:col-span-2 flex flex-col justify-between h-full hover:shadow-md transition-shadow min-w-0">
-        <div class="flex items-start justify-between gap-1.5 min-w-0">
-            <div class="flex items-center gap-1.5 min-h-[22px] min-w-0">
+    <app-indicator-card icon="pi pi-percentage">
+      <span indicatorLabel><span
+                    class="text-xs sm:text-xs font-bold text-pink-700 uppercase tracking-wider leading-tight">Promociones</span>
                 <span
-                    class="text-[10px] sm:text-[11px] font-bold text-pink-700 uppercase tracking-wider leading-tight truncate">Promociones</span>
-                <span
-                    class="bg-pink-500 text-white text-[8px] sm:text-[9px] font-extrabold px-1.5 py-0.5 rounded-full uppercase tracking-wider animate-pulse shrink-0">
+                    class="bg-pink-500 text-white text-xs sm:text-xs font-extrabold px-1.5 py-0.5 rounded-full uppercase tracking-wider animate-pulse shrink-0">
                     Activas
-                </span>
-            </div>
-            <div
-                class="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-white flex items-center justify-center shrink-0 border border-pink-200 shadow-xs">
-                <i class="pi pi-percentage text-pink-600 text-xs sm:text-base"></i>
-            </div>
-        </div>
-
-        <div class="flex items-end justify-between mt-2 gap-1.5 min-w-0">
-            <div class="min-w-0 w-full">
+                </span></span>
+      <div class="min-w-0 w-full">
                 <div class="flex items-baseline gap-1">
-                    <span class="text-lg sm:text-2xl font-black text-gray-800 leading-none truncate">{{
+                    <span class="text-lg sm:text-2xl font-black text-gray-800 leading-none">{{
                         promocionesActivas() }}</span>
-                    <span class="text-[10px] sm:text-xs text-slate-500 font-medium shrink-0">ofertas</span>
+                    <span class="text-xs sm:text-xs text-slate-500 font-medium shrink-0">ofertas</span>
                 </div>
                 <span
-                    class="text-[10px] sm:text-[11px] font-bold text-pink-600 mt-1.5 flex items-center gap-1 truncate">
-                    <i class="pi pi-dollar text-[10px] sm:text-xs shrink-0"></i>
-                    <span class="truncate">Valor: S/ {{ valor() | number:'1.2-2' }}</span>
+                    class="text-xs sm:text-xs font-bold text-pink-600 mt-1.5 flex items-center gap-1">
+                    <i class="pi pi-dollar text-xs sm:text-xs shrink-0"></i>
+                    <span class="">Valor: S/ {{ valor() | number:'1.2-2' }}</span>
                 </span>
             </div>
-        </div>
-    </div>
+    </app-indicator-card>
 
 </div>

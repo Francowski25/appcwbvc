@@ -39,7 +39,7 @@ interface ReniecDniResponse {
     ButtonModule, SelectModule, ProgressSpinnerModule, RadioButtonModule
   ],
   templateUrl: './user-insert.html',
-  styleUrl: './user-insert.css',
+
 })
 export class UsersInsert {
   private readonly confirmationService = inject(ConfirmationService);

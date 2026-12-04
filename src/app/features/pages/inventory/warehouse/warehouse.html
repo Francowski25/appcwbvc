@@ -1,9 +1,6 @@
-<section class="work-view" aria-labelledby="warehouse-title">
+<section class="shared-page work-view list-page" aria-labelledby="warehouse-title">
   <header class="view-heading">
-    <div>
-      <h1 id="warehouse-title">Almacén</h1>
-      <p>Control de existencias por lote.</p>
-    </div>
+    <app-section-heading heading="Almacén" description="Control de existencias por lote." headingId="warehouse-title" />
     <a class="workspace-action" routerLink="/admin/inventory/movements" [queryParams]="{ nuevo: 1 }">
       <i class="pi pi-arrow-right-arrow-left" aria-hidden="true"></i>
       Registrar ingreso en movimientos

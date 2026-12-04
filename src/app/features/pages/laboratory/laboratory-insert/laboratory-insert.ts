@@ -15,7 +15,7 @@ import { laboratoryInsert } from '../../../../api/functions';
     ProgressSpinnerModule
   ],
   templateUrl: './laboratory-insert.html',
-  styleUrl: './laboratory-insert.css',
+
 })
 export class LaboratoryInsert {
 

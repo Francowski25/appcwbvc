@@ -1,12 +1,14 @@
+import { FilterSearch } from '../../../../shared/components/filter-search/filter-search';
+import { FilterPanel } from '../../../../shared/components/filter-panel/filter-panel';
 import { Component, input, output } from '@angular/core';
 import { NgClass } from '@angular/common';
 
 @Component({
   selector: 'app-supplier-sidebar',
   standalone: true,
-  imports: [NgClass],
+  imports: [FilterSearch, FilterPanel, NgClass],
   templateUrl: './supplier-sidebar.html',
-  styleUrl: './supplier-sidebar.css',
+
 })
 export class SupplierSidebar {
   busqueda = input<string>('');

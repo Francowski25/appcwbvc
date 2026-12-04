@@ -15,7 +15,7 @@ import { InputTextModule } from 'primeng/inputtext';
     CurrencyPipe
   ],
   templateUrl: './product-detail.html',
-  styleUrl: './product-detail.css',
+
 })
 export class ProductDetail {
   producto = input<any>(null);

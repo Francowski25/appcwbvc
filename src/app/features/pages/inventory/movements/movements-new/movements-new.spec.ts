@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { MovementsNew } from './movements-new';
 import { Api } from '../../../../../api/api';
-import { AuthService } from '../../../../../services/auth.service';
+import { AuthService } from '../../../../../core/services/auth.service';
 import { MockApi, MockAuthService, MockMessageService } from '../../../../../shared/utils/test-helpers';
 import { MessageService } from 'primeng/api';
 import { vi } from 'vitest';

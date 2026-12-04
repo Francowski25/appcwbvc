@@ -7,7 +7,7 @@ import { ChartData, ChartOptions } from 'chart.js';
   standalone: true,
   imports: [ChartModule],
   templateUrl: './product-category.html',
-  styleUrl: './product-category.scss',
+
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductCategory {

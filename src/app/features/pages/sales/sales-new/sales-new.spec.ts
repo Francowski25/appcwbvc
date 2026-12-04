@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { SalesNew } from './sales-new';
 import { Api } from '../../../../api/api';
 import { MessageService } from 'primeng/api';
-import { ExportService } from '../../../../services/export.service';
+import { ExportService } from '../../../../core/services/export.service';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
 import { MockApi, MockMessageService, MockExportService } from '../../../../shared/utils/test-helpers';
@@ -29,19 +29,16 @@ describe('SalesNew', () => {
           }
         });
       }
-      if (fn && (fn.name === 'productGetall' || fn.toString().includes('productGetall'))) {
+      if (fn && (fn.name === 'searchProducts' || fn.toString().includes('searchProducts'))) {
         return Promise.resolve({
-          body: {
-            type: 'success',
-            listProducts: [{ idProduct: 'p1', name: 'Paracetamol', barcode: '888', priceSale: '2.5' }]
-          }
+          body: [{ idProduct: 'p1', name: 'Paracetamol', barcode: '888', priceSale: '2.5' }]
         });
       }
       if (fn && (fn.name === 'lotByproduct' || fn.toString().includes('lotByproduct'))) {
         return Promise.resolve({
           body: {
             type: 'success',
-            listLots: [{ idLot: 'l1', code: 'LOT-A', currentStock: 10 }]
+            listLots: [{ idLot: 'l1', code: 'LOT-A', currentStock: 10, expirationDate: '2099-12-31' }]
           }
         });
       }
@@ -106,7 +103,7 @@ describe('SalesNew', () => {
   });
 
   it('should add products and calculate totals', async () => {
-    const prod = { idProduct: 'p1', name: 'Paracetamol', priceSale: 2.5 };
+    const prod = { idProduct: 'p1', name: 'Paracetamol', priceSale: '2.50' };
     await component.onAgregarProducto(prod);
 
     expect(component.items().length).toBe(1);
@@ -126,6 +123,22 @@ describe('SalesNew', () => {
     expect(component.items().length).toBe(0);
   });
 
+  it('redondea el IGV al céntimo más próximo, incluida la mitad exacta', async () => {
+    await component.onAgregarProducto({idProduct:'p1', name:'Producto', priceSale:'0.25'});
+    expect(component.igv()).toBe(0.05);
+    expect(component.total()).toBe(0.30);
+    component.onDescuento({target:{value:'0.251'}} as unknown as Event);
+    expect(component.invalidDiscount()).toBe(true);
+  });
+
+  it('excluye los lotes vencidos o sin vencimiento confirmado', async () => {
+    mockApi.invoke$Response.mockResolvedValueOnce({body:{type:'success',listLots:[
+      {idLot:'a',currentStock:5,expirationDate:'2000-01-01'}, {idLot:'b',currentStock:8}
+    ]}});
+    await component.onAgregarProducto({idProduct:'p1',name:'Producto',priceSale:'1.50'});
+    expect(component.items()).toEqual([]);
+  });
+
   it('should submit sale successfully', async () => {
     const dummyWindow = {
       document: {
@@ -138,15 +151,11 @@ describe('SalesNew', () => {
     component.ngOnInit();
     await new Promise(resolve => setTimeout(resolve, 100));
 
-    const prod = { idProduct: 'p1', name: 'Paracetamol', priceSale: 2.5 };
+    const prod = { idProduct: 'p1', name: 'Paracetamol', priceSale: '2.50' };
     await component.onAgregarProducto(prod);
 
-    mockApi.invoke$Response.mockResolvedValue({
-      body: {
-        type: 'success',
-        idSale: 's-new-123'
-      }
-    });
+    mockApi.invoke$Response.mockResolvedValueOnce({body:{type:'success',idSale:'s-new-123'}})
+      .mockResolvedValueOnce({body:{saleNumber:'V001',paymentMethod:'Efectivo',detalles:[],subtotal:'2.50',discount:'0.00',igv:'0.45',total:'2.95'}});
 
     localStorage.setItem('current_user', JSON.stringify({ idUser: 'u1' }));
 

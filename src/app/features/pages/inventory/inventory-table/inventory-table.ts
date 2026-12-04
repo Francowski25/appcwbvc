@@ -1,3 +1,5 @@
+import { FilterPanel } from '../../../../shared/components/filter-panel/filter-panel';
+import { ListLoading } from '../../../../shared/components/list-loading/list-loading';
 import { RouterLink } from '@angular/router';
 import { Component, computed, input, output, signal } from '@angular/core';
 import { TableModule } from 'primeng/table';
@@ -12,7 +14,7 @@ import { PaginatorModule } from 'primeng/paginator';
 @Component({
   selector: 'app-inventory-table',
   standalone: true,
-  imports: [
+  imports: [FilterPanel, ListLoading, 
     RouterLink,
     TableModule,
     ButtonModule,
@@ -24,7 +26,7 @@ import { PaginatorModule } from 'primeng/paginator';
     PaginatorModule // 👈 Agregado para el paginador
   ],
   templateUrl: './inventory-table.html',
-  styleUrl: './inventory-table.css',
+
 })
 export class InventoryTable {
   productos = input.required<any[]>();

@@ -1,3 +1,4 @@
+import { FilterPanel } from '../../../../shared/components/filter-panel/filter-panel';
 import { Component, input, output, computed } from '@angular/core';
 import { InputTextModule } from 'primeng/inputtext';
 import { IconFieldModule } from 'primeng/iconfield';
@@ -6,7 +7,7 @@ import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-purchase-sidebar',
-  imports: [
+  imports: [FilterPanel, 
     InputTextModule,
     CommonModule,
     IconFieldModule,

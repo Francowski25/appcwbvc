@@ -1,3 +1,5 @@
+import { SectionHeading } from '../../../../shared/components/section-heading/section-heading';
+import { CollapsibleSummary } from '../../../../shared/components/collapsible-summary/collapsible-summary';
 import { ActivatedRoute } from '@angular/router';
 import { Component, input, OnInit, signal, computed, inject } from '@angular/core';
 import { Api } from '../../../../api/api';
@@ -13,7 +15,7 @@ import { DecimalPipe } from '@angular/common';
 @Component({
   selector: 'app-lots',
   standalone: true,
-  imports: [
+  imports: [SectionHeading, CollapsibleSummary, 
     LotKpi,
     LotSidebar,
     LotTable,

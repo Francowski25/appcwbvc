@@ -1,0 +1,7 @@
+:host { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+:host > div { min-width: 0; }
+.heading-icon { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem;
+  background: var(--surface-tint); color: var(--botica-accent); border-radius: var(--radius-control); }
+h1, h2 { font-family: var(--font-futura); line-height: 1.15; margin: 0; }
+h2 { font-size: var(--text-lg); font-weight: 700; color: var(--botica-ink); }
+p { margin: .25rem 0 0; font-size: var(--text-sm); color: var(--botica-muted); }

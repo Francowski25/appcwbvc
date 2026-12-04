@@ -1,7 +1,7 @@
-<div class="work-view">
+<div class="shared-page work-view list-page stacked-list">
 
   <header class="view-heading">
-    <div><h1>{{ alertsOnly ? 'Alertas de reposición' : 'Existencias actuales' }}</h1><p>{{ alertsOnly ? 'Revisa los productos agotados o en su mínimo.' : 'Busca un producto y consulta sus unidades disponibles.' }}</p></div>
+    <app-section-heading heading="{{ alertsOnly ? 'Alertas de reposición' : 'Existencias actuales' }}" description="{{ alertsOnly ? 'Revisa los productos agotados o en su mínimo.' : 'Busca un producto y consulta sus unidades disponibles.' }}" />
     <dl class="view-metrics">
       <div><dt>Stock saludable</dt><dd>{{ saludInventario() }}%</dd></div>
       <div><dt>Productos en alerta</dt><dd>{{ criticos().length + agotados().length }}</dd></div>
@@ -9,11 +9,11 @@
     @if (canManage) { <a class="workspace-action" routerLink="/admin/inventory/movements" [queryParams]="{ nuevo: 1 }">Registrar ingreso</a> }
   </header>
 
-    <section class="w-full">
-        <app-inventory-kpi [totalProductos]="totalProductos()" [agotados]="agotados().length"
+    <app-collapsible-summary title="Resumen de existencias" panelId="current-stock-summary">
+    <app-inventory-kpi [totalProductos]="totalProductos()" [agotados]="agotados().length"
             [criticos]="criticos().length" [enAlerta]="enAlerta().length" [optimos]="optimos().length"
             [saludInventario]="saludInventario()" />
-    </section>
+  </app-collapsible-summary>
 
     @if (error()) {
       <p class="view-error" role="alert">{{ error() }}</p>
@@ -26,12 +26,12 @@
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
 
         <div
-            class="lg:col-span-4 bg-white rounded-3xl border border-slate-200/80 p-5 shadow-xs flex flex-col justify-between">
+            class="surface-panel lg:col-span-4 bg-white rounded-3xl border border-slate-200/80 p-5 shadow-xs flex flex-col justify-between">
             <div>
                 <div class="flex items-center justify-between mb-4">
                     <div>
                         <span
-                            class="text-[10px] font-black uppercase tracking-wider text-rose-500 bg-rose-50 px-2.5 py-1 rounded-md">
+                            class="text-xs font-black uppercase tracking-wider text-rose-500 bg-rose-50 px-2.5 py-1 rounded-md">
                             Atención Inmediata
                         </span>
                         <h3 class="text-lg font-bold text-slate-900 mt-1 m-0">Top 5 Críticos</h3>
@@ -58,7 +58,7 @@
                                 <h4 class="text-xs font-bold text-slate-800 truncate m-0" [title]="p.name">
                                     {{ p.name }}
                                 </h4>
-                                <span class="text-[10px] font-medium text-slate-400">
+                                <span class="text-xs font-medium text-slate-400">
                                     Mínimo: {{ p.stockMinimum }} u.
                                 </span>
                             </div>
@@ -72,7 +72,7 @@
                         </div>
 
                         <div class="pl-1.5 space-y-1">
-                            <div class="flex justify-between items-center text-[10px] font-semibold text-slate-400">
+                            <div class="flex justify-between items-center text-xs font-semibold text-slate-400">
                                 <span>Nivel</span>
                                 <span
                                     [class]="Number(p.totalStock) === 0 ? 'text-rose-600 font-bold' : 'text-slate-600'">
@@ -99,11 +99,11 @@
         </div>
 
         <div
-            class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 p-5 shadow-xs flex flex-col justify-between">
+            class="surface-panel lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 p-5 shadow-xs flex flex-col justify-between">
             <div>
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
                     <div>
-                        <span class="text-[10px] font-black uppercase tracking-wider text-slate-400">Analítica de
+                        <span class="text-xs font-black uppercase tracking-wider text-slate-400">Analítica de
                             Alertas</span>
                         <h3 class="text-lg font-bold text-slate-900 mt-0.5 m-0">Comparativa Stock Actual vs Mínimo</h3>
                     </div>

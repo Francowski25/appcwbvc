@@ -1,33 +1,24 @@
-<div class="work-view">
+<div class="shared-page work-view list-page stacked-list">
 
   <header class="view-heading">
-    <div><h1>Historial de compras</h1><p>Consulta el abastecimiento por proveedor y período.</p></div>
+    <app-section-heading heading="Historial de compras" description="Consulta el abastecimiento por proveedor y período." />
     <dl class="view-metrics">
       <div><dt>Importe total</dt><dd>S/ {{ montoTotal() | number:'1.2-2' }}</dd></div>
       <div><dt>Compras</dt><dd>{{ totalCompras() }}</dd></div>
     </dl>
   </header>
 
-    <details class="view-indicators">
-      <summary>Indicadores de compras</summary>
-        <app-purchase-kpi [totalCompras]="totalCompras()" [montoTotal]="montoTotal()"
+    <app-collapsible-summary title="Resumen de compras" panelId="purchase-getall-summary">
+    <app-purchase-kpi [totalCompras]="totalCompras()" [montoTotal]="montoTotal()"
             [proveedoresDistintos]="proveedoresDistintos()" [promedioPorCompra]="promedioPorCompra()" />
-    </details>
+  </app-collapsible-summary>
 
-    <section class="grid grid-cols-1 lg:grid-cols-4 gap-5 sm:gap-6 items-start">
-
-        <div class="lg:col-span-3 min-w-0">
-            <app-purchase-table [compras]="filtrados()" [loading]="loading()" [error]="error()"
-                (verDetalle)="onVerDetalle($event)" (nuevaCompra)="onNuevaCompra()" />
-        </div>
-
-        <aside class="lg:col-span-1 min-w-0">
-            <app-purchase-sidebar [busqueda]="busqueda()" [proveedorSeleccionado]="proveedorSeleccionado()"
+    <app-purchase-sidebar [busqueda]="busqueda()" [proveedorSeleccionado]="proveedorSeleccionado()"
                 [proveedores]="proveedores()" (busquedaChange)="onBusqueda($event)"
                 (proveedorChange)="onProveedorChange($event)" (limpiarFiltros)="onLimpiarFiltros()" />
-        </aside>
 
-    </section>
+  <app-purchase-table [compras]="filtrados()" [loading]="loading()" [error]="error()"
+                (verDetalle)="onVerDetalle($event)" (nuevaCompra)="onNuevaCompra()" />
 
     @if (showDetalle()) {
     <app-purchase-detail [compra]="compraSeleccionada()" [visible]="showDetalle()"

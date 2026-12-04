@@ -1,11 +1,12 @@
+import { IndicatorCard } from '../../../../shared/components/indicator-card/indicator-card';
 import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-user-kpi',
   standalone: true,
-  imports: [],
+  imports: [IndicatorCard],
   templateUrl: './user-kpi.html',
-  styleUrl: './user-kpi.css',
+
 })
 export class UserKpi {
   total = input<number>(0);

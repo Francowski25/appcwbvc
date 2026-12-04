@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { SellerDashboard } from './seller-dashboard';
 import { Api } from '../../../api/api';
 import { Router } from '@angular/router';
-import { AuthService } from '../../../services/auth.service';
+import { AuthService } from '../../../core/services/auth.service';
 import { MockApi, MockAuthService } from '../../../shared/utils/test-helpers';
 import { vi } from 'vitest';
 

@@ -1,3 +1,6 @@
+import { IndicatorCard } from '../../../shared/components/indicator-card/indicator-card';
+import { CollapsibleSummary } from '../../../shared/components/collapsible-summary/collapsible-summary';
+import { AnimatedCount } from '../../../shared/components/animated-count/animated-count';
 import { Component, OnInit, signal, computed, inject } from '@angular/core';
 import { DatePipe, DecimalPipe, registerLocaleData } from '@angular/common';
 import localeEs from '@angular/common/locales/es';
@@ -5,16 +8,16 @@ import { Api } from '../../../api/api';
 import { saleGetall, productGetall } from '../../../api/functions';
 import { ChartModule } from 'primeng/chart';
 import { Router } from '@angular/router';
-import { AuthService } from '../../../services/auth.service';
+import { AuthService } from '../../../core/services/auth.service';
 
 registerLocaleData(localeEs, 'es');
 
 @Component({
   selector: 'app-seller-dashboard',
   standalone: true,
-  imports: [DatePipe, DecimalPipe, ChartModule],
+  imports: [IndicatorCard, CollapsibleSummary, AnimatedCount, DatePipe, DecimalPipe, ChartModule],
   templateUrl: './seller-dashboard.html',
-  styleUrl: './seller-dashboard.css',
+
 })
 export class SellerDashboard implements OnInit {
   private readonly api = inject(Api);

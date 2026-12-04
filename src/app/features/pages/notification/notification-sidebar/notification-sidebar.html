@@ -1,23 +1,5 @@
-<aside class="filter-panel w-full bg-white p-4 sm:p-5 rounded-2xl border border-pink-100/70 shadow-sm flex flex-col gap-4">
-
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-            <h3 class="text-sm font-bold text-gray-700 flex items-center gap-2 m-0">
-                <i class="pi pi-sliders-h text-pink-500"></i> Filtros del Historial
-            </h3>
-            <p class="text-[11px] text-gray-400 mt-0.5 m-0">Filtra alertas por tipo, lectura, texto y rango de fechas (America/Lima).</p>
-        </div>
-
-        @if (hasFilters()) {
-        <button type="button" (click)="limpiarTodo()"
-            class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-gray-500 bg-gray-100 hover:bg-rose-50 hover:text-rose-600 transition-all border-none cursor-pointer self-start sm:self-auto">
-            <i class="pi pi-filter-slash text-[11px]"></i>
-            <span>Limpiar todo</span>
-        </button>
-        }
-    </div>
-
-    <div class="flex flex-wrap items-center gap-2">
+<app-filter-panel description="Filtra alertas por tipo, lectura, texto y rango de fechas (America/Lima)." [showClear]="hasFilters()" (clearFilters)="limpiarTodo()">
+<div class="flex flex-wrap items-center gap-2">
         @for (t of typeOptions; track t.key) {
         <button type="button" (click)="onTypeSelect(t.key)" [disabled]="loading()"
             class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border"
@@ -41,14 +23,14 @@
         }
     </div>
 
-    <hr class="border-gray-100 my-0">
+    
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+    <div class="filter-fields">
         <div class="flex flex-col gap-1.5">
             <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Buscar</label>
             <p-iconfield class="w-full">
                 <p-inputicon styleClass="pi pi-search text-gray-400 text-xs" />
-                <input pInputText type="text" placeholder="Lote, producto o mensaje..."
+                <input aria-label="Lote, producto o mensaje..." pInputText type="text" placeholder="Lote, producto o mensaje..."
                     class="w-full text-xs py-2 rounded-xl border-gray-200 focus:border-pink-300 bg-white"
                     [value]="query()" (input)="onQueryInput($event)" />
             </p-iconfield>
@@ -74,4 +56,4 @@
     </div>
     }
 
-</aside>
+</app-filter-panel>

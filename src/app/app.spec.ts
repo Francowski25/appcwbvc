@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
-import { AuthService } from './services/auth.service';
+import { AuthService } from './core/services/auth.service';
 import { provideRouter } from '@angular/router';
 import { vi } from 'vitest';
 

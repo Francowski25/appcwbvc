@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from "@angular/router";
-import { Sidebar } from './layout/sidebar/sidebar';
-import { Navbar } from './layout/navbar/navbar';
+import { Sidebar } from '../../layout/seller/sidebar/sidebar';
+import { Navbar } from '../../layout/seller/navbar/navbar';
 import { ToastModule } from 'primeng/toast';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { Drawer } from '../../shared/components/drawer/drawer';
@@ -17,6 +17,6 @@ import { Drawer } from '../../shared/components/drawer/drawer';
     Drawer
   ],
   templateUrl: './seller.html',
-  styleUrl: './seller.css',
+
 })
 export class Seller { }

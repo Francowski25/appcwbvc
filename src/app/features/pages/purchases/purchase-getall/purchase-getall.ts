@@ -1,3 +1,5 @@
+import { SectionHeading } from '../../../../shared/components/section-heading/section-heading';
+import { CollapsibleSummary } from '../../../../shared/components/collapsible-summary/collapsible-summary';
 import { Component, OnInit, signal, computed, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Api } from '../../../../api/api';
@@ -11,11 +13,11 @@ import { DecimalPipe } from '@angular/common';
 
 @Component({
   selector: 'app-purchase-getall',
-  imports: [PurchaseKpi, PurchaseSidebar, PurchaseTable, PurchaseDetail, PurchaseNew,
+  imports: [SectionHeading, CollapsibleSummary, PurchaseKpi, PurchaseSidebar, PurchaseTable, PurchaseDetail, PurchaseNew,
     DecimalPipe
   ],
   templateUrl: './purchase-getall.html',
-  styleUrl: './purchase-getall.css',
+
 })
 export class PurchaseGetall implements OnInit {
   private readonly api = inject(Api);

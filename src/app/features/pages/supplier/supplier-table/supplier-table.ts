@@ -1,3 +1,5 @@
+import { ListLoading } from '../../../../shared/components/list-loading/list-loading';
+import { ListError } from '../../../../shared/components/list-error/list-error';
 import { Component, inject, input, output, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TooltipModule } from 'primeng/tooltip';
@@ -7,13 +9,13 @@ import { ConfirmationService } from 'primeng/api';
 @Component({
   selector: 'app-supplier-table',
   standalone: true,
-  imports: [
+  imports: [ListLoading, ListError, 
     CommonModule,
     TooltipModule,
     PaginatorModule
   ],
   templateUrl: './supplier-table.html',
-  styleUrl: './supplier-table.css',
+
 })
 export class SupplierTable {
   private readonly confirmationService = inject(ConfirmationService);

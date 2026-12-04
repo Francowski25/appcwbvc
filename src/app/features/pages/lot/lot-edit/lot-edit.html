@@ -1,20 +1,9 @@
 <p-dialog [visible]="visible()" (visibleChange)="visibleChange.emit($event)" [modal]="true" [draggable]="false"
     [resizable]="false" [style]="{ width: '42rem' }" [breakpoints]="{ '768px': '95vw' }"
-    [dismissableMask]="false" styleClass="record-dialog !rounded-2xl !p-0 overflow-hidden shadow-2xl border-0">
+    [dismissableMask]="false" styleClass="shared-dialog record-dialog !p-0 overflow-hidden">
 
     <ng-template #header>
-        <div class="flex items-center gap-3.5 py-1">
-            <div
-                class="w-11 h-11 rounded-2xl bg-pink-100/80 flex items-center justify-center text-pink-600 border border-pink-200/60 shrink-0 shadow-xs">
-                <i class="pi pi-pencil text-xl"></i>
-            </div>
-            <div class="text-left">
-                <h2 class="font-bold text-base md:text-lg text-slate-800 leading-tight">Editar Lote</h2>
-                <p class="text-[11px] md:text-xs text-slate-500 mt-0.5 leading-normal font-normal">
-                    Actualiza código, vencimiento, precio de compra o proveedor.
-                </p>
-            </div>
-        </div>
+      <app-section-heading heading="Editar Lote" description="Actualiza código, vencimiento, precio de compra o proveedor." [level]="2" icon="pi-pencil" />
     </ng-template>
 
     <ng-template #icons>
@@ -29,15 +18,15 @@
         @if (lote()) {
         <div class="rounded-2xl bg-slate-900 text-white p-4 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="min-w-0">
-                <span class="block text-[10px] font-bold text-pink-400 uppercase tracking-wider">Producto asociado</span>
+                <span class="block text-xs font-bold text-pink-400 uppercase tracking-wider">Producto asociado</span>
                 <p class="text-sm font-black text-white truncate">{{ lote().productName }}</p>
             </div>
             <div class="flex items-center gap-4 shrink-0">
                 <div>
-                    <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Stock Lote</span>
+                    <span class="block text-xs font-bold text-slate-400 uppercase tracking-wider">Stock Lote</span>
                     <span class="text-sm font-black text-emerald-400">{{ lote().currentStock ?? 0 }} u.</span>
                 </div>
-                <span class="text-[10px] text-slate-400 bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-700">
+                <span class="text-xs text-slate-400 bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-700">
                     Ajustes en Movimientos
                 </span>
             </div>
@@ -49,7 +38,7 @@
                 <label class="text-xs font-bold text-slate-400 uppercase tracking-wider">
                     Código de Lote <span class="text-pink-400">*</span>
                 </label>
-                <input pInputText [ngModel]="code()" (ngModelChange)="code.set($event)" maxlength="30"
+                <input aria-label="Ej: LOT-20261130001" pInputText [ngModel]="code()" (ngModelChange)="code.set($event)" maxlength="30"
                     [readonly]="loading()" placeholder="Ej: LOT-20261130001"
                     class="w-full text-xs py-2.5 rounded-xl border-gray-200 focus:border-pink-300" />
             </div>
@@ -77,7 +66,7 @@
                     Proveedor
                 </label>
                 <div class="relative">
-                    <input pInputText type="text" [value]="supplierSearch()" (input)="onSupplierInput($event)"
+                    <input aria-label="Buscar proveedor por nombre o RUC..." pInputText type="text" [value]="supplierSearch()" (input)="onSupplierInput($event)"
                         (focus)="showSupplierDropdown.set(true)" [readonly]="loading()"
                         placeholder="Buscar proveedor por nombre o RUC..."
                         class="w-full text-xs py-2.5 pr-8 rounded-xl border-gray-200 focus:border-pink-300" />
@@ -98,7 +87,7 @@
                         [ngClass]="idSupplier() === sup.idSupplier ? 'bg-pink-500 text-white font-bold' : 'bg-white text-slate-700'">
                         <span class="truncate">{{ sup.name }}</span>
                         @if (sup.ruc) {
-                        <span class="text-[10px] opacity-75 shrink-0">{{ sup.ruc }}</span>
+                        <span class="text-xs opacity-75 shrink-0">{{ sup.ruc }}</span>
                         }
                     </button>
                     }
@@ -124,7 +113,7 @@
         <hr class="border-pink-50 my-2">
 
         <div class="flex justify-between items-center">
-            <small class="text-[11px] text-gray-400">
+            <small class="text-xs text-gray-400">
                 <span class="text-pink-400">*</span> Campos obligatorios
             </small>
 

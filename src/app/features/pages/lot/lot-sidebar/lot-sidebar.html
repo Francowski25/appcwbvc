@@ -1,25 +1,7 @@
-<aside class="filter-panel w-full bg-white p-4 sm:p-5 rounded-2xl border border-pink-100/70 shadow-sm flex flex-col gap-4">
-
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-            <h3 class="text-sm font-bold text-gray-700 flex items-center gap-2 m-0">
-                <i class="pi pi-sliders-h text-pink-500"></i> Filtros de Búsqueda
-            </h3>
-            <p class="text-[11px] text-gray-400 mt-0.5 m-0">Refina el listado de lotes en tiempo real.</p>
-        </div>
-
-        @if(busquedaGeneral() || busquedaProveedor() || busquedaEstado() || busquedaProducto() || consultaRapidaSeleccionada() !== 'ALL') {
-        <button (click)="limpiarTodosLosFiltros()"
-            class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-gray-500 bg-gray-100 hover:bg-rose-50 hover:text-rose-600 transition-all border-none cursor-pointer animate-fade-in self-start sm:self-auto">
-            <i class="pi pi-filter-slash text-[11px]"></i>
-            <span>Limpiar todo</span>
-        </button>
-        }
-    </div>
-
-    @if(consultasRapidas().length > 0) {
+<app-filter-panel description="Refina el listado de lotes en tiempo real." [showClear]="!!(busquedaGeneral() || busquedaProveedor() || busquedaEstado() || busquedaProducto() || consultaRapidaSeleccionada() !== 'ALL')" (clearFilters)="limpiarTodosLosFiltros()">
+@if(consultasRapidas().length > 0) {
     <div class="flex flex-wrap items-center gap-2">
-        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mr-1 flex items-center gap-1">
+        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1 flex items-center gap-1">
             <i class="pi pi-bolt text-pink-500 text-xs"></i> Consultas rápidas:
         </span>
         @for(op of consultasRapidas(); track op.key) {
@@ -28,9 +10,9 @@
             [ngClass]="consultaRapidaSeleccionada() === op.key
                 ? 'bg-pink-600 text-white border-pink-600 shadow-sm'
                 : 'bg-gray-50 text-slate-600 border-gray-200 hover:bg-pink-50 hover:text-pink-600 hover:border-pink-200'">
-            <i [class]="op.icon" class="text-[11px]"></i>
+            <i [class]="op.icon" class="text-xs"></i>
             <span>{{ op.label }}</span>
-            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-black"
+            <span class="px-1.5 py-0.5 rounded-md text-xs font-black"
                 [ngClass]="consultaRapidaSeleccionada() === op.key ? 'bg-white/20 text-white' : 'bg-white text-pink-600 border border-pink-100'">
                 {{ op.count }}
             </span>
@@ -39,11 +21,11 @@
     </div>
     }
 
-    <hr class="border-gray-100 my-0">
+    
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-start">
+    <div class="filter-fields">
 
-        <div class="bg-gray-50/60 border border-gray-100 rounded-2xl p-3.5 flex flex-col gap-2.5">
+        <div class="filter-group flex flex-col gap-2">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
                     <i class="pi pi-search text-pink-500 text-xs"></i> Buscar Lote / Producto
@@ -53,7 +35,7 @@
             <div class="relative w-full">
                 <p-iconfield class="w-full">
                     <p-inputicon styleClass="pi pi-search text-gray-400 text-xs" />
-                    <input pInputText type="text" placeholder="Nombre, código o lote..."
+                    <input aria-label="Nombre, código o lote..." pInputText type="text" placeholder="Nombre, código o lote..."
                         class="w-full text-xs py-2 rounded-xl border-gray-200 focus:border-pink-300 bg-white pr-7"
                         [value]="busquedaGeneral()" (input)="onSearch($event)" />
                 </p-iconfield>
@@ -67,7 +49,7 @@
             </div>
         </div>
 
-        <div class="bg-gray-50/60 border border-gray-100 rounded-2xl p-3.5 flex flex-col gap-2.5">
+        <div class="filter-group flex flex-col gap-2">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
                     <i class="pi pi-truck text-pink-500 text-xs"></i> Proveedor
@@ -76,9 +58,9 @@
 
             <div class="relative w-full">
                 <p-iconfield class="w-full">
-                    <p-inputicon styleClass="pi pi-search text-gray-400 text-[11px]" />
-                    <input pInputText type="text" placeholder="Escribe para buscar proveedor..."
-                        class="w-full text-[11px] py-1.5 rounded-lg border-gray-200 focus:border-pink-300 bg-white pr-7"
+                    <p-inputicon styleClass="pi pi-search text-gray-400 text-xs" />
+                    <input aria-label="Escribe para buscar proveedor..." pInputText type="text" placeholder="Escribe para buscar proveedor..."
+                        class="w-full text-xs py-1.5 rounded-lg border-gray-200 focus:border-pink-300 bg-white pr-7"
                         [value]="busquedaProveedor()" (input)="onBuscarProveedor($event)" />
                 </p-iconfield>
 
@@ -91,17 +73,17 @@
             </div>
 
             @if(proveedoresFiltrados().length > 0) {
-            <div class="flex flex-col gap-1 max-h-36 overflow-y-auto pr-1">
+            <div class="filter-chips flex flex-wrap gap-1 max-h-36 overflow-y-auto pr-1">
                 @for(prov of proveedoresFiltrados(); track prov.name) {
                 <button
-                    class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-all w-full text-left cursor-pointer border-none"
+                    class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-all text-left cursor-pointer border-none"
                     [ngClass]="busquedaProveedor().toLowerCase() === prov.name.toLowerCase() ? 'bg-pink-600 text-white font-bold' : 'bg-white text-gray-600 hover:bg-pink-50 hover:text-pink-500 font-medium border border-gray-100/80'"
                     (click)="seleccionarProveedor(prov.name)">
                     <div class="flex items-center gap-2 min-w-0">
-                        <i class="pi pi-building text-[10px] shrink-0"></i>
-                        <span class="truncate text-[11px]">{{ prov.name }}</span>
+                        <i class="pi pi-building text-xs shrink-0"></i>
+                        <span class="break-words text-xs">{{ prov.name }}</span>
                     </div>
-                    <span class="text-[10px] px-2 py-0.5 rounded-md shrink-0 ml-1"
+                    <span class="text-xs px-2 py-0.5 rounded-md shrink-0 ml-1"
                         [ngClass]="busquedaProveedor().toLowerCase() === prov.name.toLowerCase() ? 'bg-white/20 text-white' : 'bg-pink-50 text-pink-500'">
                         {{ prov.count }}
                     </span>
@@ -109,11 +91,11 @@
                 }
             </div>
             } @else if(busquedaProveedor().trim().length > 0 && !esSeleccionExactaProveedor()) {
-            <p class="text-[10px] text-gray-400 italic text-center py-1 m-0">No se encontraron coincidencias</p>
+            <p class="text-xs text-gray-400 italic text-center py-1 m-0">No se encontraron coincidencias</p>
             }
         </div>
 
-        <div class="bg-gray-50/60 border border-gray-100 rounded-2xl p-3.5 flex flex-col gap-2.5">
+        <div class="filter-group flex flex-col gap-2">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
                     <i class="pi pi-check-square text-pink-500 text-xs"></i> Estado
@@ -122,9 +104,9 @@
 
             <div class="relative w-full">
                 <p-iconfield class="w-full">
-                    <p-inputicon styleClass="pi pi-search text-gray-400 text-[11px]" />
-                    <input pInputText type="text" placeholder="Escribe para buscar estado..."
-                        class="w-full text-[11px] py-1.5 rounded-lg border-gray-200 focus:border-pink-300 bg-white pr-7"
+                    <p-inputicon styleClass="pi pi-search text-gray-400 text-xs" />
+                    <input aria-label="Escribe para buscar estado..." pInputText type="text" placeholder="Escribe para buscar estado..."
+                        class="w-full text-xs py-1.5 rounded-lg border-gray-200 focus:border-pink-300 bg-white pr-7"
                         [value]="busquedaEstado()" (input)="onBuscarEstado($event)" />
                 </p-iconfield>
 
@@ -137,12 +119,12 @@
             </div>
 
             @if(estadosFiltrados().length > 0) {
-            <div class="flex flex-col gap-1 max-h-36 overflow-y-auto pr-1">
+            <div class="filter-chips flex flex-wrap gap-1 max-h-36 overflow-y-auto pr-1">
                 @for(est of estadosFiltrados(); track est.name) {
                 @let esSeleccionado = busquedaEstado().toLowerCase() === est.name.toLowerCase();
 
                 <button
-                    class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-all w-full text-left cursor-pointer border border-transparent"
+                    class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-all text-left cursor-pointer border border-transparent"
                     [ngClass]="esSeleccionado 
                 ? 'bg-pink-600 text-white font-bold shadow-xs' 
                 : 'bg-white text-gray-600 hover:bg-pink-50 hover:text-pink-500 font-medium border-gray-100/80'"
@@ -151,13 +133,13 @@
                     <div class="flex items-center gap-2 min-w-0">
                         <div class="w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition-colors"
                             [ngClass]="esSeleccionado ? 'bg-white/20 text-white' : getBadgeStyle(est.name)">
-                            <i [class]="getBadgeIcon(est.name)" class="text-[10px]"></i>
+                            <i [class]="getBadgeIcon(est.name)" class="text-xs"></i>
                         </div>
 
-                        <span class="truncate text-[11px]">{{ est.name }}</span>
+                        <span class="break-words text-xs">{{ est.name }}</span>
                     </div>
 
-                    <span class="text-[10px] px-2 py-0.5 rounded-md shrink-0 ml-1 font-semibold"
+                    <span class="text-xs px-2 py-0.5 rounded-md shrink-0 ml-1 font-semibold"
                         [ngClass]="esSeleccionado ? 'bg-white/20 text-white' : 'bg-pink-50 text-pink-500'">
                         {{ est.count }}
                     </span>
@@ -165,11 +147,11 @@
                 }
             </div>
             } @else if(busquedaEstado().trim().length > 0 && !esSeleccionExactaEstado()) {
-            <p class="text-[10px] text-gray-400 italic text-center py-1 m-0">No se encontraron coincidencias</p>
+            <p class="text-xs text-gray-400 italic text-center py-1 m-0">No se encontraron coincidencias</p>
             }
         </div>
 
-        <div class="bg-gray-50/60 border border-gray-100 rounded-2xl p-3.5 flex flex-col gap-2.5">
+        <div class="filter-group flex flex-col gap-2">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
                     <i class="pi pi-box text-pink-500 text-xs"></i> Producto
@@ -178,9 +160,9 @@
 
             <div class="relative w-full">
                 <p-iconfield class="w-full">
-                    <p-inputicon styleClass="pi pi-search text-gray-400 text-[11px]" />
-                    <input pInputText type="text" placeholder="Escribe para buscar producto..."
-                        class="w-full text-[11px] py-1.5 rounded-lg border-gray-200 focus:border-pink-300 bg-white pr-7"
+                    <p-inputicon styleClass="pi pi-search text-gray-400 text-xs" />
+                    <input aria-label="Escribe para buscar producto..." pInputText type="text" placeholder="Escribe para buscar producto..."
+                        class="w-full text-xs py-1.5 rounded-lg border-gray-200 focus:border-pink-300 bg-white pr-7"
                         [value]="busquedaProducto()" (input)="onBuscarProducto($event)" />
                 </p-iconfield>
 
@@ -193,17 +175,17 @@
             </div>
 
             @if(productosFiltrados().length > 0) {
-            <div class="flex flex-col gap-1 max-h-36 overflow-y-auto pr-1">
+            <div class="filter-chips flex flex-wrap gap-1 max-h-36 overflow-y-auto pr-1">
                 @for(prod of productosFiltrados(); track prod.idProduct) {
                 <button
-                    class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-all w-full text-left cursor-pointer border-none"
+                    class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-all text-left cursor-pointer border-none"
                     [ngClass]="productoSeleccionado() === prod.idProduct ? 'bg-pink-600 text-white font-bold' : 'bg-white text-gray-600 hover:bg-pink-50 hover:text-pink-500 font-medium border border-gray-100/80'"
                     (click)="seleccionarProducto(prod)">
                     <div class="flex items-center gap-2 min-w-0">
-                        <i class="pi pi-tag text-[10px] shrink-0"></i>
-                        <span class="truncate text-[11px]">{{ prod.name }}</span>
+                        <i class="pi pi-tag text-xs shrink-0"></i>
+                        <span class="break-words text-xs">{{ prod.name }}</span>
                     </div>
-                    <span class="text-[10px] px-2 py-0.5 rounded-md shrink-0 ml-1"
+                    <span class="text-xs px-2 py-0.5 rounded-md shrink-0 ml-1"
                         [ngClass]="productoSeleccionado() === prod.idProduct ? 'bg-white/20 text-white' : 'bg-pink-50 text-pink-500'">
                         {{ prod.count }}
                     </span>
@@ -211,9 +193,9 @@
                 }
             </div>
             } @else if(busquedaProducto().trim().length > 0 && !esSeleccionExactaProducto()) {
-            <p class="text-[10px] text-gray-400 italic text-center py-1 m-0">No se encontraron coincidencias</p>
+            <p class="text-xs text-gray-400 italic text-center py-1 m-0">No se encontraron coincidencias</p>
             }
         </div>
 
     </div>
-</aside>
+</app-filter-panel>

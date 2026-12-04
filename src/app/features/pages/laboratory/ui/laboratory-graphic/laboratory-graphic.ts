@@ -7,7 +7,7 @@ import { ChartData, ChartOptions } from 'chart.js';
   standalone: true,
   imports: [ChartModule],
   templateUrl: './laboratory-graphic.html',
-  styleUrl: './laboratory-graphic.scss',
+
 })
 export class LaboratoryGraphic {
 

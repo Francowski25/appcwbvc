@@ -93,7 +93,7 @@ export class MockLayoutService {
 
 export class MockExportService {
   generarPDFConPestana = vi.fn();
-  exportarAExcel = vi.fn();
+
 }
 
 export class MockNotificationService {

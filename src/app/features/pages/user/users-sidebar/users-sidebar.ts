@@ -1,3 +1,4 @@
+import { FilterPanel } from '../../../../shared/components/filter-panel/filter-panel';
 import { Component, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -8,7 +9,7 @@ import { InputTextModule } from 'primeng/inputtext';
 @Component({
   selector: 'app-users-sidebar',
   standalone: true,
-  imports: [
+  imports: [FilterPanel, 
     FormsModule,
     IconFieldModule,
     InputIconModule,
@@ -16,7 +17,7 @@ import { InputTextModule } from 'primeng/inputtext';
     CommonModule
   ],
   templateUrl: './users-sidebar.html',
-  styleUrl: './users-sidebar.css',
+
 })
 export class UsersSidebar {
   busquedaValue = input<string>('');

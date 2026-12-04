@@ -1,4 +1,4 @@
-<p-dialog [visible]="visible()" (visibleChange)="visibleChange.emit($event)" [modal]="true" [draggable]="false"
+<p-dialog styleClass="shared-dialog" [visible]="visible()" (visibleChange)="visibleChange.emit($event)" [modal]="true" [draggable]="false"
     [resizable]="false" [style]="{ width: '650px' }" [breakpoints]="{ '768px': '95vw' }" header="Detalle de Compra">
 
     @if (compra(); as c) {
@@ -11,7 +11,7 @@
             </div>
             <div class="bg-gray-50 rounded-xl p-3">
                 <p class="text-xs text-gray-400 mb-1">Fecha</p>
-                <p class="text-sm font-bold text-gray-700">{{ c.movementDate }}</p>
+                <p class="text-sm font-bold text-gray-700">{{ (c.movementDate | date:'dd/MM/yyyy HH:mm') ?? '—' }}</p>
             </div>
             <div class="bg-gray-50 rounded-xl p-3">
                 <p class="text-xs text-gray-400 mb-1">Proveedor</p>

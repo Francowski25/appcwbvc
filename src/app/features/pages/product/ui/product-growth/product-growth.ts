@@ -15,7 +15,7 @@ interface OpcionPeriodo {
   standalone: true,
   imports: [ChartModule, NgClass],
   templateUrl: './product-growth.html',
-  styleUrl: './product-growth.scss',
+
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductGrowth {

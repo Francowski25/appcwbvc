@@ -1,8 +1,8 @@
-<div class="work-view">
+<div class="shared-page work-view list-page stacked-list">
 
   @if (!embedded()) {
   <header class="view-heading">
-    <div><h1>Lotes y vencimientos</h1><p>Localiza un lote por producto, proveedor o estado de vencimiento.</p></div>
+    <app-section-heading heading="Lotes y vencimientos" description="Localiza un lote por producto, proveedor o estado de vencimiento." />
     <dl class="view-metrics">
       <div><dt>Por vencer</dt><dd>{{ porVencer() }}</dd></div>
       <div><dt>Valor en almacén</dt><dd>S/ {{ valorAlmacen() | number:'1.2-2' }}</dd></div>
@@ -10,16 +10,13 @@
   </header>
   }
 
-    <details class="view-indicators">
-      <summary>Distribución de lotes</summary>
-        <app-lot-kpi [totalLotes]="totalLotes()" [optimos]="optimos()" [porVencer]="porVencer()" [vencidos]="vencidos()"
+    <app-collapsible-summary title="Resumen de lotes" panelId="lot-getall-summary">
+    <app-lot-kpi [totalLotes]="totalLotes()" [optimos]="optimos()" [porVencer]="porVencer()" [vencidos]="vencidos()"
             [agotados]="agotados()" [stockMinimo]="stockMinimo()" [valorAlmacen]="valorAlmacen()">
         </app-lot-kpi>
-    </details>
+  </app-collapsible-summary>
 
-    <section class="flex flex-col gap-5">
-
-        <app-lot-sidebar class="w-full shrink-0" [proveedores]="proveedores()" [estados]="estados()"
+    <app-lot-sidebar [proveedores]="proveedores()" [estados]="estados()"
             [productos]="productosFiltro()" [consultasRapidas]="consultasRapidas()"
             [proveedorSeleccionado]="proveedorSeleccionado()" [estadoSeleccionado]="estadoSeleccionado()"
             [productoSeleccionado]="productoSeleccionado()" [consultaRapidaSeleccionada]="consultaRapidaSeleccionada()"
@@ -27,10 +24,8 @@
             (productoChange)="onProductoChange($event)" (consultaRapidaChange)="onConsultaRapidaChange($event)"
             (searchChange)="onBusqueda($event)" />
 
-        <app-lot-table class="w-full min-w-0" [lotes]="filtrados()" [loading]="loading()" [error]="error()"
+  <app-lot-table [lotes]="filtrados()" [loading]="loading()" [error]="error()"
             (onEdit)="onEditar($event)" />
-
-    </section>
 
     <section class="flex flex-col lg:flex-row gap-4 items-stretch">
         <div class="flex-1 min-w-0">

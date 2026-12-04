@@ -2,15 +2,15 @@
     class="data-panel bg-white rounded-2xl border border-slate-200 shadow-[0_4px_25px_-4px_rgba(236,72,153,0.08)] flex flex-col overflow-hidden">
 
     <div
-        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 bg-gradient-to-r from-pink-50/80 via-white to-rose-50/50 border-b border-pink-100/60">
+        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 bg-slate-50 border-b border-pink-100/60">
         <div class="flex items-center gap-3">
             <div class="bg-pink-500 text-white p-2.5 rounded-xl shadow-md shadow-pink-500/25">
                 <i class="pi pi-shopping-cart text-base"></i>
             </div>
             <div>
                 <h2 class="text-sm font-black text-slate-900 tracking-tight">Historial de Ventas</h2>
-                <p class="text-[11px] text-pink-600 font-bold mt-0.5">
-                    {{ filtrados().length }} {{ filtrados().length === 1 ? 'venta encontrada' : 'ventas encontradas' }}
+                <p class="text-xs text-pink-600 font-bold mt-0.5">
+                    {{ count() }} {{ count() === 1 ? 'venta encontrada' : 'ventas encontradas' }}
                 </p>
             </div>
         </div>
@@ -29,7 +29,7 @@
             </button>
 
             <button type="button" (click)="nuevaVenta.emit()"
-                class="flex w-full sm:w-auto cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 px-4 py-2 text-xs font-black text-white shadow-md shadow-pink-500/25 transition-all hover:from-pink-600 hover:to-rose-600 active:scale-95">
+                class="flex w-full sm:w-auto cursor-pointer items-center justify-center gap-2 rounded-xl bg-pink-700 px-4 py-2 text-xs font-black text-white shadow-md shadow-pink-500/25 transition-all hover:bg-pink-800 active:scale-95">
                 <i class="pi pi-plus text-xs"></i>
                 <span>Nueva venta</span>
             </button>
@@ -37,49 +37,38 @@
     </div>
 
     @if (error()) {
-    <div
-        class="mx-5 mt-4 p-4 bg-rose-50 border border-rose-200 rounded-2xl text-rose-700 text-xs flex items-start gap-3 shadow-2xs">
-        <i class="pi pi-exclamation-circle text-base text-rose-600 mt-0.5"></i>
-        <div class="flex-1">
-            <p class="font-black text-rose-800">Ha ocurrido un error</p>
-            <p class="text-rose-600/90 font-medium mt-0.5">{{ error() }}</p>
-        </div>
-    </div>
+    <app-list-error [message]="error()" />
     }
 
     @if (loading()) {
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-3.5 p-5">
-        @for (i of [1, 2, 3, 4, 5, 6, 7, 8, 9]; track i) {
-        <div class="h-[350px] rounded-2xl bg-slate-100 animate-pulse border border-slate-200/60"></div>
-        }
-    </div>
+    <app-list-loading [count]="9" />
     }
 
-    @else if (filtrados().length > 0) {
+    @else if (count() > 0) {
     <div
-        class="p-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-3.5 bg-slate-50/50">
+        class="p-5 listing-cards gap-3.5 bg-slate-50/50">
         @for (v of paginados(); track v.id ?? v.saleNumber) {
         <div
-            class="group relative bg-white border-2 border-slate-100 hover:border-pink-400 rounded-2xl p-4 shadow-sm hover:shadow-xl hover:shadow-pink-500/10 transition-all duration-300 flex flex-col justify-between">
+            class="surface-panel group relative bg-white border-2 border-slate-100 hover:border-pink-400 rounded-2xl p-4 shadow-sm hover:shadow-xl hover:shadow-pink-500/10 transition-all duration-300 flex flex-col justify-between">
 
             <div>
                 <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
                     <span
-                        class="text-[10px] font-mono font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200/60 truncate">
+                        class="text-xs font-mono font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200/60 truncate">
                         N° {{ v.saleNumber }}
                     </span>
 
                     <div class="shrink-0">
                         @if (v.status?.toLowerCase() === 'completada') {
                         <span
-                            class="inline-flex items-center gap-1.5 text-[10px] font-black text-emerald-800 bg-emerald-300/90 border border-emerald-400 px-2.5 py-0.5 rounded-full shadow-2xs">
-                            <i class="pi pi-check-circle text-emerald-950 text-[11px]"></i>
+                            class="inline-flex items-center gap-1.5 text-xs font-black text-emerald-800 bg-emerald-300/90 border border-emerald-400 px-2.5 py-0.5 rounded-full shadow-2xs">
+                            <i class="pi pi-check-circle text-emerald-950 text-xs"></i>
                             <span>Completada</span>
                         </span>
                         } @else {
                         <span
-                            class="inline-flex items-center gap-1.5 text-[10px] font-black text-rose-600 bg-rose-100/80 border border-rose-300 px-2.5 py-0.5 rounded-full shadow-2xs">
-                            <i class="pi pi-ban text-rose-600 text-[11px]"></i>
+                            class="inline-flex items-center gap-1.5 text-xs font-black text-rose-600 bg-rose-100/80 border border-rose-300 px-2.5 py-0.5 rounded-full shadow-2xs">
+                            <i class="pi pi-ban text-rose-600 text-xs"></i>
                             <span>Anulada</span>
                         </span>
                         }
@@ -96,14 +85,14 @@
 
                     <div class="flex flex-wrap gap-1.5 mt-2">
                         <span
-                            class="inline-flex items-center gap-1 text-[10px] font-bold text-pink-700 bg-pink-50 px-2 py-0.5 rounded-md border border-pink-200">
-                            <i class="pi pi-calendar text-[9px] text-pink-500"></i>
-                            {{ v.saleDate }}
+                            class="inline-flex items-center gap-1 text-xs font-bold text-pink-700 bg-pink-50 px-2 py-0.5 rounded-md border border-pink-200">
+                            <i class="pi pi-calendar text-xs text-pink-500"></i>
+                            {{ (v.saleDate | date:'dd/MM/yyyy HH:mm') ?? '—' }}
                         </span>
 
                         <span
-                            class="inline-flex items-center gap-1 text-[10px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">
-                            <i class="pi pi-user text-[9px] text-slate-500"></i>
+                            class="inline-flex items-center gap-1 text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">
+                            <i class="pi pi-user text-xs text-slate-500"></i>
                             {{ v.userName }}
                         </span>
                     </div>
@@ -118,8 +107,8 @@
                     </div>
 
                     <span
-                        class="text-[9px] font-bold text-slate-500 mt-1.5 flex items-center gap-1 bg-white/90 px-2 py-0.5 rounded-full border border-slate-200/80 shadow-2xs">
-                        <i class="pi pi-wallet text-[9px] text-blue-500"></i>
+                        class="text-xs font-bold text-slate-500 mt-1.5 flex items-center gap-1 bg-white/90 px-2 py-0.5 rounded-full border border-slate-200/80 shadow-2xs">
+                        <i class="pi pi-wallet text-xs text-blue-500"></i>
                         {{ v.paymentMethod }}
                     </span>
                 </div>
@@ -130,14 +119,14 @@
                     class="grid grid-cols-2 gap-1 bg-slate-900 text-white p-2.5 rounded-xl border border-slate-800 shadow-inner">
                     <div>
                         <span
-                            class="block text-[8px] font-black text-slate-400 uppercase tracking-wider">Documento</span>
+                            class="block text-xs font-black text-slate-400 uppercase tracking-wider">Documento</span>
                         <span class="text-xs font-black text-slate-200 truncate block">
                             {{ (v.customerDocument && v.customerDocument !== '-' && v.customerDocument !== '—') ?
                             v.customerDocument : 'Sin Doc.' }}
                         </span>
                     </div>
                     <div class="text-right border-l border-slate-800 pl-2">
-                        <span class="block text-[8px] font-black text-slate-400 uppercase tracking-wider">Monto
+                        <span class="block text-xs font-black text-slate-400 uppercase tracking-wider">Monto
                             Total</span>
                         <span class="text-xs font-black text-pink-400">
                             S/ {{ Number(v.total) | number:'1.2-2' }}
@@ -147,7 +136,7 @@
 
                 <div class="flex items-center gap-2">
                     <button type="button" (click)="verDetalle.emit(v)"
-                        class="flex-1 cursor-pointer flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-black text-xs shadow-md shadow-pink-500/20 transition-all active:scale-95">
+                        class="flex-1 cursor-pointer flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-pink-700 hover:bg-pink-800 text-white font-black text-xs shadow-md shadow-pink-500/20 transition-all active:scale-95">
                         <i class="pi pi-eye text-xs"></i>
                         <span>Ver Detalle</span>
                     </button>
@@ -171,9 +160,9 @@
             Mostrando <strong class="text-slate-700 font-bold">{{ primerRegistro() }}</strong> - <strong
                 class="text-slate-700 font-bold">{{ ultimoRegistro() }}</strong> de <strong
                 class="text-slate-700 font-bold">{{
-                filtrados().length }}</strong> ventas
+                count() }}</strong> ventas
         </span>
-        <p-paginator [rows]="filasPorPagina()" [totalRecords]="filtrados().length" (onPageChange)="onPageChange($event)"
+        <p-paginator [first]="first()" [rows]="serverCount() === null ? filasPorPagina() : serverSize()" [totalRecords]="count()" (onPageChange)="onPageChange($event)"
             styleClass="!bg-transparent !border-0 text-xs">
         </p-paginator>
     </div>

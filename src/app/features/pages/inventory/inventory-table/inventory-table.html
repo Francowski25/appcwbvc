@@ -1,65 +1,68 @@
+<app-filter-panel class="stock-filters" description="Busca un producto por nombre o código.">
+    <div class="filter-fields"><div class="filter-search">
+        <label for="stock-search">Buscar producto</label>
+        <p-iconfield styleClass="w-full">
+            <p-inputicon styleClass="pi pi-search text-pink-400 text-xs" />
+            <input id="stock-search" pInputText type="text" aria-label="Buscar por nombre o código" placeholder="Nombre o código"
+                class="w-full text-xs !py-2 !pl-9 !pr-3 !rounded-xl !border-pink-200/80 focus:!border-pink-500 focus:!ring-2 focus:!ring-pink-200/50 transition-all !bg-white !font-medium"
+                (input)="onBusqueda($event)" />
+        </p-iconfield>
+    </div></div>
+</app-filter-panel>
+
 <div
     class="data-panel bg-white rounded-2xl border border-slate-200 shadow-[0_4px_25px_-4px_rgba(236,72,153,0.08)] flex flex-col overflow-hidden">
 
     <!-- HEADER HEADER VIBRANTE -->
     <div
-        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 bg-gradient-to-r from-pink-50/80 via-white to-rose-50/50 border-b border-pink-100/60">
+        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 bg-slate-50 border-b border-pink-100/60">
         <div class="flex items-center gap-3">
             <div class="bg-pink-500 text-white p-2.5 rounded-xl shadow-md shadow-pink-500/25">
                 <i class="pi pi-exclamation-triangle text-base"></i>
             </div>
             <div>
                 <h2 class="text-sm font-black text-slate-900 tracking-tight">{{ alertsOnly() ? 'Productos para reponer' : 'Disponibilidad por producto' }}</h2>
-                <p class="text-[11px] text-pink-600 font-bold mt-0.5">
+                <p class="text-xs text-pink-600 font-bold mt-0.5">
                     {{ productos().length }} {{ productos().length === 1 ? 'resultado' : 'resultados' }}
                 </p>
             </div>
         </div>
 
-        <p-iconfield styleClass="w-full sm:w-72">
-            <p-inputicon styleClass="pi pi-search text-pink-400 text-xs" />
-            <input pInputText type="text" aria-label="Buscar por nombre o código" placeholder="Nombre o código"
-                class="w-full text-xs !py-2 !pl-9 !pr-3 !rounded-xl !border-pink-200/80 focus:!border-pink-500 focus:!ring-2 focus:!ring-pink-200/50 transition-all !bg-white !font-medium"
-                (input)="onBusqueda($event)" />
-        </p-iconfield>
+        
     </div>
 
     <!-- SKELETON LOADING -->
     @if (loading()) {
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-3.5 p-5">
-        @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
-        <div class="h-[350px] rounded-2xl bg-slate-100 animate-pulse border border-slate-200/60"></div>
-        }
-    </div>
+    <app-list-loading [count]="8" />
     }
 
     <!-- GRID DE PRODUCTOS ATREVIDO -->
     @else if (productos().length > 0) {
     <div
-        class="p-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-3.5 bg-slate-50/50">
+        class="p-5 listing-cards gap-3.5 bg-slate-50/50">
         @for (product of productosPaginados(); track product.idProduct) {
         <div
-            class="group relative bg-white border-2 border-slate-100 hover:border-pink-400 rounded-2xl p-4 shadow-sm hover:shadow-xl hover:shadow-pink-500/10 transition-all duration-300 flex flex-col justify-between">
+            class="surface-panel group relative bg-white border-2 border-slate-100 hover:border-pink-400 rounded-2xl p-4 shadow-sm hover:shadow-xl hover:shadow-pink-500/10 transition-all duration-300 flex flex-col justify-between">
 
             <div>
                 <!-- TOP: SKU + BADGES CON ÍCONOS -->
                 <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
                     <span
-                        class="text-[10px] font-mono font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200/60 truncate">
+                        class="text-xs font-mono font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200/60 truncate">
                         SKU: {{ product.barcode ?? 'Sin código' }}
                     </span>
 
                     <div class="shrink-0">
                         @if (Number(product.totalStock) === 0) {
                         <span
-                            class="inline-flex items-center gap-1.5 text-[10px] font-black text-rose-600 bg-rose-100/80 border border-rose-300 px-2.5 py-0.5 rounded-full shadow-2xs">
-                            <i class="pi pi-exclamation-circle text-rose-600 text-[11px]"></i>
+                            class="inline-flex items-center gap-1.5 text-xs font-black text-rose-600 bg-rose-100/80 border border-rose-300 px-2.5 py-0.5 rounded-full shadow-2xs">
+                            <i class="pi pi-exclamation-circle text-rose-600 text-xs"></i>
                             <span>Agotado</span>
                         </span>
                         } @else if (Number(product.totalStock) <= Number(product.stockMinimum)) {
                         <span
-                            class="inline-flex items-center gap-1.5 text-[10px] font-black text-amber-900 bg-amber-300/90 border border-amber-400 px-2.5 py-0.5 rounded-full shadow-2xs">
-                            <i class="pi pi-exclamation-triangle text-amber-950 text-[11px]"></i>
+                            class="inline-flex items-center gap-1.5 text-xs font-black text-amber-900 bg-amber-300/90 border border-amber-400 px-2.5 py-0.5 rounded-full shadow-2xs">
+                            <i class="pi pi-exclamation-triangle text-amber-950 text-xs"></i>
                             <span>Crítico</span>
                         </span>
                         } @else {
@@ -78,15 +81,15 @@
                     <div class="flex flex-wrap gap-1.5 mt-2">
                         @if (product.category) {
                         <span
-                            class="inline-flex items-center gap-1 text-[10px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">
-                            <i class="pi pi-tag text-[9px] text-pink-500"></i>
+                            class="inline-flex items-center gap-1 text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">
+                            <i class="pi pi-tag text-xs text-pink-500"></i>
                             {{ product.category }}
                         </span>
                         }
                         @if (product.nextExpiration) {
                         <span
-                            class="inline-flex items-center gap-1 text-[10px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
-                            <i class="pi pi-calendar text-[9px] text-amber-600"></i>
+                            class="inline-flex items-center gap-1 text-xs font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
+                            <i class="pi pi-calendar text-xs text-amber-600"></i>
                             Vence: {{ product.nextExpiration }}
                         </span>
                         }
@@ -102,7 +105,7 @@
                     } @else {
                     <div class="flex flex-col items-center justify-center gap-1 text-slate-300">
                         <i class="pi pi-image text-3xl"></i>
-                        <span class="text-[9px] font-black tracking-wider uppercase text-slate-400">Sin Foto</span>
+                        <span class="text-xs font-black tracking-wider uppercase text-slate-400">Sin Foto</span>
                     </div>
                     }
                 </div>
@@ -113,20 +116,20 @@
                 <div
                     class="grid grid-cols-3 gap-1 bg-slate-900 text-white p-2 rounded-xl border border-slate-800 text-center shadow-inner">
                     <div>
-                        <span class="block text-[8px] font-black text-slate-400 uppercase tracking-wider">Actual</span>
+                        <span class="block text-xs font-black text-slate-400 uppercase tracking-wider">Actual</span>
                         <span class="text-xs font-black"
                             [class]="Number(product.totalStock) === 0 ? 'text-rose-400' : 'text-amber-400'">
                             {{ product.totalStock }} u.
                         </span>
                     </div>
                     <div class="border-x border-slate-800">
-                        <span class="block text-[8px] font-black text-slate-400 uppercase tracking-wider">Mínimo</span>
+                        <span class="block text-xs font-black text-slate-400 uppercase tracking-wider">Mínimo</span>
                         <span class="text-xs font-extrabold text-slate-200">
                             {{ product.stockMinimum }} u.
                         </span>
                     </div>
                     <div>
-                        <span class="block text-[8px] font-black text-rose-400 uppercase tracking-wider">Déficit</span>
+                        <span class="block text-xs font-black text-rose-400 uppercase tracking-wider">Déficit</span>
                         <span class="text-xs font-black text-rose-400">
                             {{ getDeficit(product) }} u.
                         </span>

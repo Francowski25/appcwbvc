@@ -1,16 +1,16 @@
 <p-dialog [visible]="visible()" (visibleChange)="visibleChange.emit($event)" [modal]="true" [draggable]="false"
     [resizable]="false" [style]="{ width: '680px' }" [breakpoints]="{ '768px': '95vw' }"
-    styleClass="record-dialog custom-sale-dialog overflow-hidden rounded-3xl">
+    styleClass="shared-dialog record-dialog custom-sale-dialog overflow-hidden">
 
     <ng-template pTemplate="header">
         <div class="flex items-center justify-between w-full pr-4">
             <div class="flex items-center gap-3">
                 <div
-                    class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pink-500 to-rose-500 text-white flex items-center justify-center shadow-md shadow-pink-500/25">
+                    class="w-10 h-10 rounded-2xl bg-pink-700 text-white flex items-center justify-center shadow-md shadow-pink-500/25">
                     <i class="pi pi-receipt text-lg"></i>
                 </div>
                 <div>
-                    <span class="text-[10px] font-black uppercase tracking-widest text-slate-400 block -mb-0.5">Resumen
+                    <span class="text-xs font-black uppercase tracking-widest text-slate-400 block -mb-0.5">Resumen
                         de Transacción</span>
                     <h2 class="text-base font-black text-slate-800 tracking-tight flex items-center gap-2">
                         Detalle de Venta
@@ -33,7 +33,7 @@
             <div class="flex items-center gap-2 text-xs font-medium text-slate-300">
                 <i class="pi pi-calendar text-pink-400"></i>
                 <span>Fecha de Emisión:</span>
-                <strong class="text-white font-semibold">{{ v.saleDate }}</strong>
+                <strong class="text-white font-semibold">{{ (v.saleDate | date:'dd/MM/yyyy HH:mm') ?? '—' }}</strong>
             </div>
 
             <div class="flex items-center gap-2">
@@ -61,11 +61,11 @@
                     <i class="pi pi-user text-xs"></i>
                 </div>
                 <div class="overflow-hidden">
-                    <p class="text-[10px] font-bold uppercase text-slate-400 tracking-wider">Cliente</p>
-                    <p class="text-xs font-bold text-slate-800 truncate" [title]="v.customerName ?? 'Venta rápida'">
-                        {{ v.customerName ?? 'Venta rápida' }}
+                    <p class="text-xs font-bold uppercase text-slate-400 tracking-wider">Cliente</p>
+                    <p class="text-xs font-bold text-slate-800 truncate" [title]="v.customerName">
+                        {{ v.customerName }}
                     </p>
-                    <p class="text-[10px] text-slate-500 font-mono truncate">
+                    <p class="text-xs text-slate-500 font-mono truncate">
                         {{ (v.customerDocument && v.customerDocument !== '-' && v.customerDocument !== '—') ?
                         v.customerDocument : 'Sin Doc.' }}
                     </p>
@@ -78,11 +78,11 @@
                     <i class="pi pi-id-card text-xs"></i>
                 </div>
                 <div class="overflow-hidden">
-                    <p class="text-[10px] font-bold uppercase text-slate-400 tracking-wider">Atendido por</p>
-                    <p class="text-xs font-bold text-slate-800 truncate" [title]="v.userName ?? '—'">
-                        {{ v.userName ?? '—' }}
+                    <p class="text-xs font-bold uppercase text-slate-400 tracking-wider">Atendido por</p>
+                    <p class="text-xs font-bold text-slate-800 truncate" [title]="v.userName">
+                        {{ v.userName }}
                     </p>
-                    <p class="text-[10px] text-slate-400">Personal Autorizado</p>
+                    <p class="text-xs text-slate-400">Personal Autorizado</p>
                 </div>
             </div>
 
@@ -92,11 +92,11 @@
                     <i class="pi pi-wallet text-xs"></i>
                 </div>
                 <div class="overflow-hidden">
-                    <p class="text-[10px] font-bold uppercase text-slate-400 tracking-wider">Método de Pago</p>
+                    <p class="text-xs font-bold uppercase text-slate-400 tracking-wider">Método de Pago</p>
                     <p class="text-xs font-black text-blue-700 truncate">
                         {{ v.paymentMethod }}
                     </p>
-                    <p class="text-[10px] text-slate-400">Pago confirmado</p>
+                    <p class="text-xs text-slate-400">Pago confirmado</p>
                 </div>
             </div>
 
@@ -106,7 +106,7 @@
             <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
                 <span class="text-xs font-black text-slate-700 flex items-center gap-2">
                     <i class="pi pi-box text-pink-500"></i>
-                    Productos Vendidos ({{ (v.detalles ?? []).length }})
+                    Productos Vendidos ({{ v.detalles.length }})
                 </span>
             </div>
 
@@ -122,15 +122,15 @@
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100 text-slate-700">
-                        @for (d of v.detalles ?? []; track d.idSaleDetail) {
+                        @for (d of v.detalles; track d.idSaleDetail) {
                         <tr class="hover:bg-pink-50/30 transition-colors">
                             <td class="px-4 py-2.5 font-bold text-slate-800">
-                                {{ d.productName ?? '—' }}
+                                {{ d.productName }}
                             </td>
                             <td class="px-3 py-2.5">
                                 <span
-                                    class="font-mono text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md border border-slate-200">
-                                    {{ d.lotCode ?? 'S/L' }}
+                                    class="font-mono text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md border border-slate-200">
+                                    {{ d.lotCode }}
                                 </span>
                             </td>
                             <td class="px-3 py-2.5 text-center font-bold">
@@ -140,7 +140,7 @@
                                 </span>
                             </td>
                             <td class="px-3 py-2.5 text-right font-medium text-slate-500">
-                                S/ {{ Number(d.unitPrice) | number:'1.2-2' }}
+                                S/ {{ Number(d.unitCost) | number:'1.2-2' }}
                             </td>
                             <td class="px-4 py-2.5 text-right font-black text-pink-600">
                                 S/ {{ Number(d.subtotal) | number:'1.2-2' }}
@@ -154,7 +154,7 @@
 
         <div class="flex flex-col sm:flex-row justify-between items-end gap-4 pt-1">
 
-            <div class="text-[11px] text-slate-400 space-y-1 hidden sm:block">
+            <div class="text-xs text-slate-400 space-y-1 hidden sm:block">
                 <p class="flex items-center gap-1.5"><i class="pi pi-check-circle text-emerald-500"></i> Comprobante
                     registrado e IGV calculado</p>
                 <p class="flex items-center gap-1.5"><i class="pi pi-shield text-slate-400"></i> Documento de control
@@ -196,8 +196,11 @@
     <ng-template pTemplate="footer">
         <div class="flex items-center justify-end w-full pt-3 border-t border-slate-100">
 
+            @if (venta(); as sale) {
+            <button type="button" class="workspace-action mr-2" (click)="print(sale)">Imprimir comprobante</button>
+            }
             <button type="button" (click)="visibleChange.emit(false)"
-                class="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white text-xs font-bold shadow-md shadow-pink-500/25 transition-all active:scale-95 cursor-pointer border-0">
+                class="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-pink-700 hover:bg-pink-800 text-white text-xs font-bold shadow-md shadow-pink-500/25 transition-all active:scale-95 cursor-pointer border-0">
                 <i class="pi pi-times text-xs"></i>
                 <span>Cerrar</span>
             </button>

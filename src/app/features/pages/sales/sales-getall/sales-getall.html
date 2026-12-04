@@ -1,31 +1,25 @@
-<div class="work-view">
+<div class="shared-page work-view list-page stacked-list">
 
   <header class="view-heading">
-    <div><h1>Historial de ventas</h1><p>Localiza una venta y consulta su detalle y medio de pago.</p></div>
+    <app-section-heading heading="Historial de ventas" description="Localiza una venta y consulta su detalle y medio de pago." />
     <dl class="view-metrics">
       <div><dt>Importe de hoy</dt><dd>S/ {{ montoHoy() | number:'1.2-2' }}</dd></div>
       <div><dt>Ventas de hoy</dt><dd>{{ ventasHoy() }}</dd></div>
     </dl>
   </header>
 
-    <details class="view-indicators">
-      <summary>Indicadores de ventas</summary>
+  <app-collapsible-summary title="Resumen de ventas" panelId="sales-summary">
         <app-sales-kpi [totalVentas]="totalVentas()" [montoTotal]="montoTotal()" [ventasHoy]="ventasHoy()"
             [montoHoy]="montoHoy()" [ticketPromedio]="ticketPromedio()" [ventasCompletadas]="ventasCompletadas()" />
-    </details>
+  </app-collapsible-summary>
 
-    <aside class="lg:col-span-1 min-w-0">
-        <app-sales-sidebar [busqueda]="busqueda()" [metodoPagoSeleccionado]="metodoPagoSeleccionado()"
+  <app-sales-sidebar [busqueda]="busqueda()" [metodoPagoSeleccionado]="metodoPagoSeleccionado()"
             [estadoSeleccionado]="estadoSeleccionado()" [metodosPago]="metodosPago()"
             (busquedaChange)="onBusqueda($event)" (metodoPagoChange)="onMetodoPagoChange($event)"
             (estadoChange)="onEstadoChange($event)" (limpiarFiltros)="onLimpiarFiltros()" />
-    </aside>
 
-
-    <div class="lg:col-span-3 min-w-0">
-        <app-sales-table [ventas]="filtrados()" [loading]="loading()" [error]="error()"
+  <app-sales-table [ventas]="filtrados()" [serverCount]="found()" [serverPage]="page()" [serverSize]="size()" (pageChange)="onPage($event)" [loading]="loading()" [error]="error()"
             (verDetalle)="onVerDetalle($event)" (nuevaVenta)="onNuevaVenta()" />
-    </div>
 
     <app-sales-detail [visible]="showDetail()" [venta]="ventaSeleccionada()" (visibleChange)="showDetail.set($event)" />
 

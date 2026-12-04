@@ -1,0 +1,27 @@
+<header
+  class="w-full flex items-center justify-between gap-1 sm:gap-3 px-3 sm:px-6 py-2.5 bg-slate-950 lg:bg-white border-b border-slate-800/80 lg:border-gray-200 flex-shrink-0 min-w-0 transition-colors">
+
+  <div class="flex items-center flex-shrink-0">
+    <button aria-label="Abrir menú" (click)="layout.toggle()"
+      class="lg:hidden w-9 h-9 flex items-center justify-center rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors">
+      <i class="pi pi-bars text-lg"></i>
+    </button>
+  </div>
+
+  <app-workspace-search class="flex-1 min-w-0" />
+  <div class="flex items-center gap-0.5 sm:gap-2 flex-shrink-0 ml-auto">
+
+    <button type="button" aria-label="Notificaciones" (click)="layout.toggleDrawer('notifications')"
+      class="w-9 h-9 flex-shrink-0 relative flex items-center justify-center rounded-lg text-slate-300 hover:text-white hover:bg-white/10 lg:text-gray-500 lg:hover:text-gray-700 lg:hover:bg-gray-100 transition-colors">
+      <i class="pi pi-bell text-lg"></i>
+      @if (notificationService.unreadCount() > 0) {
+      <span
+        class="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 bg-rose-500 text-white text-xs font-black rounded-full flex items-center justify-center shadow-xs">
+        {{ notificationService.unreadCount() > 99 ? '99+' : notificationService.unreadCount() }}
+      </span>
+      }
+    </button>
+
+  </div>
+
+</header>

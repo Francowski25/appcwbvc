@@ -11,7 +11,7 @@ import { FormsModule } from '@angular/forms';
   standalone: true,
   imports: [DialogModule, InputTextModule, ButtonModule, FormsModule],
   templateUrl: './supplier-new.html',
-  styleUrl: './supplier-new.css',
+
 })
 export class SupplierNew {
   private readonly api = inject(Api);

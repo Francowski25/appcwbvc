@@ -1,12 +1,13 @@
+import { IndicatorCard } from '../../../../../shared/components/indicator-card/indicator-card';
 import { Component, input, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-movements-kpi',
   standalone: true,
-  imports: [CommonModule],
+  imports: [IndicatorCard, CommonModule],
   templateUrl: './movements-kpi.html',
-  styleUrl: './movements-kpi.css',
+
 })
 export class MovementsKpi {
   movimientos = input<any[]>([]);

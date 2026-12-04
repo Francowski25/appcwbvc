@@ -1,0 +1,10 @@
+<button type="button" class="summary-toggle" (click)="toggle()"
+  [attr.aria-expanded]="expanded()" [attr.aria-controls]="panelId()">
+  {{ title() }}
+  <span class="summary-chevron" aria-hidden="true"><i class="pi pi-chevron-down"></i></span>
+</button>
+<div class="summary-panel" [class.is-open]="expanded()" [id]="panelId()" [attr.inert]="expanded() ? null : ''">
+  <div class="summary-clip">
+    <div class="kpi-strip"><ng-content /></div>
+  </div>
+</div>

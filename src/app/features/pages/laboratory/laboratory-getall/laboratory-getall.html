@@ -1,59 +1,46 @@
-<div class="work-view">
+<div class="shared-page work-view list-page stacked-list">
 
   <header class="view-heading">
-    <div><h1>Laboratorios</h1><p>Consulta los fabricantes asociados al catálogo.</p></div>
+    <app-section-heading heading="Laboratorios" description="Consulta los fabricantes asociados al catálogo." />
     <dl class="view-metrics">
       <div><dt>Registrados</dt><dd>{{ totalLaboratories() }}</dd></div>
-      <div><dt>Activos / inactivos</dt><dd>{{ totalActivas() }} / {{ totalInactivas() }}</dd></div>
+      <div><dt>Activos</dt><dd>{{ totalActivas() }}</dd></div>
     </dl>
   </header>
 
-    <section class="w-full">
-        <app-laboratory-sidebar [busquedaValue]="busqueda()" [estadoValue]="estadoFiltro()"
-            [totalLaboratories]="totalLaboratories()" [totalActivas]="totalActivas()"
-            [totalInactivas]="totalInactivas()" (busquedaChange)="onBusquedaChange($event)"
-            (estadoChange)="onEstadoChange($event)" (crearLaboratorio)="onCrearLaboratorio()" />
-    </section>
+    <app-collapsible-summary title="Resumen de laboratorios" panelId="laboratory-getall-summary">
+    <div class="metric-grid">
+    <app-indicator-card icon="pi pi-check-circle">
+      <span indicatorLabel>Activos</span>
+      <span class="font-black">{{ totalActivas() }}</span>
+    </app-indicator-card>
+    <app-indicator-card icon="pi pi-minus-circle">
+      <span indicatorLabel>Inactivos</span>
+      <span class="font-black">{{ totalInactivas() }}</span>
+    </app-indicator-card>
+  </div>
+  </app-collapsible-summary>
 
-    <main class="w-full">
-        <app-laboratory-table class="w-full flex-1 flex flex-col" [laboratorios]="filtrados()"
+  <app-catalog-status-filter placeholder="Escribe un laboratorio..." [busquedaValue]="busqueda()" [estadoValue]="estadoFiltro()"
+            [total]="totalLaboratories()" [totalActivas]="totalActivas()"
+            [totalInactivas]="totalInactivas()" (busquedaChange)="onBusquedaChange($event)"
+            (estadoChange)="onEstadoChange($event)" />
+
+  <app-laboratory-table [laboratorios]="filtrados()"
             [total]="totalLaboratories()" [loading]="loading()" [error]="error()"
             (crearLaboratorio)="onCrearLaboratorio()" (onEdit)="onEditar($event)"
             (onToggleStatus)="onToggleStatus($event)" />
-
-        <!--
-    <aside class="mt-6">
-      <app-laboratory-graphic 
-        class="w-full flex-1 flex flex-col min-h-[350px] lg:min-h-0"
-        [laboratories]="laboratories()" 
-        [products]="products()">
-      </app-laboratory-graphic>
-    </aside>
-    -->
-    </main>
 
     <p-confirmDialog />
 
     <p-dialog [visible]="showInsertDialog()" (visibleChange)="showInsertDialog.set($event)" [modal]="true"
         [draggable]="false" [resizable]="false" [style]="{ width: '48rem' }" [breakpoints]="{ '768px': '95vw' }"
-        [dismissableMask]="false" styleClass="!rounded-2xl !p-0 overflow-hidden shadow-2xl border-0"
+        [dismissableMask]="false" styleClass="shared-dialog !p-0 overflow-hidden"
         (onHide)="laboratoryInsertComp()?.resetForm()">
 
         <ng-template #header>
-            <div class="flex items-center gap-3.5 py-1">
-                <div
-                    class="w-11 h-11 rounded-2xl bg-pink-100/80 flex items-center justify-center text-pink-600 border border-pink-200/60 shrink-0 shadow-xs">
-                    <i class="pi pi-building text-xl"></i>
-                </div>
-                <div class="text-left">
-                    <h2 class="font-bold text-base md:text-lg text-slate-800 leading-tight">Registrar Nuevo Laboratorio
-                    </h2>
-                    <p class="text-[11px] md:text-xs text-slate-500 mt-0.5 leading-normal font-normal">
-                        Complete el nombre y datos iniciales del laboratorio proveedor.
-                    </p>
-                </div>
-            </div>
-        </ng-template>
+      <app-section-heading heading="Registrar Nuevo Laboratorio" description="Complete el nombre y datos iniciales del laboratorio proveedor." [level]="2" icon="pi-building" />
+    </ng-template>
 
         <ng-template #icons>
             <button type="button"
@@ -70,23 +57,11 @@
 
     <p-dialog [visible]="showDetailDialog()" (visibleChange)="showDetailDialog.set($event)" [modal]="true"
         [draggable]="false" [resizable]="false" [style]="{ width: '48rem' }" [breakpoints]="{ '768px': '95vw' }"
-        [dismissableMask]="false" styleClass="!rounded-2xl !p-0 overflow-hidden shadow-2xl border-0">
+        [dismissableMask]="false" styleClass="shared-dialog !p-0 overflow-hidden">
 
         <ng-template #header>
-            <div class="flex items-center gap-3.5 py-1">
-                <div
-                    class="w-11 h-11 rounded-2xl bg-pink-100/80 flex items-center justify-center text-pink-600 border border-pink-200/60 shrink-0 shadow-xs">
-                    <i class="pi pi-info-circle text-xl"></i>
-                </div>
-                <div class="text-left">
-                    <h2 class="font-bold text-base md:text-lg text-slate-800 leading-tight">Información del Laboratorio
-                    </h2>
-                    <p class="text-[11px] md:text-xs text-slate-500 mt-0.5 leading-normal font-normal">
-                        Detalles de métricas, productos asociados y fechas de auditoría.
-                    </p>
-                </div>
-            </div>
-        </ng-template>
+      <app-section-heading heading="Información del Laboratorio" description="Detalles de métricas, productos asociados y fechas de auditoría." [level]="2" icon="pi-info-circle" />
+    </ng-template>
 
         <ng-template #icons>
             <button type="button"

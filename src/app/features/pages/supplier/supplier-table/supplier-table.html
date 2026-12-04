@@ -2,7 +2,7 @@
     class="data-panel bg-white rounded-2xl border border-slate-200 shadow-[0_4px_25px_-4px_rgba(236,72,153,0.08)] flex flex-col overflow-hidden">
 
     <div
-        class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-6 py-5 bg-gradient-to-r from-pink-50/80 via-white to-rose-50/50 border-b border-pink-100/60">
+        class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-6 py-5 bg-slate-50 border-b border-pink-100/60">
         <div class="flex items-center gap-3.5">
             <div class="bg-pink-500 text-white p-3 rounded-xl shadow-md shadow-pink-500/25">
                 <i class="pi pi-truck text-lg" aria-hidden="true"></i>
@@ -31,7 +31,7 @@
             </button>
 
             <button type="button" (click)="nuevo.emit()" aria-label="Agregar nuevo proveedor"
-                class="flex w-full sm:w-auto cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 px-5 py-2.5 text-xs font-black text-white shadow-md shadow-pink-500/25 transition-all hover:from-pink-600 hover:to-rose-600 active:scale-95">
+                class="flex w-full sm:w-auto cursor-pointer items-center justify-center gap-2 rounded-xl bg-pink-700 px-5 py-2.5 text-xs font-black text-white shadow-md shadow-pink-500/25 transition-all hover:bg-pink-800 active:scale-95">
                 <i class="pi pi-plus text-xs" aria-hidden="true"></i>
                 <span>Agregar proveedor</span>
             </button>
@@ -39,36 +39,25 @@
     </div>
 
     @if (error()) {
-    <div role="alert"
-        class="mx-6 mt-5 p-4 bg-rose-50 border border-rose-200 rounded-2xl text-rose-700 text-xs flex items-start gap-3 shadow-2xs">
-        <i class="pi pi-exclamation-circle text-lg text-rose-600 mt-0.5" aria-hidden="true"></i>
-        <div class="flex-1">
-            <p class="font-black text-rose-800 text-sm">Ha ocurrido un error</p>
-            <p class="text-rose-600/90 font-medium text-xs mt-0.5">{{ error() }}</p>
-        </div>
-    </div>
+    <app-list-error [message]="error()" />
     }
 
     @if (loading()) {
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-4 p-6">
-        @for (i of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; track i) {
-        <div class="h-[380px] rounded-2xl bg-slate-100 animate-pulse border border-slate-200/60"></div>
-        }
-    </div>
+    <app-list-loading [count]="10" />
     }
 
     @else if (proveedores().length > 0) {
-    <div class="p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-4 bg-slate-50/50">
+    <div class="p-6 listing-cards gap-4 bg-slate-50/50">
 
         @for (p of paginados(); track p.idSupplier ?? p.ruc ?? p.name) {
         <article
-            class="group relative bg-white border-2 border-slate-100 hover:border-pink-400 rounded-2xl p-5 shadow-sm hover:shadow-xl hover:shadow-pink-500/10 transition-all duration-300 flex flex-col justify-between">
+            class="surface-panel group relative bg-white border-2 border-slate-100 hover:border-pink-400 rounded-2xl p-5 shadow-sm hover:shadow-xl hover:shadow-pink-500/10 transition-all duration-300 flex flex-col justify-between">
 
             <div>
                 <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
                     <div class="flex-1 min-w-0">
                         <span
-                            class="text-[10px] font-black tracking-wider text-pink-500 uppercase block mb-0.5">Proveedor</span>
+                            class="text-xs font-black tracking-wider text-pink-500 uppercase block mb-0.5">Proveedor</span>
                         <h3 class="text-sm font-black text-slate-900 line-clamp-1 group-hover:text-pink-600 transition-colors"
                             [title]="p.name">
                             {{ p.name }}
@@ -103,7 +92,7 @@
 
                         <div class="min-w-0 flex-1">
                             <span
-                                class="text-[10px] font-black text-slate-400 uppercase tracking-wider block">RUC</span>
+                                class="text-xs font-black text-slate-400 uppercase tracking-wider block">RUC</span>
                             <span class="text-sm font-black font-mono text-slate-800 truncate block">
                                 {{ p.ruc || '—' }}
                             </span>
@@ -132,7 +121,7 @@
             <div class="pt-3 border-t border-slate-100 space-y-2.5">
                 <div class="flex items-center gap-2 pt-0.5">
                     <button type="button" (click)="editar.emit(p)" [aria-label]="'Editar proveedor ' + p.name"
-                        class="flex-1 cursor-pointer flex items-center justify-center gap-2 py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-black text-xs shadow-md shadow-pink-500/20 transition-all active:scale-95">
+                        class="flex-1 cursor-pointer flex items-center justify-center gap-2 py-2.5 px-3.5 rounded-xl bg-pink-700 hover:bg-pink-800 text-white font-black text-xs shadow-md shadow-pink-500/20 transition-all active:scale-95">
                         <i class="pi pi-pencil text-xs" aria-hidden="true"></i>
                         <span>Editar</span>
                     </button>

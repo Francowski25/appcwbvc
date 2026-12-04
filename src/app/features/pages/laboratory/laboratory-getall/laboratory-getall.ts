@@ -1,10 +1,13 @@
+import { SectionHeading } from '../../../../shared/components/section-heading/section-heading';
+import { IndicatorCard } from '../../../../shared/components/indicator-card/indicator-card';
+import { CollapsibleSummary } from '../../../../shared/components/collapsible-summary/collapsible-summary';
 import { Component, inject, OnInit, signal, computed, viewChild } from '@angular/core';
 import { Api } from '../../../../api/api';
 import { laboratoryGetall, laboratoryStatus, productGetall } from '../../../../api/functions';
 import { MessageService, ConfirmationService } from 'primeng/api';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { DialogModule } from 'primeng/dialog';
-import { LaboratorySidebar } from '../laboratory-sidebar/laboratory-sidebar';
+import { CatalogStatusFilter } from '../../../../shared/components/catalog-status-filter/catalog-status-filter';
 import { LaboratoryTable } from '../laboratory-table/laboratory-table';
 import { LaboratoryInsert } from '../laboratory-insert/laboratory-insert';
 import { LaboratoryDetail } from '../laboratory-detail/laboratory-detail';
@@ -12,8 +15,8 @@ import { LaboratoryDetail } from '../laboratory-detail/laboratory-detail';
 @Component({
   selector: 'app-laboratory-getall',
   standalone: true,
-  imports: [
-    LaboratorySidebar,
+  imports: [SectionHeading, IndicatorCard, CollapsibleSummary, 
+    CatalogStatusFilter,
     LaboratoryTable,
     LaboratoryInsert,
     LaboratoryDetail,
@@ -22,7 +25,7 @@ import { LaboratoryDetail } from '../laboratory-detail/laboratory-detail';
   ],
   providers: [ConfirmationService],
   templateUrl: './laboratory-getall.html',
-  styleUrl: './laboratory-getall.css'
+
 })
 export class LaboratoryGetall implements OnInit {
   private readonly api = inject(Api);
