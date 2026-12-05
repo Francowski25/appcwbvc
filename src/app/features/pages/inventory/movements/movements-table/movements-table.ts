@@ -1,13 +1,12 @@
-import { ListLoading } from '../../../../../shared/components/list-loading/list-loading';
 import { ListError } from '../../../../../shared/components/list-error/list-error';
-import { Component, input, output, signal, computed } from '@angular/core';
+import { Component, linkedSignal, input, output, signal, computed } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { PaginatorModule } from 'primeng/paginator';
 
 @Component({
   selector: 'app-movements-table',
   standalone: true,
-  imports: [ListLoading, ListError, 
+  imports: [ListError, 
     DatePipe,
     PaginatorModule
   ],
@@ -22,7 +21,7 @@ export class MovementsTable {
 
   seleccionar = output<any>();
 
-  paginaActual = signal<number>(0);
+  paginaActual = linkedSignal({ source: this.filtrados, computation: () => 0 });
   filasPorPagina = signal<number>(8);
 
   crearMovimiento = output<void>();

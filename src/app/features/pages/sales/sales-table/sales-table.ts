@@ -1,4 +1,3 @@
-import { ListLoading } from '../../../../shared/components/list-loading/list-loading';
 import { ListError } from '../../../../shared/components/list-error/list-error';
 import { Component, computed, input, output, signal } from '@angular/core';
 import { CommonModule, DecimalPipe } from '@angular/common';
@@ -8,7 +7,7 @@ import { PaginatorModule, PaginatorState } from 'primeng/paginator';
 @Component({
   selector: 'app-sales-table',
   standalone: true,
-  imports: [ListLoading, ListError, 
+  imports: [ListError, 
     CommonModule,
     TooltipModule,
     PaginatorModule,

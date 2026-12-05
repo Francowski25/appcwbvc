@@ -60,7 +60,8 @@
 
     @if (generated()) {
 
-<!-- GRÁFICAS -->
+<section class="report-analysis" aria-label="Análisis gráfico">
+    <!-- GRÁFICAS -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
         <div class="surface-panel lg:col-span-2 bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
@@ -129,6 +130,9 @@
         </div>
     </div>
 
+    </section>
+
+    <section class="report-grid" aria-label="Detalle del reporte">
     <!-- TABLA DETALLE -->
     <div class="surface-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex flex-col gap-4">
         <div class="flex items-center justify-between">
@@ -142,21 +146,21 @@
                 styleClass="p-datatable-sm p-datatable-striped" [tableStyle]="{ 'min-width': '45rem' }">
                 <ng-template #header>
                     <tr class="bg-pink-50/70">
-                        <th pSortableColumn="movementDate"
+                        <th scope="col" pSortableColumn="movementDate"
                             class="text-xs font-bold text-pink-500 uppercase px-4 py-3 cursor-pointer hover:bg-pink-100/40">
                             <div class="flex items-center gap-1.5"><i class="pi pi-calendar text-xs"></i> Fecha
                                 <p-sortIcon field="movementDate" /></div>
                         </th>
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">Proveedor</th>
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">Registrado por</th>
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">Productos</th>
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">Unidades</th>
-                        <th pSortableColumn="costoTotal"
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3"><i class="pi pi-truck" aria-hidden="true"></i> Proveedor</th>
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3"><i class="pi pi-user" aria-hidden="true"></i> Registrado por</th>
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3"><i class="pi pi-box" aria-hidden="true"></i> Productos</th>
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3"><i class="pi pi-box" aria-hidden="true"></i> Unidades</th>
+                        <th scope="col" pSortableColumn="costoTotal"
                             class="text-xs font-bold text-pink-500 uppercase px-4 py-3 cursor-pointer hover:bg-pink-100/40">
                             <div class="flex items-center gap-1.5"><i class="pi pi-dollar text-xs"></i> Costo Total
                                 <p-sortIcon field="costoTotal" /></div>
                         </th>
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">Observación</th>
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3"><i class="pi pi-comment" aria-hidden="true"></i> Observación</th>
                     </tr>
                 </ng-template>
                 <ng-template #body let-c>
@@ -196,6 +200,7 @@
         </div>
     </div>
 
+    </section>
     } @else if (!loading()) {
     <div class="flex flex-col items-center justify-center py-20 bg-white rounded-2xl border border-gray-100 shadow-sm">
         <div class="w-16 h-16 rounded-2xl bg-pink-50 flex items-center justify-center mb-4">

@@ -5,17 +5,17 @@
     <header class="view-heading lg:col-span-12">
     <app-section-heading heading="Nueva venta" description="Selecciona los productos y revisa el total antes de cobrar." /></header>
 
-    <div class="lg:col-span-8 flex flex-col gap-6">
+    <div class="lg:col-span-8 flex flex-col gap-4">
 
         <div
             class="surface-panel bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 flex flex-col gap-6 transition-all hover:shadow-md">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="grid grid-cols-1 gap-4">
 
                 <div class="flex flex-col gap-3">
                     <div class="flex items-center justify-between">
                         <label
-                            class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                            <i class="pi pi-user text-rose-500"></i> Cliente
+                            class="checkout-section text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+                            <i class="pi pi-user text-pink-500"></i> Cliente
                         </label>
                         @if (tieneCliente() && clienteSeleccionado()) {
                         <span
@@ -34,7 +34,7 @@
                         </button>
                         <button (click)="tieneCliente.set(true)"
                             class="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer"
-                            [class]="tieneCliente() ? 'bg-rose-500 text-white shadow-sm' : 'text-slate-500 hover:text-slate-700'">
+                            [class]="tieneCliente() ? 'bg-pink-500 text-white shadow-sm' : 'text-slate-500 hover:text-slate-700'">
                             <i class="pi pi-user text-xs"></i> Con cliente
                         </button>
                     </div>
@@ -48,7 +48,7 @@
                         </button>
                         <button (click)="onActivarRegistrarNuevo()"
                             class="flex-1 text-xs font-semibold py-1.5 rounded-md transition-all cursor-pointer flex items-center justify-center gap-1.5"
-                            [class]="showNuevoCliente() ? 'bg-rose-50 text-rose-700 shadow-sm border border-rose-200/50' : 'text-slate-500 hover:text-slate-700'">
+                            [class]="showNuevoCliente() ? 'bg-pink-50 text-pink-700 shadow-sm border border-pink-200/50' : 'text-slate-500 hover:text-slate-700'">
                             <i class="pi pi-user-plus text-xs"></i> Registrar Nuevo
                         </button>
                     </div>
@@ -56,11 +56,11 @@
                     @if (!showNuevoCliente()) {
                     @if (clienteSeleccionado()) {
                     <div
-                        class="relative overflow-hidden border border-rose-200 rounded-xl p-3.5 bg-slate-50 shadow-xs transition-all">
+                        class="relative overflow-hidden border border-pink-200 rounded-xl p-3.5 bg-slate-50 shadow-xs transition-all">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-3">
                                 <div
-                                    class="w-10 h-10 rounded-xl bg-rose-500 text-white flex items-center justify-center font-bold text-sm shadow-sm ring-2 ring-rose-500/20">
+                                    class="w-10 h-10 rounded-xl bg-pink-500 text-white flex items-center justify-center font-bold text-sm shadow-sm ring-2 ring-pink-500/20">
                                     {{ clienteSeleccionado()?.name?.charAt(0)?.toUpperCase() }}
                                 </div>
                                 <div class="flex flex-col">
@@ -69,7 +69,7 @@
                                     </span>
                                     <div class="flex items-center gap-2 mt-1">
                                         <span
-                                            class="text-xs font-mono font-bold bg-rose-100/80 text-rose-700 px-1.5 py-0.5 rounded">
+                                            class="text-xs font-mono font-bold bg-pink-100/80 text-pink-700 px-1.5 py-0.5 rounded">
                                             {{ clienteSeleccionado()?.documentType }}
                                         </span>
                                         <span class="text-xs font-mono text-slate-600 font-medium">
@@ -79,12 +79,12 @@
                                 </div>
                             </div>
                             <button (click)="clienteSeleccionado.set(null)" title="Cambiar cliente"
-                                class="w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-100/60 transition-all cursor-pointer">
+                                class="w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-pink-600 hover:bg-pink-100/60 transition-all cursor-pointer">
                                 <i class="pi pi-user-minus text-xs"></i>
                             </button>
                         </div>
                         <div
-                            class="mt-2.5 pt-2 border-t border-rose-100/80 flex items-center justify-between text-xs text-slate-500">
+                            class="mt-2.5 pt-2 border-t border-pink-100/80 flex items-center justify-between text-xs text-slate-500">
                             <span class="flex items-center gap-1">
                                 <i class="pi pi-check-circle text-emerald-500 text-xs"></i> Datos verificados
                             </span>
@@ -97,7 +97,7 @@
                             <i class="pi pi-search absolute left-3.5 text-slate-400 text-xs pointer-events-none"></i>
 
                             <input aria-label="Buscar por nombre o documento (DNI/RUC)..." type="text" placeholder="Buscar por nombre o documento (DNI/RUC)..."
-                                class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-8 py-2.5 text-slate-800 placeholder-slate-400 focus:bg-white focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 outline-none transition-all"
+                                class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-8 py-2.5 text-slate-800 placeholder-slate-400 focus:bg-white focus:border-pink-500 focus:ring-2 focus:ring-pink-500/20 outline-none transition-all"
                                 [value]="busquedaCliente()" (input)="onBusquedaCliente($event)"
                                 (focus)="showCustomerSearch.set(true)" />
 
@@ -114,10 +114,10 @@
                             class="absolute top-full left-0 right-0 mt-1 bg-white rounded-xl border border-slate-200 shadow-xl z-50 max-h-56 overflow-y-auto divide-y divide-slate-100">
                             @for (c of clientesFiltrados(); track c.idCustomer) {
                             <button (click)="onSeleccionarClienteExistente(c)"
-                                class="flex items-center justify-between w-full px-3.5 py-2.5 hover:bg-rose-50/60 transition-colors text-left cursor-pointer group">
+                                class="flex items-center justify-between w-full px-3.5 py-2.5 hover:bg-pink-50/60 transition-colors text-left cursor-pointer group">
                                 <div class="flex flex-col">
                                     <span
-                                        class="text-xs font-bold text-slate-800 group-hover:text-rose-600 transition-colors">
+                                        class="text-xs font-bold text-slate-800 group-hover:text-pink-600 transition-colors">
                                         {{ c.name }}
                                     </span>
                                     <div class="flex items-center gap-1.5 mt-0.5">
@@ -131,7 +131,7 @@
                                     </div>
                                 </div>
                                 <i
-                                    class="pi pi-chevron-right text-xs text-slate-300 group-hover:text-rose-500 group-hover:translate-x-0.5 transition-all"></i>
+                                    class="pi pi-chevron-right text-xs text-slate-300 group-hover:text-pink-500 group-hover:translate-x-0.5 transition-all"></i>
                             </button>
                             }
                         </div>
@@ -142,7 +142,7 @@
                             class="surface-panel absolute top-full left-0 right-0 mt-1 bg-white rounded-xl border border-slate-200 shadow-xl z-50 p-4 text-center">
                             <p class="text-xs text-slate-500 font-medium m-0">No se encontraron clientes</p>
                             <button (click)="onCrearClienteDesdeBusqueda()"
-                                class="mt-2 text-xs font-bold text-rose-600 hover:underline cursor-pointer bg-transparent border-none">
+                                class="mt-2 text-xs font-bold text-pink-600 hover:underline cursor-pointer bg-transparent border-none">
                                 + Crear "{{ busquedaCliente() }}"
                             </button>
                         </div>
@@ -179,7 +179,7 @@
                             <div class="sm:col-span-2 flex flex-col gap-1">
                                 <label
                                     class="text-xs font-bold text-slate-500 uppercase flex items-center justify-between">
-                                    <span>N° Documento <span class="text-rose-500">*</span></span>
+                                    <span>N° Documento <span class="text-pink-500">*</span></span>
                                     @if (loadingReniec()) {
                                     <span class="text-xs text-indigo-600 font-normal flex items-center gap-1">
                                         <i class="pi pi-spin pi-spinner text-xs"></i> Consultando...
@@ -200,7 +200,7 @@
 
                         <div class="flex flex-col gap-1">
                             <label class="text-xs font-bold text-slate-500 uppercase">Nombre / Razón Social <span
-                                    class="text-rose-500">*</span></label>
+                                    class="text-pink-500">*</span></label>
                             <input aria-label="Ej. Juan Pérez" type="text" placeholder="Ej. Juan Pérez" [disabled]="loadingReniec()"
                                 class="text-xs border border-slate-200 rounded-lg px-2.5 py-2 outline-none focus:border-indigo-500 bg-white disabled:bg-slate-100 disabled:text-slate-400"
                                 [value]="nuevoCliente().name"
@@ -226,41 +226,23 @@
                     }
                 </div>
 
-                <div class="flex flex-col gap-3">
-                    <label
-                        class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                        <i class="pi pi-credit-card text-rose-500"></i> Método de Pago <span
-                            class="text-rose-500">*</span>
-                    </label>
-                    <div class="grid grid-cols-2 gap-2">
-                        @for (metodo of metodos; track metodo) {
-                        <button (click)="metodoPago.set(metodo)"
-                            class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer"
-                            [class]="metodoPago() === metodo
-                            ? 'bg-pink-700 text-white border-pink-700 shadow-sm ring-2 ring-rose-500/20'
-                            : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:bg-slate-50'">
-                            <span>{{ metodo }}</span>
-                        </button>
-                        }
-                    </div>
-                </div>
 
             </div>
         </div>
 
         <div
-            class="surface-panel bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 flex flex-col gap-5 transition-all hover:shadow-md">
+            class="surface-panel checkout-products bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 flex flex-col gap-5 transition-all hover:shadow-md">
 
             <div class="flex flex-col gap-2 w-full">
-                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                    <i class="pi pi-box text-rose-500"></i> Agregar Productos
+                <label class="checkout-section text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+                    <i class="pi pi-box text-pink-500"></i> Productos de la venta
                 </label>
 
                 <div class="relative w-full" (focusout)="leaveCatalog($event)" (keydown.escape)="showProductSearch.set(false)">
                     <div class="relative flex items-center">
                         <i class="pi pi-search absolute left-3.5 text-slate-400 text-sm"></i>
                         <input type="text" aria-label="Buscar producto" accesskey="b" (keydown.enter)="scan($event)" placeholder="Nombre, código de barras o identificador"
-                            class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-3 text-slate-800 placeholder-slate-400 focus:bg-white focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 outline-none transition-all"
+                            class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-3 text-slate-800 placeholder-slate-400 focus:bg-white focus:border-pink-500 focus:ring-2 focus:ring-pink-500/20 outline-none transition-all"
                             [value]="busquedaProducto()" (input)="onBusquedaProducto($event)"
                             (focus)="openCatalog()" />
                     </div>
@@ -270,10 +252,10 @@
                         class="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl border border-slate-100 shadow-xl z-50 max-h-60 overflow-y-auto divide-y divide-slate-100">
                         @for (p of productosFiltrados(); track p.idProduct) {
                         <button (click)="onAgregarProducto(p)"
-                            class="flex items-center justify-between w-full px-4 py-3 hover:bg-rose-50/50 transition-colors text-left cursor-pointer group">
+                            class="flex items-center justify-between w-full px-4 py-3 hover:bg-pink-50/50 transition-colors text-left cursor-pointer group">
                             <div class="flex flex-col">
                                 <span
-                                    class="text-xs font-bold text-slate-800 group-hover:text-rose-600 transition-colors">{{
+                                    class="text-xs font-bold text-slate-800 group-hover:text-pink-600 transition-colors">{{
                                     p.name }}</span>
                                 <span class="text-xs font-mono text-slate-400">Código: {{ p.barcode || p.idProduct }}</span>
                             </div>
@@ -281,7 +263,7 @@
                                 <span class="text-xs font-bold text-slate-900 bg-slate-100 px-2 py-1 rounded-md">S/ {{
                                     p.priceSale }}</span>
                                 <i
-                                    class="pi pi-plus text-xs text-rose-500 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                                    class="pi pi-plus text-xs text-pink-500 opacity-0 group-hover:opacity-100 transition-opacity"></i>
                             </div>
                         </button>
                         } @empty {
@@ -294,26 +276,20 @@
 
             <div class="rounded-xl border border-slate-200/80 overflow-hidden">
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse min-w-[600px]">
+                    <table aria-label="Productos de la venta" class="basket-table w-full text-left border-collapse min-w-[600px]">
                         <thead>
                             <tr class="bg-slate-50 border-b border-slate-200/80">
-                                <th class="text-xs font-bold text-slate-500 uppercase tracking-wider px-4 py-3">
-                                    Producto</th>
-                                <th class="text-xs font-bold text-slate-500 uppercase tracking-wider px-3 py-3">Lote
-                                </th>
-                                <th
-                                    class="text-xs font-bold text-slate-500 uppercase tracking-wider px-3 py-3 text-center">
-                                    Stock</th>
-                                <th
-                                    class="text-xs font-bold text-slate-500 uppercase tracking-wider px-3 py-3 text-center">
-                                    Cantidad</th>
-                                <th
-                                    class="text-xs font-bold text-slate-500 uppercase tracking-wider px-3 py-3 text-right">
-                                    Precio</th>
-                                <th
-                                    class="text-xs font-bold text-slate-500 uppercase tracking-wider px-3 py-3 text-right">
-                                    Subtotal</th>
-                                <th class="w-10 px-3 py-3"></th>
+                                <th scope="col" class="text-xs font-bold text-slate-500 uppercase tracking-wider px-4 py-3"><i class="pi pi-box" aria-hidden="true"></i> Producto</th>
+                                <th scope="col" class="text-xs font-bold text-slate-500 uppercase tracking-wider px-3 py-3"><i class="pi pi-box" aria-hidden="true"></i> Lote</th>
+                                <th scope="col"
+                                    class="text-xs font-bold text-slate-500 uppercase tracking-wider px-3 py-3 text-center"><i class="pi pi-box" aria-hidden="true"></i> Stock</th>
+                                <th scope="col"
+                                    class="text-xs font-bold text-slate-500 uppercase tracking-wider px-3 py-3 text-center"><i class="pi pi-box" aria-hidden="true"></i> Cantidad</th>
+                                <th scope="col"
+                                    class="text-xs font-bold text-slate-500 uppercase tracking-wider px-3 py-3 text-right"><i class="pi pi-money-bill" aria-hidden="true"></i> Precio</th>
+                                <th scope="col"
+                                    class="text-xs font-bold text-slate-500 uppercase tracking-wider px-3 py-3 text-right"><i class="pi pi-money-bill" aria-hidden="true"></i> Subtotal</th>
+                                <th scope="col" class="w-10 px-3 py-3"><span class="sr-only">Acciones</span></th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100">
@@ -326,8 +302,8 @@
                                 <td class="px-3 py-3">
                                     @if (item.lotes.length > 1) {
                                     <select
-                                        class="text-xs font-mono text-slate-600 bg-slate-100 px-2 py-1 rounded-md border border-slate-200 outline-none cursor-pointer focus:border-rose-500"
-                                        (change)="onCambiarLote(i, $any($event.target).value)">
+                                        class="text-xs font-mono text-slate-600 bg-slate-100 px-2 py-1 rounded-md border border-slate-200 outline-none cursor-pointer focus:border-pink-500"
+                                        aria-label="Seleccionar lote" (change)="onCambiarLote(i, $any($event.target).value)">
                                         @for (l of item.lotes; track l.idLot) {
                                         @if (Number(l.currentStock) > 0) {
                                         <option [value]="l.idLot" [selected]="l.idLot === item.idLot">{{ l.code }}
@@ -350,8 +326,8 @@
                                     </span>
                                 </td>
                                 <td class="px-3 py-3 text-center">
-                                    <input type="number" [value]="item.quantity" min="1" [max]="item.currentStock"
-                                        class="w-16 text-center text-xs font-bold border border-slate-200 rounded-lg py-1 px-1 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 outline-none"
+                                    <input aria-label="Cantidad" type="number" [value]="item.quantity" min="1" [max]="item.currentStock"
+                                        class="w-16 text-center text-xs font-bold border border-slate-200 rounded-lg py-1 px-1 focus:border-pink-500 focus:ring-2 focus:ring-pink-500/20 outline-none"
                                         (change)="onCambiarCantidad(i, Number($any($event.target).value))" />
                                 </td>
                                 <td class="px-3 py-3 text-right">
@@ -363,7 +339,7 @@
                                         }}</span>
                                 </td>
                                 <td class="px-3 py-3 text-center">
-                                    <button (click)="onEliminarItem(i)"
+                                    <button [attr.aria-label]="'Quitar ' + item.productName" (click)="onEliminarItem(i)"
                                         class="w-7 h-7 inline-flex items-center justify-center rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-all cursor-pointer">
                                         <i class="pi pi-trash text-xs"></i>
                                     </button>
@@ -395,17 +371,17 @@
             class="surface-panel bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 flex flex-col gap-5 transition-all hover:shadow-md">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                 <h3 class="text-base font-bold text-slate-900 flex items-center gap-2 m-0">
-                    <i class="pi pi-receipt text-rose-500"></i> Resumen de Venta
+                    <i class="pi pi-receipt text-pink-500"></i> Cobro
                 </h3>
             </div>
 
             <div class="rounded-xl p-3 border transition-all" [class]="clienteSeleccionado() 
-                    ? 'bg-rose-50/40 border-rose-200/80' 
+                    ? 'bg-pink-50/40 border-pink-200/80' 
                     : 'bg-slate-50 border-slate-100'">
                 <div class="flex items-center justify-between mb-1">
                     <p class="text-xs text-slate-400 uppercase font-bold tracking-wider m-0">Cliente Asignado</p>
                     @if (clienteSeleccionado()) {
-                    <span class="text-xs font-bold text-rose-600 bg-rose-100 px-1.5 py-0.5 rounded">
+                    <span class="text-xs font-bold text-pink-600 bg-pink-100 px-1.5 py-0.5 rounded">
                         {{ clienteSeleccionado()?.documentType }}
                     </span>
                     }
@@ -425,7 +401,7 @@
 
             <div class="flex flex-col gap-3 text-xs">
                 <div class="flex justify-between items-center text-slate-600">
-                    <span>Items seleccionados</span>
+                    <span>Productos seleccionados</span>
                     <span class="font-bold text-slate-800">{{ items().length }}</span>
                 </div>
                 <div class="flex justify-between items-center text-slate-600">
@@ -437,7 +413,7 @@
                     <div class="flex items-center gap-1">
                         <span class="text-slate-400">S/</span>
                         <input type="number" [value]="descuento()" min="0" step="0.01"
-                            class="w-16 text-right text-xs font-bold border border-slate-200 rounded-lg px-2 py-1 focus:border-rose-500 outline-none"
+                            class="w-16 text-right text-xs font-bold border border-slate-200 rounded-lg px-2 py-1 focus:border-pink-500 outline-none"
                             (input)="onDescuento($event)" />
                         @if (invalidDiscount() || base() < 0) { <span role="alert" class="errorMessage">Ingresa un descuento de hasta dos decimales que no exceda el subtotal.</span> }
                     </div>
@@ -450,24 +426,33 @@
 
             <hr class="border-slate-100 my-1">
 
-            <div class="flex justify-between items-baseline">
-                <span class="text-sm font-bold text-slate-900">Total a Pagar</span>
-                <span class="text-3xl font-black text-rose-600 tracking-tight">S/ {{ total() | number:'1.2-2' }}</span>
+            <div class="checkout-total">
+                <span class="text-sm font-bold text-slate-900">Total a pagar</span>
+                <span class="text-3xl font-black text-pink-600 tracking-tight">S/ {{ total() | number:'1.2-2' }}</span>
             </div>
 
-            <div class="bg-rose-50/50 rounded-xl border border-rose-100 p-3 flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
-                    <i class="pi pi-wallet text-sm"></i>
+                <div class="checkout-pay">
+                    <label
+                        class="checkout-section text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="pi pi-credit-card text-pink-500"></i> Método de pago <span
+                            class="text-pink-500">*</span>
+                    </label>
+                    <div class="grid grid-cols-2 gap-2">
+                        @for (metodo of metodos; track metodo) {
+                        <button type="button" [attr.aria-pressed]="metodoPago() === metodo" (click)="metodoPago.set(metodo)"
+                            class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer"
+                            [class]="metodoPago() === metodo
+                            ? 'bg-pink-700 text-white border-pink-700 shadow-sm ring-2 ring-pink-500/20'
+                            : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:bg-slate-50'">
+                            <i aria-hidden="true" [class]="metodo === 'Efectivo' ? 'pi pi-money-bill' : metodo === 'Tarjeta' ? 'pi pi-credit-card' : 'pi pi-mobile'"></i> {{ metodo }}
+                        </button>
+                        }
+                    </div>
                 </div>
-                <div>
-                    <p class="text-xs text-rose-500 uppercase font-bold tracking-wider m-0">Pago con</p>
-                    <p class="text-xs font-bold text-slate-800 m-0">{{ metodoPago() }}</p>
-                </div>
-            </div>
 
             <div class="flex flex-col gap-2 pt-2">
                 <button (click)="onGuardar()" [disabled]="loading() || items().length === 0 || invalidDiscount() || base() < 0"
-                    class="flex items-center justify-center gap-2 w-full bg-rose-600 hover:bg-rose-700 active:bg-rose-800 text-white px-4 py-3.5 rounded-xl text-sm font-bold transition-all shadow-md shadow-rose-500/20 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none">
+                    class="flex items-center justify-center gap-2 w-full bg-pink-600 hover:bg-pink-700 active:bg-pink-800 text-white px-4 py-3.5 rounded-xl text-sm font-bold transition-all shadow-md shadow-pink-500/20 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none">
                     <i [class]="loading() ? 'pi pi-spin pi-spinner' : 'pi pi-check-circle'" class="text-base"></i>
                     {{ loading() ? 'Procesando Venta...' : 'Completar Venta' }}
                 </button>

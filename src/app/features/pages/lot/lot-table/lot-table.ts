@@ -1,14 +1,13 @@
-import { ListLoading } from '../../../../shared/components/list-loading/list-loading';
 import { formatIsoDate } from '../../../../shared/utils/format-iso-date';
 import { ListError } from '../../../../shared/components/list-error/list-error';
-import { Component, input, output, signal, computed } from '@angular/core';
+import { Component, linkedSignal, input, output, signal, computed } from '@angular/core';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { PaginatorModule } from 'primeng/paginator';
 
 @Component({
   selector: 'app-lot-table',
   standalone: true,
-  imports: [ListLoading, ListError, 
+  imports: [ListError, 
     CommonModule,
     PaginatorModule,
     DecimalPipe
@@ -22,7 +21,7 @@ export class LotTable {
 
   onEdit = output<any>();
 
-  paginaActual = signal<number>(0);
+  paginaActual = linkedSignal({ source: this.lotes, computation: () => 0 });
   filasPorPagina = signal<number>(10);
 
   protected readonly Number = Number;

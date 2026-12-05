@@ -21,114 +21,41 @@
     }
 
     @if (loading()) {
-    <app-list-loading [count]="10" />
+    <p role="status" class="record-loading"><i class="pi pi-spin pi-spinner" aria-hidden="true"></i> Cargando registros…</p>
     }
 
     @else if (lotes().length > 0) {
-    <div
-        class="p-5 listing-cards gap-3.5 bg-slate-50/50">
-        @for (lote of paginados(); track lote.idLot ?? lote.code ?? $index) {
-        <div
-            class="surface-panel group relative bg-white border-2 border-slate-100 hover:border-pink-400 rounded-2xl p-4 shadow-sm hover:shadow-xl hover:shadow-pink-500/10 transition-all duration-300 flex flex-col justify-between">
-
-            <div>
-                <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
-                    <span
-                        class="text-xs font-mono font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200/60 truncate">
-                        CÓD: {{ lote.code ?? 'Sin código' }}
-                    </span>
-
-                    <div class="shrink-0">
-                        <span
-                            class="inline-flex items-center gap-1.5 text-xs font-black border px-2.5 py-0.5 rounded-full shadow-2xs"
-                            [ngClass]="getBadgeEstado(lote.expirationStatus).badge">
-                            <i [class]="getBadgeEstado(lote.expirationStatus).icon" class="text-xs"></i>
-                            <span>{{ lote.expirationStatus || 'Sin estado' }}</span>
-                        </span>
-                    </div>
-                </div>
-
-                <div class="mt-2.5 space-y-2">
-                    <h3 class="text-xs font-black text-slate-900 line-clamp-2 group-hover:text-pink-600 transition-colors"
-                        [title]="lote.productName">
-                        {{ lote.productName }}
-                    </h3>
-
-                    <div class="flex flex-wrap gap-1.5">
-                        @if (lote.supplierName && lote.supplierName !== '—') {
-                        <span
-                            class="inline-flex items-center gap-1 text-xs font-bold text-pink-700 bg-pink-50 px-2 py-0.5 rounded-md border border-pink-200">
-                            <i class="pi pi-building text-xs text-pink-500"></i>
-                            {{ lote.supplierName }}
-                        </span>
-                        } @else {
-                        <span
-                            class="inline-flex items-center gap-1 text-xs font-medium text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200 italic">
-                            Sin proveedor
-                        </span>
-                        }
-
-                        @if (lote.isLowStock) {
-                        <span
-                            class="inline-flex items-center gap-1 text-xs font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
-                            <i class="pi pi-exclamation-triangle text-xs text-amber-600"></i>
-                            Stock mín. ({{ lote.productTotalStock ?? lote.currentStock }}/{{ lote.stockMinimum ?? 0 }})
-                        </span>
-                        }
-                    </div>
-                </div>
-
-                <div
-                    class="my-3 w-full py-4 rounded-xl bg-gradient-to-b from-slate-50 to-pink-50/30 border border-pink-100/50 flex flex-col items-center justify-center p-2 text-center">
-                    <div
-                        class="w-8 h-8 rounded-lg bg-pink-100/80 text-pink-600 flex items-center justify-center mb-1 shadow-2xs">
-                        <i class="pi pi-calendar text-sm"></i>
-                    </div>
-                    <span class="text-xs font-black uppercase tracking-wider text-slate-400">Vencimiento</span>
-                    <span class="text-xs font-black text-slate-800 mt-0.5">
-                        {{ formatIsoDate(lote.expirationDate) }}
-                    </span>
-                    @if (getDaysLabel(lote)) {
-                    <span class="text-xs font-semibold mt-0.5"
-                        [ngClass]="Number(lote.daysToExpire) < 0 ? 'text-rose-600' : (Number(lote.daysToExpire) <= 30 ? 'text-amber-600' : 'text-emerald-600')">
-                        {{ getDaysLabel(lote) }}
-                    </span>
-                    }
-                </div>
-            </div>
-
-            <div class="pt-2 border-t border-slate-100 space-y-2">
-                <div
-                    class="grid grid-cols-2 gap-1 bg-slate-900 text-white p-2.5 rounded-xl border border-slate-800 shadow-inner">
-                    <div>
-                        <span class="block text-xs font-black text-slate-400 uppercase tracking-wider">Stock
-                            Lote</span>
-                        <span class="text-xs font-black" [ngClass]="{
-              'text-rose-400': Number(lote.currentStock) === 0,
-              'text-amber-400': Number(lote.currentStock) > 0 && Number(lote.currentStock) <= 10,
-              'text-emerald-400': Number(lote.currentStock) > 10
-            }">
-                            {{ lote.currentStock ?? 0 }} u.
-                        </span>
-                    </div>
-                    <div class="text-right border-l border-slate-800 pl-2">
-                        <span class="block text-xs font-black text-slate-400 uppercase tracking-wider">Precio
-                            Compra</span>
-                        <span class="text-xs font-black text-pink-400">
-                            S/ {{ Number(lote.purchasePrice) | number:'1.2-2' }}
-                        </span>
-                    </div>
-                </div>
-
-                <button type="button" (click)="onEdit.emit(lote)"
-                    class="w-full cursor-pointer flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-pink-700 hover:bg-pink-800 text-white font-black text-xs shadow-sm shadow-pink-500/20 transition-all active:scale-95">
-                    <i class="pi pi-pencil text-xs"></i>
-                    <span>Editar Lote</span>
-                </button>
-            </div>
-
-        </div>
-        }
+    <div class="record-scroll" role="region" tabindex="0" aria-label="Catálogo de lotes">
+      <table class="record-table lot-records" aria-label="Catálogo de lotes">
+        <thead>
+          <tr>
+            <th scope="col"><i class="pi pi-hashtag" aria-hidden="true"></i> Lote</th>
+            <th scope="col"><i class="pi pi-box" aria-hidden="true"></i> Producto</th>
+            <th scope="col"><i class="pi pi-truck" aria-hidden="true"></i> Proveedor</th>
+            <th scope="col"><i class="pi pi-calendar" aria-hidden="true"></i> Vencimiento</th>
+            <th scope="col"><i class="pi pi-check-circle" aria-hidden="true"></i> Estado</th>
+            <th scope="col"><i class="pi pi-inbox" aria-hidden="true"></i> Stock</th>
+            <th scope="col"><i class="pi pi-money-bill" aria-hidden="true"></i> Precio de compra</th>
+            <th scope="col"><i class="pi pi-pencil" aria-hidden="true"></i> Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (lote of paginados(); track lote.idLot ?? lote.code ?? $index) {
+          <tr>
+            <td><strong>{{ lote.code ?? 'Sin código' }}</strong></td>
+            <td><strong>{{ lote.productName }}</strong></td>
+            <td>{{ lote.supplierName && lote.supplierName !== '—' ? lote.supplierName : 'Sin proveedor' }}</td>
+            <td class="record-date">{{ formatIsoDate(lote.expirationDate) }}<small>{{ getDaysLabel(lote) }}</small></td>
+            <td><span class="lot-status" [ngClass]="getBadgeEstado(lote.expirationStatus).badge">
+              <i [class]="getBadgeEstado(lote.expirationStatus).icon" aria-hidden="true"></i> {{ lote.expirationStatus || 'Sin estado' }}</span></td>
+            <td class="amount">{{ lote.currentStock ?? 0 }} u.
+              @if (lote.isLowStock) { <small class="stock-warning">Stock mín. ({{ lote.productTotalStock ?? lote.currentStock }}/{{ lote.stockMinimum ?? 0 }})</small> }</td>
+            <td class="amount">S/ {{ Number(lote.purchasePrice) | number:'1.2-2' }}</td>
+            <td><button type="button" class="row-action" (click)="onEdit.emit(lote)" [attr.aria-label]="'Editar lote ' + lote.code"><i class="pi pi-pencil" aria-hidden="true"></i> Editar</button></td>
+          </tr>
+          }
+        </tbody>
+      </table>
     </div>
 
     <div
@@ -138,7 +65,7 @@
                 class="text-slate-700 font-bold">{{ ultimoRegistro() }}</strong> de <strong
                 class="text-slate-700 font-bold">{{ lotes().length }}</strong> lotes
         </span>
-        <p-paginator [rows]="filasPorPagina()" [totalRecords]="lotes().length" (onPageChange)="onPageChange($event)"
+        <p-paginator [first]="paginaActual() * filasPorPagina()" [rows]="filasPorPagina()" [totalRecords]="lotes().length" (onPageChange)="onPageChange($event)"
             styleClass="!bg-transparent !border-0 text-xs">
         </p-paginator>
     </div>

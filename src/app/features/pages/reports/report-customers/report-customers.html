@@ -55,6 +55,7 @@
     </div>
   </app-collapsible-summary>
 
+    <section class="report-analysis" aria-label="Análisis gráfico">
     <!-- GRÁFICAS -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
@@ -90,6 +91,9 @@
 
     </div>
 
+    </section>
+
+    <section class="report-grid" aria-label="Detalle del reporte">
     <!-- TABLA CLIENTES FRECUENTES -->
     <div class="surface-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex flex-col gap-4">
         <div class="flex items-center justify-between">
@@ -104,19 +108,19 @@
                 styleClass="p-datatable-sm p-datatable-striped" [tableStyle]="{ 'min-width': '35rem' }">
                 <ng-template #header>
                     <tr class="bg-pink-50/70">
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3 w-10">#</th>
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">Cliente</th>
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">Documento</th>
-                        <th pSortableColumn="totalCompras"
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3 w-10"><i class="pi pi-hashtag" aria-hidden="true"></i> #</th>
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3"><i class="pi pi-user" aria-hidden="true"></i> Cliente</th>
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3"><i class="pi pi-id-card" aria-hidden="true"></i> Documento</th>
+                        <th scope="col" pSortableColumn="totalCompras"
                             class="text-xs font-bold text-pink-500 uppercase px-4 py-3 cursor-pointer">
-                            <div class="flex items-center gap-1.5">N° Compras <p-sortIcon field="totalCompras" /></div>
+                            <div class="flex items-center gap-1.5"><i class="pi pi-hashtag" aria-hidden="true"></i> N° Compras <p-sortIcon field="totalCompras" /></div>
                         </th>
-                        <th pSortableColumn="totalGastado"
+                        <th scope="col" pSortableColumn="totalGastado"
                             class="text-xs font-bold text-pink-500 uppercase px-4 py-3 cursor-pointer">
-                            <div class="flex items-center gap-1.5">Total Gastado <p-sortIcon field="totalGastado" />
+                            <div class="flex items-center gap-1.5"><i class="pi pi-money-bill" aria-hidden="true"></i> Total Gastado <p-sortIcon field="totalGastado" />
                             </div>
                         </th>
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">Ticket promedio</th>
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3"><i class="pi pi-money-bill" aria-hidden="true"></i> Ticket promedio</th>
                     </tr>
                 </ng-template>
                 <ng-template #body let-c let-i="rowIndex">
@@ -184,18 +188,18 @@
                 styleClass="p-datatable-sm p-datatable-striped" [tableStyle]="{ 'min-width': '35rem' }">
                 <ng-template #header>
                     <tr class="bg-pink-50/70">
-                        <th pSortableColumn="name"
+                        <th scope="col" pSortableColumn="name"
                             class="text-xs font-bold text-pink-500 uppercase px-4 py-3 cursor-pointer hover:bg-pink-100/40">
                             <div class="flex items-center gap-1.5"><i class="pi pi-user text-xs"></i> Cliente
                                 <p-sortIcon field="name" /></div>
                         </th>
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">Tipo doc.</th>
-                        <th pSortableColumn="documentNumber"
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3"><i class="pi pi-id-card" aria-hidden="true"></i> Tipo doc.</th>
+                        <th scope="col" pSortableColumn="documentNumber"
                             class="text-xs font-bold text-pink-500 uppercase px-4 py-3 cursor-pointer hover:bg-pink-100/40">
                             <div class="flex items-center gap-1.5"><i class="pi pi-hashtag text-xs"></i> N° Documento
                                 <p-sortIcon field="documentNumber" /></div>
                         </th>
-                        <th pSortableColumn="createdAt"
+                        <th scope="col" pSortableColumn="createdAt"
                             class="text-xs font-bold text-pink-500 uppercase px-4 py-3 cursor-pointer hover:bg-pink-100/40">
                             <div class="flex items-center gap-1.5"><i class="pi pi-calendar text-xs"></i> Registrado
                                 <p-sortIcon field="createdAt" /></div>
@@ -242,4 +246,5 @@
         </div>
     </div>
 
-</div>
+</section>
+    </div>

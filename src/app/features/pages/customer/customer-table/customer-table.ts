@@ -1,14 +1,13 @@
-import { ListLoading } from '../../../../shared/components/list-loading/list-loading';
 import { ListError } from '../../../../shared/components/list-error/list-error';
 import { DatePipe } from '@angular/common';
-import { Component, input, output, signal, computed } from '@angular/core';
+import { Component, linkedSignal, input, output, computed } from '@angular/core';
 import { PaginatorModule } from 'primeng/paginator';
 import { TooltipModule } from 'primeng/tooltip';
 
 @Component({
   selector: 'app-customer-table',
   standalone: true,
-  imports: [ListLoading, ListError, DatePipe, PaginatorModule, TooltipModule],
+  imports: [ListError, DatePipe, PaginatorModule, TooltipModule],
   templateUrl: './customer-table.html',
 
 })
@@ -24,7 +23,7 @@ export class CustomerTable {
   seleccionar = output<any>();
   cambiarEstado = output<any>();
 
-  primerRegistro = signal<number>(0);
+  primerRegistro = linkedSignal({ source: this.clientes, computation: () => 0 });
 
   filtrados = computed(() => this.clientes());
 

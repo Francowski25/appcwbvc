@@ -61,7 +61,8 @@
 
     @if (generated()) {
 
-<!-- GRÁFICAS FILA 1 -->
+<section class="report-analysis" aria-label="Análisis gráfico">
+    <!-- GRÁFICAS FILA 1 -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
         <div class="surface-panel lg:col-span-2 bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
@@ -145,6 +146,9 @@
 
     </div>
 
+    </section>
+
+    <section class="report-grid" aria-label="Detalle del reporte">
     <!-- TABLA DETALLE -->
     <div class="surface-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex flex-col gap-4">
         <div class="flex items-center justify-between">
@@ -161,37 +165,37 @@
 
                 <ng-template #header>
                     <tr class="bg-pink-50/70">
-                        <th pSortableColumn="saleNumber"
+                        <th scope="col" pSortableColumn="saleNumber"
                             class="text-xs font-bold text-pink-500 uppercase px-4 py-3 cursor-pointer hover:bg-pink-100/40">
                             <div class="flex items-center gap-1.5"><i class="pi pi-hashtag text-xs"></i> N° Venta
                                 <p-sortIcon field="saleNumber" /></div>
                         </th>
-                        <th pSortableColumn="saleDate"
+                        <th scope="col" pSortableColumn="saleDate"
                             class="text-xs font-bold text-pink-500 uppercase px-4 py-3 cursor-pointer hover:bg-pink-100/40">
                             <div class="flex items-center gap-1.5"><i class="pi pi-calendar text-xs"></i> Fecha
                                 <p-sortIcon field="saleDate" /></div>
                         </th>
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3">
                             <div class="flex items-center gap-1.5"><i class="pi pi-user text-xs"></i> Cliente</div>
                         </th>
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3">
                             <div class="flex items-center gap-1.5"><i class="pi pi-user text-xs"></i> Vendedor</div>
                         </th>
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3">
                             <div class="flex items-center gap-1.5"><i class="pi pi-wallet text-xs"></i> Método</div>
                         </th>
-                        <th pSortableColumn="subtotal"
+                        <th scope="col" pSortableColumn="subtotal"
                             class="text-xs font-bold text-pink-500 uppercase px-4 py-3 cursor-pointer hover:bg-pink-100/40">
                             <div class="flex items-center gap-1.5"><i class="pi pi-minus text-xs"></i> Subtotal
                                 <p-sortIcon field="subtotal" /></div>
                         </th>
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3">
                             <div class="flex items-center gap-1.5"><i class="pi pi-tag text-xs"></i> Descuento</div>
                         </th>
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3">
                             <div class="flex items-center gap-1.5"><i class="pi pi-percentage text-xs"></i> IGV</div>
                         </th>
-                        <th pSortableColumn="total"
+                        <th scope="col" pSortableColumn="total"
                             class="text-xs font-bold text-pink-500 uppercase px-4 py-3 cursor-pointer hover:bg-pink-100/40">
                             <div class="flex items-center gap-1.5"><i class="pi pi-dollar text-xs"></i> Total
                                 <p-sortIcon field="total" /></div>
@@ -253,15 +257,15 @@
                 [tableStyle]="{ 'min-width': '30rem' }">
                 <ng-template #header>
                     <tr class="bg-pink-50/70">
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">Vendedor</th>
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">Rol</th>
-                        <th pSortableColumn="totalVentas"
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3"><i class="pi pi-user" aria-hidden="true"></i> Vendedor</th>
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3"><i class="pi pi-id-card" aria-hidden="true"></i> Rol</th>
+                        <th scope="col" pSortableColumn="totalVentas"
                             class="text-xs font-bold text-pink-500 uppercase px-4 py-3 cursor-pointer">
-                            <div class="flex items-center gap-1.5">N° Ventas <p-sortIcon field="totalVentas" /></div>
+                            <div class="flex items-center gap-1.5"><i class="pi pi-hashtag" aria-hidden="true"></i> N° Ventas <p-sortIcon field="totalVentas" /></div>
                         </th>
-                        <th pSortableColumn="totalMonto"
+                        <th scope="col" pSortableColumn="totalMonto"
                             class="text-xs font-bold text-pink-500 uppercase px-4 py-3 cursor-pointer">
-                            <div class="flex items-center gap-1.5">Monto Total <p-sortIcon field="totalMonto" /></div>
+                            <div class="flex items-center gap-1.5"><i class="pi pi-money-bill" aria-hidden="true"></i> Monto Total <p-sortIcon field="totalMonto" /></div>
                         </th>
                     </tr>
                 </ng-template>
@@ -287,6 +291,7 @@
         </div>
     </div>
 
+    </section>
     } @else if (!loading()) {
     <div class="flex flex-col items-center justify-center py-20 bg-white rounded-2xl border border-gray-100 shadow-sm">
         <div class="w-16 h-16 rounded-2xl bg-pink-50 flex items-center justify-center mb-4">

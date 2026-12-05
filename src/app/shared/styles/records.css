@@ -1,0 +1,54 @@
+.record-scroll { max-width: 100%; overflow: auto; overscroll-behavior-inline: contain; }
+.record-scroll:focus-visible { outline: 2px solid var(--botica-focus); outline-offset: -2px; }
+.record-table { width: 100%; min-width: 58rem; border-spacing: 0; text-align: left; }
+.record-table.customer-records { min-width: 40rem; }
+.record-table.lot-records { min-width: 67rem; }
+.shared-page :is(.record-table, .basket-table, .report-grid table) th {
+  padding: .85rem 1rem; background: #e9f2ef; border-bottom: 1px solid #bfd6cc;
+  color: #234d42; font-size: .8rem; font-weight: 700; text-transform: none;
+  letter-spacing: normal; white-space: nowrap;
+}
+.shared-page :is(.record-table, .basket-table, .report-grid table) th .pi { color: var(--botica-accent); font-size: .83rem; margin-right: .2rem; }
+.shared-page :is(.record-table, .basket-table, .report-grid table) td {
+  border-bottom: 1px solid var(--botica-line); padding: .85rem 1rem; vertical-align: middle;
+  font-variant-numeric: tabular-nums; color: var(--botica-ink); font-size: var(--text-sm);
+}
+.record-table tbody tr { background: white; }
+.record-table tbody tr:nth-child(even) { background: #f8fbfa; }
+.shared-page :is(.record-table, .basket-table, .report-grid table) tbody tr:is(:hover,:focus-within) { background: #edf7f2; }
+.record-table strong { font-weight: 650; }
+.record-table small { display: block; color: var(--botica-muted); margin-top: .2rem; font-size: .78rem; }
+.record-table .record-date { white-space: nowrap; }
+.record-table .amount { text-align: right; font-weight: 700; white-space: nowrap; }
+.record-table .record-note { min-width: 12rem; max-width: 21rem; overflow-wrap: anywhere; }
+.record-table .stock-warning { color: var(--botica-warning); }
+.record-pill, .lot-status { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .65rem; border-radius: 99px; font-size: .78rem; font-weight: 650; white-space: nowrap; }
+.record-pill { color: #126045; background: #def4e9; }
+.record-pill::before { content: ""; width: .42rem; height: .42rem; background: currentColor; border-radius: 50%; }
+.record-pill.negative { color: #943337; background: #fbe9e9; }
+.record-person, .row-action { display: inline-flex; align-items: center; gap: .5rem; font-weight: 650; cursor: pointer; text-align: start; }
+.record-person span, .row-action { background: var(--surface-tint); color: var(--botica-accent); border-radius: var(--radius-control); }
+.record-person span { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; flex: none; }
+.row-action { padding: .55rem .8rem; border: 1px solid var(--surface-line); white-space: nowrap; }
+.row-action:hover { color: white; background: var(--botica-accent); }
+.record-loading { display: flex; align-items: center; justify-content: center; padding: 3rem; gap: .75rem; color: var(--botica-muted); }
+.report-analysis, .report-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.report-grid .surface-panel { min-width: 0; }
+.report-grid h3 { font-size: var(--text-lg); font-weight: 700; color: var(--botica-ink); }
+.report-grid td .text-xs { font-size: .82rem; }
+.report-grid .p-datatable-table-container { overflow: auto; }
+.report-analysis .surface-panel > .flex:first-child { border-bottom: 1px solid var(--botica-line); padding-bottom: .75rem; }
+.report-analysis .surface-panel .text-sm.font-bold { font-size: 1rem; color: var(--botica-ink); }
+.shared-page.checkout-view { gap: var(--space-4); }
+.checkout-view .checkout-summary { padding: 0; background: transparent; }
+.checkout-view .checkout-summary > .surface-panel { gap: .9rem; border-top: 4px solid var(--botica-accent); }
+.checkout-view .checkout-total { padding: 1rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-radius: var(--radius-control); background: #103e35; }
+.checkout-total span { color: white; }
+.checkout-view .checkout-total span:last-child { font-family: var(--font-futura); font-weight: 650; }
+.checkout-view .checkout-products input[accesskey] { background: white; min-height: 3.25rem; font-size: 1rem; border: 1px solid #88b4a5; }
+.checkout-view .basket-table { min-width: 47rem; }
+.checkout-view .basket-table :is(input,select,button) { min-height: 2.3rem; }
+.checkout-view .checkout-pay { display: grid; gap: .6rem; }
+.checkout-pay button { min-height: 2.6rem; }
+.checkout-view .checkout-section { font-size: 1.1rem; letter-spacing: normal; text-transform: none; color: var(--botica-ink); font-family: var(--font-futura); }
+@media (max-height: 48rem) { .checkout-view .checkout-summary { position: static; } }

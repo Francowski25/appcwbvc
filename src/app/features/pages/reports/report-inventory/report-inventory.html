@@ -54,7 +54,8 @@
     </div>
     }
 
-<!-- GRÁFICA STOCK CRÍTICO (siempre visible) -->
+<section class="report-analysis" aria-label="Análisis gráfico">
+    <!-- GRÁFICA STOCK CRÍTICO (siempre visible) -->
     <div class="surface-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
         <div class="flex items-center justify-between mb-4">
             <div>
@@ -70,6 +71,60 @@
         </div>
     </div>
 
+    <!-- SECCIÓN MOVIMIENTOS (solo si se generó) -->
+    @if (generated()) {
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+        <div class="surface-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <p class="text-sm font-bold text-slate-700 m-0">Movimientos por tipo</p>
+                    <p class="text-xs text-slate-400 mt-0.5 m-0">Distribución en el período</p>
+                </div>
+                <div class="w-9 h-9 rounded-xl bg-pink-50 border border-pink-100 flex items-center justify-center">
+                    <i class="pi pi-chart-pie text-pink-400 text-sm"></i>
+                </div>
+            </div>
+            <div style="height: 220px">
+                <p-chart type="doughnut" [data]="donaMovimientosData()" [options]="donaOptions" height="220px" />
+            </div>
+        </div>
+
+        <div class="surface-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex flex-col gap-3">
+            <p class="text-sm font-bold text-slate-700 m-0 flex items-center gap-2">
+                <i class="pi pi-calendar-times text-orange-400"></i> Lotes por vencer (30 días)
+            </p>
+            @if (lotesVencer().length === 0) {
+            <div class="flex flex-col items-center justify-center py-6 text-gray-200">
+                <i class="pi pi-check-circle text-3xl mb-2 text-green-300"></i>
+                <p class="text-xs text-gray-400">Sin lotes próximos a vencer</p>
+            </div>
+            } @else {
+            <div class="flex flex-col gap-2 max-h-52 overflow-y-auto">
+                @for (l of lotesVencer(); track l.idLot) {
+                <div class="flex items-center justify-between p-2.5 bg-orange-50 rounded-xl border border-orange-100">
+                    <div>
+                        <p class="text-xs font-bold text-gray-800 m-0">{{ l.productName }}</p>
+                        <p class="text-xs text-gray-400 m-0">{{ l.code }} · Stock: {{ l.currentStock }} u.</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xs font-bold text-orange-600 m-0">{{ l.expirationDate | date:'dd/MM/yyyy' }}</p>
+                        <p class="text-xs text-orange-400 m-0">Vence pronto</p>
+                    </div>
+                </div>
+                }
+            </div>
+            }
+        </div>
+
+    </div>
+
+    }
+
+    </section>
+
+    <section class="report-grid" aria-label="Detalle del reporte">
     <!-- TABLA STOCK CRÍTICO (siempre visible) -->
     <div class="surface-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex flex-col gap-4">
         <h3 class="text-sm font-bold text-slate-700 flex items-center gap-2 m-0">
@@ -80,15 +135,15 @@
                 styleClass="p-datatable-sm p-datatable-striped" [tableStyle]="{ 'min-width': '40rem' }">
                 <ng-template #header>
                     <tr class="bg-pink-50/70">
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">Producto</th>
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">Categoría</th>
-                        <th pSortableColumn="totalStock"
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3"><i class="pi pi-box" aria-hidden="true"></i> Producto</th>
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3"><i class="pi pi-tag" aria-hidden="true"></i> Categoría</th>
+                        <th scope="col" pSortableColumn="totalStock"
                             class="text-xs font-bold text-pink-500 uppercase px-4 py-3 cursor-pointer">
-                            <div class="flex items-center gap-1.5">Stock actual <p-sortIcon field="totalStock" /></div>
+                            <div class="flex items-center gap-1.5"><i class="pi pi-box" aria-hidden="true"></i> Stock actual <p-sortIcon field="totalStock" /></div>
                         </th>
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">Stock mínimo</th>
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">Déficit</th>
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">Estado</th>
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3"><i class="pi pi-box" aria-hidden="true"></i> Stock mínimo</th>
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3"><i class="pi pi-exclamation-triangle" aria-hidden="true"></i> Déficit</th>
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3"><i class="pi pi-check-circle" aria-hidden="true"></i> Estado</th>
                     </tr>
                 </ng-template>
                 <ng-template #body let-p>
@@ -134,55 +189,7 @@
         </div>
     </div>
 
-    <!-- SECCIÓN MOVIMIENTOS (solo si se generó) -->
     @if (generated()) {
-
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-
-        <div class="surface-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
-            <div class="flex items-center justify-between mb-4">
-                <div>
-                    <p class="text-sm font-bold text-slate-700 m-0">Movimientos por tipo</p>
-                    <p class="text-xs text-slate-400 mt-0.5 m-0">Distribución en el período</p>
-                </div>
-                <div class="w-9 h-9 rounded-xl bg-pink-50 border border-pink-100 flex items-center justify-center">
-                    <i class="pi pi-chart-pie text-pink-400 text-sm"></i>
-                </div>
-            </div>
-            <div style="height: 220px">
-                <p-chart type="doughnut" [data]="donaMovimientosData()" [options]="donaOptions" height="220px" />
-            </div>
-        </div>
-
-        <div class="surface-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex flex-col gap-3">
-            <p class="text-sm font-bold text-slate-700 m-0 flex items-center gap-2">
-                <i class="pi pi-calendar-times text-orange-400"></i> Lotes por vencer (30 días)
-            </p>
-            @if (lotesVencer().length === 0) {
-            <div class="flex flex-col items-center justify-center py-6 text-gray-200">
-                <i class="pi pi-check-circle text-3xl mb-2 text-green-300"></i>
-                <p class="text-xs text-gray-400">Sin lotes próximos a vencer</p>
-            </div>
-            } @else {
-            <div class="flex flex-col gap-2 max-h-52 overflow-y-auto">
-                @for (l of lotesVencer(); track l.idLot) {
-                <div class="flex items-center justify-between p-2.5 bg-orange-50 rounded-xl border border-orange-100">
-                    <div>
-                        <p class="text-xs font-bold text-gray-800 m-0">{{ l.productName }}</p>
-                        <p class="text-xs text-gray-400 m-0">{{ l.code }} · Stock: {{ l.currentStock }} u.</p>
-                    </div>
-                    <div class="text-right">
-                        <p class="text-xs font-bold text-orange-600 m-0">{{ l.expirationDate }}</p>
-                        <p class="text-xs text-orange-400 m-0">Vence pronto</p>
-                    </div>
-                </div>
-                }
-            </div>
-            }
-        </div>
-
-    </div>
-
     <!-- TABLA MOVIMIENTOS -->
     <div class="surface-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex flex-col gap-4">
         <div class="flex items-center justify-between">
@@ -196,16 +203,16 @@
                 styleClass="p-datatable-sm p-datatable-striped" [tableStyle]="{ 'min-width': '40rem' }">
                 <ng-template #header>
                     <tr class="bg-pink-50/70">
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">Tipo</th>
-                        <th pSortableColumn="movementDate"
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3"><i class="pi pi-tags" aria-hidden="true"></i> Tipo</th>
+                        <th scope="col" pSortableColumn="movementDate"
                             class="text-xs font-bold text-pink-500 uppercase px-4 py-3 cursor-pointer">
-                            <div class="flex items-center gap-1.5">Fecha <p-sortIcon field="movementDate" /></div>
+                            <div class="flex items-center gap-1.5"><i class="pi pi-calendar" aria-hidden="true"></i> Fecha <p-sortIcon field="movementDate" /></div>
                         </th>
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">Usuario</th>
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">Producto</th>
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">Lote</th>
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">Cantidad</th>
-                        <th class="text-xs font-bold text-pink-500 uppercase px-4 py-3">Observación</th>
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3"><i class="pi pi-user" aria-hidden="true"></i> Usuario</th>
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3"><i class="pi pi-box" aria-hidden="true"></i> Producto</th>
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3"><i class="pi pi-box" aria-hidden="true"></i> Lote</th>
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3"><i class="pi pi-box" aria-hidden="true"></i> Cantidad</th>
+                        <th scope="col" class="text-xs font-bold text-pink-500 uppercase px-4 py-3"><i class="pi pi-comment" aria-hidden="true"></i> Observación</th>
                     </tr>
                 </ng-template>
                 <ng-template #body let-m>
@@ -260,4 +267,5 @@
     </div>
     }
 
-</div>
+</section>
+    </div>

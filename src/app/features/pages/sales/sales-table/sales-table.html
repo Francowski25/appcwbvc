@@ -41,117 +41,41 @@
     }
 
     @if (loading()) {
-    <app-list-loading [count]="9" />
+    <p role="status" class="record-loading"><i class="pi pi-spin pi-spinner" aria-hidden="true"></i> Cargando registros…</p>
     }
 
     @else if (count() > 0) {
-    <div
-        class="p-5 listing-cards gap-3.5 bg-slate-50/50">
-        @for (v of paginados(); track v.id ?? v.saleNumber) {
-        <div
-            class="surface-panel group relative bg-white border-2 border-slate-100 hover:border-pink-400 rounded-2xl p-4 shadow-sm hover:shadow-xl hover:shadow-pink-500/10 transition-all duration-300 flex flex-col justify-between">
-
-            <div>
-                <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
-                    <span
-                        class="text-xs font-mono font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200/60 truncate">
-                        N° {{ v.saleNumber }}
-                    </span>
-
-                    <div class="shrink-0">
-                        @if (v.status?.toLowerCase() === 'completada') {
-                        <span
-                            class="inline-flex items-center gap-1.5 text-xs font-black text-emerald-800 bg-emerald-300/90 border border-emerald-400 px-2.5 py-0.5 rounded-full shadow-2xs">
-                            <i class="pi pi-check-circle text-emerald-950 text-xs"></i>
-                            <span>Completada</span>
-                        </span>
-                        } @else {
-                        <span
-                            class="inline-flex items-center gap-1.5 text-xs font-black text-rose-600 bg-rose-100/80 border border-rose-300 px-2.5 py-0.5 rounded-full shadow-2xs">
-                            <i class="pi pi-ban text-rose-600 text-xs"></i>
-                            <span>Anulada</span>
-                        </span>
-                        }
-                    </div>
-                </div>
-
-                <div class="mt-2.5">
-                    @let hasCustomer = v.customerName && v.customerName !== '-' && v.customerName !== '—';
-
-                    <h3 class="text-xs font-black text-slate-900 line-clamp-1 group-hover:text-pink-600 transition-colors"
-                        [title]="hasCustomer ? v.customerName : 'Venta rápida'">
-                        {{ hasCustomer ? v.customerName : 'Venta rápida' }}
-                    </h3>
-
-                    <div class="flex flex-wrap gap-1.5 mt-2">
-                        <span
-                            class="inline-flex items-center gap-1 text-xs font-bold text-pink-700 bg-pink-50 px-2 py-0.5 rounded-md border border-pink-200">
-                            <i class="pi pi-calendar text-xs text-pink-500"></i>
-                            {{ (v.saleDate | date:'dd/MM/yyyy HH:mm') ?? '—' }}
-                        </span>
-
-                        <span
-                            class="inline-flex items-center gap-1 text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">
-                            <i class="pi pi-user text-xs text-slate-500"></i>
-                            {{ v.userName }}
-                        </span>
-                    </div>
-                </div>
-
-                <div
-                    class="my-2 w-full h-28 rounded-xl bg-gradient-to-b from-slate-50 to-pink-50/30 border border-pink-100/50 flex flex-col items-center justify-center p-2 relative overflow-hidden">
-
-                    <div
-                        class="w-11 h-11 rounded-xl bg-white shadow-xs border border-pink-100 flex items-center justify-center text-pink-500 group-hover:scale-110 transition-transform duration-300">
-                        <i class="pi pi-receipt text-xl"></i>
-                    </div>
-
-                    <span
-                        class="text-xs font-bold text-slate-500 mt-1.5 flex items-center gap-1 bg-white/90 px-2 py-0.5 rounded-full border border-slate-200/80 shadow-2xs">
-                        <i class="pi pi-wallet text-xs text-blue-500"></i>
-                        {{ v.paymentMethod }}
-                    </span>
-                </div>
-            </div>
-
-            <div class="pt-2 border-t border-slate-100 space-y-2.5">
-                <div
-                    class="grid grid-cols-2 gap-1 bg-slate-900 text-white p-2.5 rounded-xl border border-slate-800 shadow-inner">
-                    <div>
-                        <span
-                            class="block text-xs font-black text-slate-400 uppercase tracking-wider">Documento</span>
-                        <span class="text-xs font-black text-slate-200 truncate block">
-                            {{ (v.customerDocument && v.customerDocument !== '-' && v.customerDocument !== '—') ?
-                            v.customerDocument : 'Sin Doc.' }}
-                        </span>
-                    </div>
-                    <div class="text-right border-l border-slate-800 pl-2">
-                        <span class="block text-xs font-black text-slate-400 uppercase tracking-wider">Monto
-                            Total</span>
-                        <span class="text-xs font-black text-pink-400">
-                            S/ {{ Number(v.total) | number:'1.2-2' }}
-                        </span>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-2">
-                    <button type="button" (click)="verDetalle.emit(v)"
-                        class="flex-1 cursor-pointer flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-pink-700 hover:bg-pink-800 text-white font-black text-xs shadow-md shadow-pink-500/20 transition-all active:scale-95">
-                        <i class="pi pi-eye text-xs"></i>
-                        <span>Ver Detalle</span>
-                    </button>
-
-                    <!--
-                    <button type="button" (click)="anularVenta.emit(v)" pTooltip="Anular venta" tooltipPosition="top"
-                        class="w-9 h-9 cursor-pointer flex items-center justify-center shrink-0 rounded-xl bg-slate-100 border border-slate-200 text-slate-600 hover:text-rose-600 hover:bg-rose-50 hover:border-rose-200 transition-all active:scale-95 shadow-2xs">
-                        <i class="pi pi-ban text-xs"></i>
-                    </button>
-                    -->
-                </div>
-            </div>
-
-        </div>
-        }
+    <div class="record-scroll" role="region" tabindex="0" aria-label="Historial de ventas">
+      <table class="record-table sales-records" aria-label="Historial de ventas">
+        <thead>
+          <tr>
+            <th scope="col"><i class="pi pi-hashtag" aria-hidden="true"></i> Comprobante</th>
+            <th scope="col"><i class="pi pi-calendar" aria-hidden="true"></i> Fecha</th>
+            <th scope="col"><i class="pi pi-user" aria-hidden="true"></i> Cliente</th>
+            <th scope="col"><i class="pi pi-id-card" aria-hidden="true"></i> Vendedor</th>
+            <th scope="col"><i class="pi pi-wallet" aria-hidden="true"></i> Pago</th>
+            <th scope="col"><i class="pi pi-check-circle" aria-hidden="true"></i> Estado</th>
+            <th scope="col"><i class="pi pi-money-bill" aria-hidden="true"></i> Total</th>
+            <th scope="col"><i class="pi pi-eye" aria-hidden="true"></i> Detalle</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (v of paginados(); track v.id ?? v.saleNumber) {
+          <tr>
+            <td><strong>{{ v.saleNumber }}</strong></td>
+            <td class="record-date">{{ (v.saleDate | date:'dd/MM/yyyy HH:mm') ?? '—' }}</td>
+            <td><strong>{{ v.customerName && v.customerName !== '-' && v.customerName !== '—' ? v.customerName : 'Venta rápida' }}</strong>
+              <small>{{ v.customerDocument && v.customerDocument !== '-' && v.customerDocument !== '—' ? v.customerDocument : 'Sin documento' }}</small></td>
+            <td>{{ v.userName }}</td>
+            <td>{{ v.paymentMethod }}</td>
+            <td><span class="record-pill" [class.negative]="v.status?.toLowerCase() !== 'completada'">
+              {{ v.status?.toLowerCase() === 'completada' ? 'Completada' : 'Anulada' }}</span></td>
+            <td class="amount">S/ {{ Number(v.total) | number:'1.2-2' }}</td>
+            <td><button class="row-action" type="button" (click)="verDetalle.emit(v)" [attr.aria-label]="'Ver detalle de venta ' + v.saleNumber"><i class="pi pi-eye" aria-hidden="true"></i> Ver</button></td>
+          </tr>
+          }
+        </tbody>
+      </table>
     </div>
 
     <div

@@ -36,93 +36,35 @@
     }
 
     @if (loading()) {
-    <app-list-loading [count]="9" />
+    <p role="status" class="record-loading"><i class="pi pi-spin pi-spinner" aria-hidden="true"></i> Cargando registros…</p>
     }
 
     @else if (filtrados().length > 0) {
-    <div
-        class="p-5 listing-cards gap-3.5 bg-slate-50/50">
-        @for (cliente of paginados(); track cliente.id ?? cliente.documentNumber) {
-        <div (click)="seleccionar.emit(cliente)"
-            class="group relative bg-white border-2 border-slate-100 hover:border-pink-400 rounded-2xl p-4 shadow-xs hover:shadow-xl hover:shadow-pink-500/10 transition-all duration-300 flex flex-col justify-between cursor-pointer">
-
-            <div>
-                <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
-                    <div class="flex-1 min-w-0">
-                        <span
-                            class="text-xs font-black tracking-wider text-pink-500 uppercase block mb-0.5">CLIENTE</span>
-                    </div>
-
-                    <button type="button" (click)="$event.stopPropagation(); cambiarEstado.emit(cliente)"
-                        pTooltip="Haz clic para cambiar estado" tooltipPosition="top"
-                        class="shrink-0 cursor-pointer border-none bg-transparent p-0">
-                        @if (cliente.status?.toLowerCase() === 'activo' || !cliente.status) {
-                        <span
-                            class="inline-flex items-center gap-1.5 text-xs font-black text-emerald-800 bg-emerald-100/90 hover:bg-emerald-200 border border-emerald-300 px-2.5 py-0.5 rounded-full transition-colors shadow-2xs">
-                            <i class="pi pi-check-circle text-emerald-600 text-xs"></i>
-                            <span>Activo</span>
-                        </span>
-                        } @else {
-                        <span
-                            class="inline-flex items-center gap-1.5 text-xs font-black text-rose-600 bg-rose-100/80 hover:bg-rose-200 border border-rose-300 px-2.5 py-0.5 rounded-full transition-colors shadow-2xs">
-                            <i class="pi pi-ban text-rose-600 text-xs"></i>
-                            <span>Inactivo</span>
-                        </span>
-                        }
-                    </button>
-                </div>
-
-                <div class="mt-2.5">
-                    <h3 class="text-xs font-black text-slate-900 line-clamp-1 group-hover:text-pink-600 transition-colors"
-                        [title]="cliente.name">
-                        {{ cliente.name }}
-                    </h3>
-
-                    <div class="flex flex-wrap gap-1.5 mt-2">
-                        @if (cliente.documentType) {
-                        <span
-                            class="inline-flex items-center gap-1 text-xs font-bold text-pink-700 bg-pink-50/80 px-2 py-0.5 rounded-md border border-pink-200 uppercase">
-                            <i class="pi pi-id-card text-xs text-pink-500"></i>
-                            {{ cliente.documentType }}
-                        </span>
-                        }
-                    </div>
-                </div>
-
-                <div
-                    class="my-3 w-full h-32 rounded-xl bg-gradient-to-b from-slate-50 via-pink-50/20 to-pink-50/30 border border-pink-100/70 flex flex-col items-center justify-center p-3 relative overflow-hidden group-hover:border-pink-300/80 transition-all duration-300">
-
-                    <div
-                        class="relative w-14 h-14 rounded-2xl bg-pink-700 text-white flex items-center justify-center shadow-lg shadow-pink-500/20 border-2 border-white transition-transform duration-300 group-hover:scale-110">
-                        <span class="text-xl font-black tracking-tight drop-shadow-xs">
-                            {{ cliente.name?.charAt(0)?.toUpperCase() ?? 'C' }}
-                        </span>
-                    </div>
-
-                    <div
-                        class="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/80 border border-pink-100 shadow-2xs group-hover:border-pink-300 group-hover:bg-pink-50/60 transition-all duration-300">
-                        <i class="pi pi-id-card text-pink-500 text-xs"></i>
-                        <span
-                            class="text-xs font-black text-slate-600 font-mono tracking-wider group-hover:text-pink-700 transition-colors">
-                            {{ cliente.documentNumber ?? cliente.dni ?? 'Sin DNI' }}
-                        </span>
-                    </div>
-
-                </div>
-            </div>
-
-            <div class="pt-2 border-t border-slate-100">
-                <div
-                    class="flex items-center justify-between bg-slate-900 text-white px-3 py-2 rounded-xl border border-slate-800 shadow-inner">
-                    <span class="text-xs font-black text-slate-400 uppercase tracking-wider">Fecha Registro</span>
-                    <span class="text-xs font-black text-pink-400 font-mono">
-                        {{ (cliente.createdAt | date:'dd/MM/yyyy HH:mm') ?? 'Reciente' }}
-                    </span>
-                </div>
-            </div>
-
-        </div>
-        }
+    <div class="record-scroll" role="region" tabindex="0" aria-label="Directorio de clientes">
+      <table class="record-table customer-records" aria-label="Directorio de clientes">
+        <thead>
+          <tr>
+            <th scope="col"><i class="pi pi-user" aria-hidden="true"></i> Cliente</th>
+            <th scope="col"><i class="pi pi-id-card" aria-hidden="true"></i> Tipo</th>
+            <th scope="col"><i class="pi pi-hashtag" aria-hidden="true"></i> Documento</th>
+            <th scope="col"><i class="pi pi-calendar" aria-hidden="true"></i> Registro</th>
+            <th scope="col"><i class="pi pi-check-circle" aria-hidden="true"></i> Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (cliente of paginados(); track cliente.idCustomer ?? cliente.id ?? $index) {
+          <tr>
+            <td><button type="button" class="record-person" (click)="seleccionar.emit(cliente)">
+              <span aria-hidden="true">{{ cliente.name?.charAt(0)?.toUpperCase() ?? 'C' }}</span>{{ cliente.name }}</button></td>
+            <td>{{ cliente.documentType || '—' }}</td>
+            <td>{{ cliente.documentNumber ?? cliente.dni ?? 'Sin DNI' }}</td>
+            <td class="record-date">{{ (cliente.createdAt | date:'dd/MM/yyyy HH:mm') ?? 'Reciente' }}</td>
+            <td>@let active = !cliente.status || cliente.status.toLowerCase() === 'activo';
+              <button type="button" class="record-pill" [class.negative]="!active" (click)="cambiarEstado.emit(cliente)" [attr.aria-label]="'Cambiar estado de ' + cliente.name">{{ active ? 'Activo' : 'Inactivo' }}</button></td>
+          </tr>
+          }
+        </tbody>
+      </table>
     </div>
 
     <div
@@ -133,7 +75,7 @@
                 class="text-slate-700 font-bold">{{
                 filtrados().length }}</strong> clientes
         </span>
-        <p-paginator [rows]="filasPorPagina()" [totalRecords]="filtrados().length" (onPageChange)="onPageChange($event)"
+        <p-paginator [first]="primerRegistro()" [rows]="filasPorPagina()" [totalRecords]="filtrados().length" (onPageChange)="onPageChange($event)"
             styleClass="!bg-transparent !border-0 text-xs">
         </p-paginator>
     </div>
