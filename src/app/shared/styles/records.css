@@ -52,3 +52,26 @@
 .checkout-pay button { min-height: 2.6rem; }
 .checkout-view .checkout-section { font-size: 1.1rem; letter-spacing: normal; text-transform: none; color: var(--botica-ink); font-family: var(--font-futura); }
 @media (max-height: 48rem) { .checkout-view .checkout-summary { position: static; } }
+
+.notification-records .notification-message { min-width: 17rem; max-width: 32rem; overflow-wrap: anywhere; }
+.notification-records tr.unread td:first-child { box-shadow: inset 3px 0 var(--botica-accent); }
+.notification-records .record-pill.read { background: #eef2f1; color: var(--botica-muted); }
+.notification-records .read::before { display: none; }
+.report-chart-pair, .stock-overview { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+@media (min-width: 68rem) {
+  .report-chart-pair, .stock-overview { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+}
+.report-chart-pair > :only-child { grid-column: 1 / -1; }
+.report-chart-pair > *, .stock-overview > * { min-width: 0; background: white; }
+.report-chart-pair { --stock-height: 14rem; }
+.report-view .report-analysis .surface-panel > .flex:first-child { align-items: center; min-height: 3.5rem; }
+.report-view .report-analysis .surface-panel > .flex:first-child .pi { color: var(--botica-accent); }
+.report-progress { color: var(--botica-muted); font-size: .9rem; }
+.stock-overview h2 { display: flex; gap: .65rem; align-items: center; font-size: var(--text-lg); }
+.stock-overview h2 i { color: var(--botica-accent); }
+.stock-overview p { color: var(--botica-muted); font-size: .875rem; margin: .25rem 0 1rem; }
+.priority-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem .65rem;
+  border-top: 1px solid var(--botica-line); padding: .8rem 0; font-size: .85rem; }
+.priority-item strong { grid-column: 1 / -1; overflow-wrap: anywhere; }
+.priority-item span { color: var(--botica-muted); }
+.priority-item b { color: var(--botica-accent); font-variant-numeric: tabular-nums; }

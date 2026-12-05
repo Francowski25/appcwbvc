@@ -1,3 +1,5 @@
+import { reportPalette, reportDoughnutOptions } from '../../../../shared/utils/report-palette';
+import { StockComparison } from '../../../../shared/components/stock-comparison/stock-comparison';
 import { ReportPeriodFilter } from '../../../../shared/components/report-period-filter/report-period-filter';
 import { SectionHeading } from '../../../../shared/components/section-heading/section-heading';
 import { IndicatorCard } from '../../../../shared/components/indicator-card/indicator-card';
@@ -14,7 +16,7 @@ import { DecimalPipe } from '@angular/common';
 
 @Component({
   selector: 'app-report-inventory',
-  imports: [ReportPeriodFilter, SectionHeading, IndicatorCard, CollapsibleSummary, DatePipe, ChartModule, TableModule, ButtonModule, DecimalPipe],
+  imports: [StockComparison, ReportPeriodFilter, SectionHeading, IndicatorCard, CollapsibleSummary, DatePipe, ChartModule, TableModule, ButtonModule, DecimalPipe],
   templateUrl: './report-inventory.html',
 })
 export class ReportInventory implements OnInit {
@@ -27,6 +29,7 @@ export class ReportInventory implements OnInit {
   from = signal<string>(this.getFirstDayOfMonth());
   to = signal<string>(this.getTodayStr());
   loading = signal<boolean>(false);
+  stockError = signal(false);
   loadingStatic = signal<boolean>(true);
   error = signal<string>('');
   generated = signal<boolean>(false);
@@ -50,41 +53,15 @@ export class ReportInventory implements OnInit {
   );
 
   // --- Gráfica: stock actual vs mínimo (top 10 críticos) ---
-  barStockData = computed(() => {
-    const top10 = this.productos()
-      .filter(p => Number(p.totalStock) <= Number(p.stockMinimum))
-      .slice(0, 10);
-    return {
-      labels: top10.map(p => p.name),
-      datasets: [
-        {
-          label: 'Stock actual',
-          data: top10.map(p => Number(p.totalStock)),
-          backgroundColor: '#a12d30',
-          borderRadius: 4,
-        },
-        {
-          label: 'Stock mínimo',
-          data: top10.map(p => Number(p.stockMinimum)),
-          backgroundColor: '#d69c9d',
-          borderRadius: 4,
-        }
-      ]
-    };
-  });
+  comparison = computed(() => this.productosStockBajo().slice(0, 10).map(p => ({
+    name: p.name, stockActual: Number(p.totalStock), stockMinimo: Number(p.stockMinimum)
+  })));
 
   productosStockBajo = computed(() =>
     this.productos().filter(p => Number(p.totalStock) <= Number(p.stockMinimum))
   );
 
-  barStockOptions = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: { legend: { position: 'bottom' as const } },
-    scales: { y: { beginAtZero: true } }
-  };
-
-  // --- Gráfica dona: movimientos por tipo ---
+// --- Gráfica dona: movimientos por tipo ---
   donaMovimientosData = computed(() => {
     const agrupado: Record<string, number> = {};
     this.movimientos().forEach(m => {
@@ -95,20 +72,17 @@ export class ReportInventory implements OnInit {
       labels: Object.keys(agrupado),
       datasets: [{
         data: Object.values(agrupado),
-        backgroundColor: ['#335e50', '#a12d30', '#437866', '#779c8d'],
+        backgroundColor: reportPalette,
         hoverOffset: 8,
       }]
     };
   });
 
-  donaOptions = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: { legend: { position: 'bottom' as const } }
-  };
+  readonly donaOptions = reportDoughnutOptions;
 
   ngOnInit(): void {
-    this.loadStatic();
+    void this.loadStatic();
+    void this.onGenerar();
   }
 
   private async loadStatic(): Promise<void> {
@@ -117,12 +91,16 @@ export class ReportInventory implements OnInit {
       const raw: any = await this.api.invoke$Response(productGetall);
       const data = typeof raw.body === 'string' ? JSON.parse(raw.body) : raw.body;
       if (data.type === 'success') this.productos.set(data.listProducts ?? []);
-    } catch { } finally {
+      else this.stockError.set(true);
+    } catch { this.stockError.set(true); } finally {
       this.loadingStatic.set(false);
     }
   }
 
+  private requestId = 0;
+
   async onGenerar(): Promise<void> {
+    const requestId = ++this.requestId;
     this.loading.set(true);
     this.error.set('');
     this.generated.set(false);
@@ -132,15 +110,18 @@ export class ReportInventory implements OnInit {
         this.api.invoke$Response(inventoryReportMovements, params),
         this.api.invoke$Response(inventoryReportExpiring),
       ]);
+      if (requestId !== this.requestId) return;
       const d1 = this.parse(r1);
       const d2 = this.parse(r2);
-      if (d1.type === 'success') this.movimientos.set(d1.detalle ?? []);
-      if (d2.type === 'success') this.lotesVencer.set(d2.detalle ?? []);
+      if ([d1, d2].some(result => result.type !== 'success')) throw new Error();
+      this.movimientos.set(d1.detalle ?? []);
+      this.lotesVencer.set(d2.detalle ?? []);
       this.generated.set(true);
     } catch {
+      if (requestId !== this.requestId) return;
       this.error.set('Error al generar el reporte.');
     } finally {
-      this.loading.set(false);
+      if (requestId === this.requestId) this.loading.set(false);
     }
   }
 
@@ -151,6 +132,7 @@ export class ReportInventory implements OnInit {
     this.lotesVencer.set([]);
     this.generated.set(false);
     this.error.set('');
+    void this.onGenerar();
   }
 
   private parse(raw: any): any {
@@ -163,7 +145,7 @@ export class ReportInventory implements OnInit {
   }
 
   private getTodayStr(): string {
-    return new Date().toISOString().substring(0, 10);
+    return new Date().toLocaleDateString('sv-SE');
   }
 
   protected readonly Number = Number;

@@ -4,7 +4,7 @@
     <div
         class="report-heading">
     <app-section-heading heading="Reporte de Ventas" description="Análisis de ventas por período" icon="pi-chart-line" />
-        <button type="button" class="workspace-action" (click)="exportCsv()" [disabled]="loading() || !detalle().length">Exportar ventas a CSV</button>
+        <button type="button" class="workspace-action" (click)="exportCsv()" [disabled]="loading() || !generated() || !detalle().length"><i class="pi pi-download" aria-hidden="true"></i> Exportar CSV</button>
 
         
     </div>
@@ -15,7 +15,7 @@
         <app-indicator-card icon="pi pi-shopping-cart">
       <span indicatorLabel>Total Ventas</span>
       <span class="text-3xl font-black text-gray-800 m-0">{{ resumen()?.totalVentas ?? 0 }}</span>
-<span class="text-xs font-bold text-pink-400 mt-1 flex items-center gap-1">
+<span class="text-xs font-bold text-pink-600 mt-1 flex items-center gap-1">
                         <i class="pi pi-shopping-cart"></i> Transacciones
                     </span>
     </app-indicator-card>
@@ -24,7 +24,7 @@
       <span indicatorLabel>Monto Total</span>
       <span class="text-2xl font-black text-gray-800 m-0">S/ {{ resumen()?.totalMonto | number:'1.2-2'
                         }}</span>
-<span class="text-xs font-bold text-green-400 mt-1 flex items-center gap-1">
+<span class="text-xs font-bold text-pink-600 mt-1 flex items-center gap-1">
                         <i class="pi pi-dollar"></i> Ingresos
                     </span>
     </app-indicator-card>
@@ -33,7 +33,7 @@
       <span indicatorLabel>Ticket Promedio</span>
       <span class="text-2xl font-black text-gray-800 m-0">S/ {{ resumen()?.ticketPromedio | number:'1.2-2'
                         }}</span>
-<span class="text-xs font-bold text-blue-400 mt-1 flex items-center gap-1">
+<span class="text-xs font-bold text-pink-600 mt-1 flex items-center gap-1">
                         <i class="pi pi-calculator"></i> Por venta
                     </span>
     </app-indicator-card>
@@ -42,7 +42,7 @@
       <span indicatorLabel>Descuentos</span>
       <span class="text-2xl font-black text-gray-800 m-0">S/ {{ resumen()?.totalDescuento | number:'1.2-2'
                         }}</span>
-<span class="text-xs font-bold text-orange-400 mt-1 flex items-center gap-1">
+<span class="text-xs font-bold text-pink-600 mt-1 flex items-center gap-1">
                         <i class="pi pi-tag"></i> Total aplicado
                     </span>
     </app-indicator-card>
@@ -53,6 +53,7 @@
     <app-report-period-filter [(from)]="from" [(to)]="to" [loading]="loading()" actionLabel="Generar"
       (generate)="onGenerar()" (resetPeriod)="onLimpiar()" />
 
+    @if (loading()) { <p role="status" class="report-progress"><i class="pi pi-spin pi-spinner" aria-hidden="true"></i> Cargando reporte…</p> }
     @if (error()) {
     <div role="alert" class="p-3 bg-red-50 border border-red-100 rounded-xl text-red-600 text-xs flex items-center gap-2">
         <i class="pi pi-exclamation-circle"></i> {{ error() }}
@@ -63,20 +64,20 @@
 
 <section class="report-analysis" aria-label="Análisis gráfico">
     <!-- GRÁFICAS FILA 1 -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <div class="report-chart-pair">
 
-        <div class="surface-panel lg:col-span-2 bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+        <div class="surface-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
             <div class="flex items-center justify-between mb-4">
                 <div>
                     <p class="text-sm font-bold text-slate-700 m-0">Ventas por día</p>
                     <p class="text-xs text-slate-400 mt-0.5 m-0">Evolución del período seleccionado</p>
                 </div>
                 <div class="w-9 h-9 rounded-xl bg-pink-50 border border-pink-100 flex items-center justify-center">
-                    <i class="pi pi-chart-line text-pink-400 text-sm"></i>
+                    <i class="pi pi-chart-line text-pink-600 text-sm"></i>
                 </div>
             </div>
-            <div style="height: 220px">
-                <p-chart type="line" [data]="lineChartData()" [options]="lineChartOptions" height="220px" />
+            <div style="height: 260px">
+                <p-chart type="line" [data]="lineChartData()" [options]="lineChartOptions" height="260px" />
             </div>
         </div>
 
@@ -87,11 +88,11 @@
                     <p class="text-xs text-slate-400 mt-0.5 m-0">Distribución por tipo</p>
                 </div>
                 <div class="w-9 h-9 rounded-xl bg-pink-50 border border-pink-100 flex items-center justify-center">
-                    <i class="pi pi-wallet text-pink-400 text-sm"></i>
+                    <i class="pi pi-wallet text-pink-600 text-sm"></i>
                 </div>
             </div>
-            <div style="height: 220px">
-                <p-chart type="doughnut" [data]="donaMetodosData()" [options]="donaOptions" height="220px" />
+            <div style="height: 260px">
+                <p-chart type="doughnut" [data]="donaMetodosData()" [options]="donaOptions" height="260px" />
             </div>
         </div>
 
@@ -107,11 +108,11 @@
                     <p class="text-xs text-slate-400 mt-0.5 m-0">Monto vendido en el período</p>
                 </div>
                 <div class="w-9 h-9 rounded-xl bg-pink-50 border border-pink-100 flex items-center justify-center">
-                    <i class="pi pi-users text-pink-400 text-sm"></i>
+                    <i class="pi pi-users text-pink-600 text-sm"></i>
                 </div>
             </div>
-            <div style="height: 220px">
-                <p-chart type="bar" [data]="barVendedoresData()" [options]="barOptions" height="220px" />
+            <div style="height: 260px">
+                <p-chart type="bar" [data]="barVendedoresData()" [options]="barOptions" height="260px" />
             </div>
         </div>
 
@@ -122,7 +123,7 @@
                     <p class="text-xs text-slate-400 mt-0.5 m-0">Por unidades en el período</p>
                 </div>
                 <div class="w-9 h-9 rounded-xl bg-pink-50 border border-pink-100 flex items-center justify-center">
-                    <i class="pi pi-box text-pink-400 text-sm"></i>
+                    <i class="pi pi-box text-pink-600 text-sm"></i>
                 </div>
             </div>
             <div class="flex flex-col gap-3">
@@ -153,7 +154,7 @@
     <div class="surface-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex flex-col gap-4">
         <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-700 flex items-center gap-2 m-0">
-                <i class="pi pi-table text-pink-400"></i> Detalle de ventas
+                <i class="pi pi-table text-pink-600"></i> Detalle de ventas
             </h3>
             <span class="text-xs text-gray-400">{{ detalle().length }} registros</span>
         </div>
@@ -216,13 +217,13 @@
                         <td class="px-4 py-3"><span class="text-xs text-gray-600">{{ v.userName }}</span></td>
                         <td class="px-4 py-3">
                             <span
-                                class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-600 border border-blue-200">
+                                class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-pink-50 text-pink-600 border border-pink-200">
                                 {{ v.paymentMethod }}
                             </span>
                         </td>
                         <td class="px-4 py-3"><span class="text-xs text-gray-600">S/ {{ Number(v.subtotal) |
                                 number:'1.2-2' }}</span></td>
-                        <td class="px-4 py-3"><span class="text-xs text-orange-500 font-bold">S/ {{ Number(v.discount) |
+                        <td class="px-4 py-3"><span class="text-xs text-pink-500 font-bold">S/ {{ Number(v.discount) |
                                 number:'1.2-2' }}</span></td>
                         <td class="px-4 py-3"><span class="text-xs text-gray-600">S/ {{ Number(v.igv) | number:'1.2-2'
                                 }}</span></td>
@@ -250,7 +251,7 @@
     <!-- TABLA VENDEDORES -->
     <div class="surface-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex flex-col gap-4">
         <h3 class="text-sm font-bold text-slate-700 flex items-center gap-2 m-0">
-            <i class="pi pi-users text-pink-400"></i> Rendimiento por vendedor
+            <i class="pi pi-users text-pink-600"></i> Rendimiento por vendedor
         </h3>
         <div class="overflow-x-auto rounded-xl border border-gray-100">
             <p-table [value]="porUsuario()" [rowHover]="true" styleClass="p-datatable-sm p-datatable-striped"
@@ -292,10 +293,10 @@
     </div>
 
     </section>
-    } @else if (!loading()) {
+    } @else if (!loading() && !error()) {
     <div class="flex flex-col items-center justify-center py-20 bg-white rounded-2xl border border-gray-100 shadow-sm">
         <div class="w-16 h-16 rounded-2xl bg-pink-50 flex items-center justify-center mb-4">
-            <i class="pi pi-chart-line text-pink-400 text-3xl"></i>
+            <i class="pi pi-chart-line text-pink-600 text-3xl"></i>
         </div>
         <p class="text-sm font-bold text-gray-600 m-0">Selecciona un período y genera el reporte</p>
         <p class="text-xs text-gray-400 mt-1">Los datos se mostrarán aquí</p>

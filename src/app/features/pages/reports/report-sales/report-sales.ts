@@ -1,3 +1,4 @@
+import { reportPalette, reportDoughnutOptions } from '../../../../shared/utils/report-palette';
 import { ReportPeriodFilter } from '../../../../shared/components/report-period-filter/report-period-filter';
 import { SectionHeading } from '../../../../shared/components/section-heading/section-heading';
 import { IndicatorCard } from '../../../../shared/components/indicator-card/indicator-card';
@@ -48,11 +49,11 @@ export class ReportSales {
       datasets: [{
         label: 'Ventas (S/)',
         data: labels.map(l => agrupado[l]),
-        borderColor: '#175b49',
+        borderColor: reportPalette[0],
         backgroundColor: 'rgba(23,91,73,0.08)',
         tension: 0.4,
         fill: true,
-        pointBackgroundColor: '#175b49',
+        pointBackgroundColor: reportPalette[0],
         pointRadius: 4,
       }]
     };
@@ -76,17 +77,13 @@ export class ReportSales {
       labels: Object.keys(agrupado),
       datasets: [{
         data: Object.values(agrupado),
-        backgroundColor: ['#175b49', '#437866', '#779c8d', '#335e50'],
+        backgroundColor: reportPalette,
         hoverOffset: 8,
       }]
     };
   });
 
-  donaOptions = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: { legend: { position: 'bottom' as const } }
-  };
+  readonly donaOptions = reportDoughnutOptions;
 
   // --- Gráfica barras: top vendedores ---
   barVendedoresData = computed(() => {
@@ -96,7 +93,7 @@ export class ReportSales {
       datasets: [{
         label: 'Monto (S/)',
         data: top.map(u => Number(u.totalMonto)),
-        backgroundColor: '#175b49',
+        backgroundColor: reportPalette[0],
         borderRadius: 6,
       }]
     };
@@ -119,11 +116,18 @@ export class ReportSales {
     }));
   });
 
+  ngOnInit(): void {
+    void this.onGenerar();
+  }
+
+  private requestId = 0;
+
   async onGenerar(): Promise<void> {
     if (!this.from() || !this.to()) {
       this.error.set('Selecciona un período válido.');
       return;
     }
+    const requestId = ++this.requestId;
     this.loading.set(true);
     this.error.set('');
     this.generated.set(false);
@@ -134,20 +138,21 @@ export class ReportSales {
         this.api.invoke$Response(saleReportByuser, params),
         this.api.invoke$Response(saleReportByproduct, params),
       ]);
+      if (requestId !== this.requestId) return;
       const d1 = this.parse(r1);
       const d2 = this.parse(r2);
       const d3 = this.parse(r3);
-      if (d1.type === 'success') {
-        this.resumen.set(d1.resumen);
-        this.detalle.set(d1.detalle ?? []);
-      }
-      if (d2.type === 'success') this.porUsuario.set(d2.detalle ?? []);
-      if (d3.type === 'success') this.porProducto.set(d3.detalle ?? []);
+      if ([d1, d2, d3].some(result => result.type !== 'success')) throw new Error();
+      this.resumen.set(d1.resumen);
+      this.detalle.set(d1.detalle ?? []);
+      this.porUsuario.set(d2.detalle ?? []);
+      this.porProducto.set(d3.detalle ?? []);
       this.generated.set(true);
     } catch {
+      if (requestId !== this.requestId) return;
       this.error.set('Error al generar el reporte.');
     } finally {
-      this.loading.set(false);
+      if (requestId === this.requestId) this.loading.set(false);
     }
   }
 
@@ -160,6 +165,7 @@ export class ReportSales {
     this.porProducto.set([]);
     this.generated.set(false);
     this.error.set('');
+    void this.onGenerar();
   }
 
   private parse(raw: any): any {
@@ -173,7 +179,7 @@ export class ReportSales {
   }
 
   private getTodayStr(): string {
-    return new Date().toISOString().substring(0, 10);
+    return new Date().toLocaleDateString('sv-SE');
   }
 
   protected readonly Number = Number;

@@ -1,11 +1,11 @@
+import { StockComparison } from '../../../../shared/components/stock-comparison/stock-comparison';
 import { SectionHeading } from '../../../../shared/components/section-heading/section-heading';
 import { CollapsibleSummary } from '../../../../shared/components/collapsible-summary/collapsible-summary';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Component, OnInit, signal, computed, inject } from '@angular/core';
 import { Api } from '../../../../api/api';
 import { productGetall } from '../../../../api/functions';
-import { ChartModule } from 'primeng/chart';
-import { ProgressBarModule } from 'primeng/progressbar';
+
 import { InventoryKpi } from '../inventory-kpi/inventory-kpi';
 import { InventoryTable } from '../inventory-table/inventory-table';
 
@@ -14,8 +14,8 @@ import { InventoryTable } from '../inventory-table/inventory-table';
   standalone: true,
   imports: [SectionHeading, CollapsibleSummary, 
     RouterLink,
-    ChartModule,
-    ProgressBarModule,
+    StockComparison,
+
     InventoryKpi,
     InventoryTable
   ],
@@ -68,7 +68,7 @@ export class CurrentStock implements OnInit {
   });
 
   top5Criticos = computed(() => {
-    return this.enAlerta()
+    return [...this.enAlerta()]
       .sort((a, b) => Number(a.totalStock) - Number(b.totalStock))
       .slice(0, 5)
       .map(p => ({
@@ -89,30 +89,6 @@ export class CurrentStock implements OnInit {
     if (!q) return rows;
     return rows.filter(p => p.name?.toLowerCase().includes(q) || p.barcode?.toLowerCase().includes(q));
   });
-
-  barChartData = computed(() => ({
-    labels: this.chartData().map(p => p.name),
-    datasets: [
-      {
-        label: 'Stock actual',
-        data: this.chartData().map(p => p.stockActual),
-        backgroundColor: '#f97316',
-      },
-      {
-        label: 'Stock mínimo',
-        data: this.chartData().map(p => p.stockMinimo),
-        backgroundColor: '#fde68a',
-      }
-    ]
-  }));
-
-  barChartOptions = {
-    responsive: true,
-    plugins: { legend: { position: 'bottom' } },
-    scales: {
-      y: { beginAtZero: true, ticks: { stepSize: 1 } }
-    }
-  };
 
   onBusqueda(event: Event): void {
     this.busquedaTabla.set((event.target as HTMLInputElement).value);

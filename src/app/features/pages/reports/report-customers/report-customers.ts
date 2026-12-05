@@ -1,3 +1,4 @@
+import { reportPalette, reportDoughnutOptions } from '../../../../shared/utils/report-palette';
 import { SectionHeading } from '../../../../shared/components/section-heading/section-heading';
 import { IndicatorCard } from '../../../../shared/components/indicator-card/indicator-card';
 import { CollapsibleSummary } from '../../../../shared/components/collapsible-summary/collapsible-summary';
@@ -77,16 +78,12 @@ export class ReportCustomers implements OnInit {
         this.conRuc(),
         this.totalClientes() - this.conDni() - this.conRuc()
       ],
-      backgroundColor: ['#175b49', '#437866', '#779c8d'],
+      backgroundColor: reportPalette,
       hoverOffset: 8,
     }]
   }));
 
-  donaOptions = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: { legend: { position: 'bottom' as const } }
-  };
+  readonly donaOptions = reportDoughnutOptions;
 
   // --- Gráfica barras: top clientes por gasto ---
   barClientesData = computed(() => {
@@ -96,7 +93,7 @@ export class ReportCustomers implements OnInit {
       datasets: [{
         label: 'Total gastado (S/)',
         data: top.map(c => c.totalGastado),
-        backgroundColor: '#175b49',
+        backgroundColor: reportPalette[0],
         borderRadius: 6,
       }]
     };
@@ -122,8 +119,9 @@ export class ReportCustomers implements OnInit {
       ]);
       const d1 = this.parse(r1);
       const d2 = this.parse(r2);
-      if (d1.type === 'success') this.clientes.set(d1.listCustomers ?? []);
-      if (d2.type === 'success') this.ventas.set(d2.listSales ?? []);
+      if (d1.type !== 'success' || d2.type !== 'success') throw new Error();
+      this.clientes.set(d1.listCustomers ?? []);
+      this.ventas.set(d2.listSales ?? []);
     } catch {
       this.error.set('Error al cargar datos.');
     } finally {

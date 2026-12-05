@@ -27,70 +27,45 @@
     }
 
     @if (loading()) {
-    <app-list-loading [count]="4" />
+    <p class="record-loading" role="status"><i class="pi pi-spin pi-spinner" aria-hidden="true"></i>Cargando notificaciones…</p>
     } @else if (notifications().length > 0) {
-    <div class="p-5 listing-cards gap-4 bg-slate-50/50">
-        @for (n of paginadas(); track n.idNotification) {
-        @let badge = getTypeBadge(n.type);
-        <div class="surface-panel bg-white rounded-2xl border-2 p-4 transition-all flex flex-col justify-between gap-4"
-            [ngClass]="n.isRead ? 'border-slate-100 opacity-80' : 'border-pink-200 shadow-sm'">
-
-            <div class="flex items-start gap-3.5 min-w-0 flex-1">
-                <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border"
-                    [ngClass]="badge.style">
-                    <i [class]="badge.icon + ' ' + badge.iconColor" class="text-base"></i>
-                </div>
-
-                <div class="min-w-0 flex-1 space-y-1">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-xs font-black text-slate-900">{{ n.title }}</span>
-                        <span class="inline-flex items-center gap-1 text-xs font-bold border px-2 py-0.5 rounded-full"
-                            [ngClass]="badge.style">
-                            {{ badge.label }}
-                        </span>
-                        @if (!n.isRead) {
-                        <span class="inline-flex items-center gap-1 text-xs font-bold bg-rose-500 text-white px-2 py-0.5 rounded-full">
-                            Nueva
-                        </span>
-                        } @else {
-                        <span class="inline-flex items-center gap-1 text-xs font-semibold bg-slate-100 text-slate-500 px-2 py-0.5 rounded-full">
-                            Leída
-                        </span>
-                        }
-                    </div>
-
-                    <p class="text-xs text-slate-600 leading-relaxed">{{ n.message }}</p>
-
-                    <div class="flex flex-wrap items-center gap-2 pt-0.5 text-xs text-slate-500">
-                        <span class="inline-flex items-center gap-1 bg-slate-100 px-2 py-0.5 rounded-md">
-                            <i class="pi pi-calendar text-xs"></i>
-                            Fecha: {{ formatIsoDate(n.referenceDate) }}
-                        </span>
-                        @if (n.lotCode && n.lotCode !== '—') {
-                        <span class="inline-flex items-center gap-1 bg-pink-50 text-pink-700 px-2 py-0.5 rounded-md border border-pink-100 font-semibold">
-                            Lote: {{ n.lotCode }}
-                        </span>
-                        }
-                        @if (n.expirationDate) {
-                        <span class="inline-flex items-center gap-1 bg-amber-50 text-amber-700 px-2 py-0.5 rounded-md border border-amber-100 font-semibold">
-                            Vence: {{ formatIsoDate(n.expirationDate) }}
-                        </span>
-                        }
-                    </div>
-                </div>
-            </div>
-
-            <div class="shrink-0 flex items-center justify-end">
+        <div class="record-scroll" tabindex="0" role="region" aria-label="Historial de notificaciones">
+      <table class="record-table notification-records" aria-label="Notificaciones">
+        <thead>
+          <tr>
+            <th scope="col"><i class="pi pi-inbox" aria-hidden="true"></i> Lectura</th>
+            <th scope="col"><i class="pi pi-tag" aria-hidden="true"></i> Tipo</th>
+            <th scope="col"><i class="pi pi-bell" aria-hidden="true"></i> Aviso</th>
+            <th scope="col"><i class="pi pi-calendar" aria-hidden="true"></i> Fecha</th>
+            <th scope="col"><i class="pi pi-box" aria-hidden="true"></i> Lote y vencimiento</th>
+            <th scope="col"><i class="pi pi-check" aria-hidden="true"></i> Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (n of paginadas(); track n.idNotification) {
+            @let badge = getTypeBadge(n.type);
+            <tr [class.unread]="!n.isRead">
+              <td><span class="record-pill" [class.read]="n.isRead">{{ n.isRead ? 'Leída' : 'Sin leer' }}</span></td>
+              <td><span class="lot-status" [ngClass]="badge.style">
+                <i [class]="badge.icon" aria-hidden="true"></i> {{ badge.label }}
+              </span></td>
+              <td class="notification-message"><strong>{{ n.title }}</strong><small>{{ n.message }}</small></td>
+              <td class="record-date">{{ formatIsoDate(n.referenceDate) }}</td>
+              <td>{{ n.lotCode || '—' }}
+                @if (n.expirationDate) { <small>Vence {{ formatIsoDate(n.expirationDate) }}</small> }
+              </td>
+              <td>
                 @if (!n.isRead) {
-                <button type="button" (click)="onMarkRead.emit(n)"
-                    class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-pink-500 hover:bg-pink-600 text-white text-xs font-bold shadow-xs transition-all cursor-pointer border-none">
-                    <i class="pi pi-check text-xs"></i>
-                    <span>Marcar leída</span>
-                </button>
-                }
-            </div>
-        </div>
-        }
+                  <button type="button" class="row-action" (click)="onMarkRead.emit(n)"
+                    [attr.aria-label]="'Marcar como leída: ' + n.title">
+                    <i class="pi pi-check" aria-hidden="true"></i> Marcar leída
+                  </button>
+                } @else { <span aria-hidden="true">—</span> }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
     </div>
 
     <div class="border-t border-slate-100 py-2 px-4 sm:px-5 bg-white flex flex-col sm:flex-row items-center justify-between gap-2">
@@ -99,7 +74,7 @@
                 class="text-slate-700 font-bold">{{ ultimoRegistro() }}</strong> de <strong
                 class="text-slate-700 font-bold">{{ notifications().length }}</strong> registros
         </span>
-        <p-paginator [rows]="filasPorPagina()" [totalRecords]="notifications().length" (onPageChange)="onPageChange($event)"
+        <p-paginator [first]="paginaActual() * filasPorPagina()" [rows]="filasPorPagina()" [totalRecords]="notifications().length" (onPageChange)="onPageChange($event)"
             styleClass="!bg-transparent !border-0 text-xs">
         </p-paginator>
     </div>

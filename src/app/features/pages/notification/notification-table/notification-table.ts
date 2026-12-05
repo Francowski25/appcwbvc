@@ -1,15 +1,14 @@
-import { ListLoading } from '../../../../shared/components/list-loading/list-loading';
 import { notificationBadge } from '../../../../shared/utils/notification-badge';
 import { formatIsoDate } from '../../../../shared/utils/format-iso-date';
 import { ListError } from '../../../../shared/components/list-error/list-error';
-import { Component, computed, input, output, signal } from '@angular/core';
+import { Component, computed, input, linkedSignal, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PaginatorModule } from 'primeng/paginator';
 
 @Component({
   selector: 'app-notification-table',
   standalone: true,
-  imports: [ListLoading, ListError, CommonModule, PaginatorModule],
+  imports: [ListError, CommonModule, PaginatorModule],
   templateUrl: './notification-table.html',
 })
 export class NotificationTable {
@@ -21,7 +20,7 @@ export class NotificationTable {
   onMarkRead = output<any>();
   onMarkAllRead = output<void>();
 
-  paginaActual = signal<number>(0);
+  paginaActual = linkedSignal({ source: () => this.notifications().length, computation: () => 0 });
   filasPorPagina = signal<number>(10);
 
   paginadas = computed(() => {

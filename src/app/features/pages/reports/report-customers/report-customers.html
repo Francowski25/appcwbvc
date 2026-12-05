@@ -3,28 +3,25 @@
     <!-- HEADER -->
     <div
         class="report-heading">
-    <app-section-heading heading="Reporte de Clientes" description="Análisis de clientes y frecuencia de compra" icon="pi-users" />
-        <button type="button" class="workspace-action" (click)="exportCsv()" [disabled]="loading() || !clientesFrecuentes().length">Exportar clientes frecuentes a CSV</button>
-        @if (loading()) {
-        <div class="flex items-center gap-2 text-xs text-gray-400">
-            <i class="pi pi-spin pi-spinner text-pink-400"></i> Cargando datos...
-        </div>
-        }
+    <app-section-heading heading="Reporte de Clientes" description="Histórico de clientes y frecuencia de compra" icon="pi-users" />
+        <button type="button" class="workspace-action" aria-label="Exportar clientes frecuentes a CSV" (click)="exportCsv()" [disabled]="loading() || !clientesFrecuentes().length"><i class="pi pi-download" aria-hidden="true"></i> Exportar CSV</button>
+
     </div>
 
+    @if (loading()) { <p role="status" class="report-progress"><i class="pi pi-spin pi-spinner" aria-hidden="true"></i> Cargando reporte…</p> }
     @if (error()) {
     <div role="alert" class="p-3 bg-red-50 border border-red-100 rounded-xl text-red-600 text-xs flex items-center gap-2">
         <i class="pi pi-exclamation-circle"></i> {{ error() }}
     </div>
     }
 
-    <!-- KPIs -->
+    @if (!loading() && !error()) {
     <app-collapsible-summary title="Resumen de clientes" panelId="report-customers-summary">
     <div class="metric-grid">
         <app-indicator-card icon="pi pi-users">
       <span indicatorLabel>Total Clientes</span>
       <span class="text-3xl font-black text-gray-800 m-0">{{ totalClientes() }}</span>
-<span class="text-xs font-bold text-pink-400 mt-1 flex items-center gap-1">
+<span class="text-xs font-bold text-pink-600 mt-1 flex items-center gap-1">
                         <i class="pi pi-users"></i> Registrados
                     </span>
     </app-indicator-card>
@@ -32,7 +29,7 @@
         <app-indicator-card icon="pi pi-user-plus">
       <span indicatorLabel>Nuevos este mes</span>
       <span class="text-3xl font-black text-gray-800 m-0">{{ nuevosEsteMes() }}</span>
-<span class="text-xs font-bold text-green-400 mt-1 flex items-center gap-1">
+<span class="text-xs font-bold text-pink-600 mt-1 flex items-center gap-1">
                         <i class="pi pi-user-plus"></i> Del mes actual
                     </span>
     </app-indicator-card>
@@ -40,7 +37,7 @@
         <app-indicator-card icon="pi pi-id-card">
       <span indicatorLabel>Con DNI</span>
       <span class="text-3xl font-black text-gray-800 m-0">{{ conDni() }}</span>
-<span class="text-xs font-bold text-blue-400 mt-1 flex items-center gap-1">
+<span class="text-xs font-bold text-pink-600 mt-1 flex items-center gap-1">
                         <i class="pi pi-id-card"></i> Personas naturales
                     </span>
     </app-indicator-card>
@@ -48,7 +45,7 @@
         <app-indicator-card icon="pi pi-building">
       <span indicatorLabel>Con RUC</span>
       <span class="text-3xl font-black text-gray-800 m-0">{{ conRuc() }}</span>
-<span class="text-xs font-bold text-orange-400 mt-1 flex items-center gap-1">
+<span class="text-xs font-bold text-pink-600 mt-1 flex items-center gap-1">
                         <i class="pi pi-building"></i> Empresas
                     </span>
     </app-indicator-card>
@@ -57,39 +54,39 @@
 
     <section class="report-analysis" aria-label="Análisis gráfico">
     <!-- GRÁFICAS -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <div class="report-chart-pair">
 
         <div class="surface-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
-            <div class="flex items-center justify-between mb-4">
-                <div>
-                    <p class="text-sm font-bold text-slate-700 m-0">Tipo de documento</p>
-                    <p class="text-xs text-slate-400 mt-0.5 m-0">Distribución de clientes</p>
-                </div>
-                <div class="w-9 h-9 rounded-xl bg-pink-50 border border-pink-100 flex items-center justify-center">
-                    <i class="pi pi-chart-pie text-pink-400 text-sm"></i>
-                </div>
-            </div>
-            <div style="height: 220px">
-                <p-chart type="doughnut" [data]="donaTipoDocData()" [options]="donaOptions" height="220px" />
-            </div>
-        </div>
-
-        <div class="surface-panel lg:col-span-2 bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
             <div class="flex items-center justify-between mb-4">
                 <div>
                     <p class="text-sm font-bold text-slate-700 m-0">Top clientes por gasto</p>
                     <p class="text-xs text-slate-400 mt-0.5 m-0">Total acumulado en ventas</p>
                 </div>
                 <div class="w-9 h-9 rounded-xl bg-pink-50 border border-pink-100 flex items-center justify-center">
-                    <i class="pi pi-chart-bar text-pink-400 text-sm"></i>
+                    <i class="pi pi-chart-bar text-pink-600 text-sm"></i>
                 </div>
             </div>
-            <div style="height: 220px">
-                <p-chart type="bar" [data]="barClientesData()" [options]="barOptions" height="220px" />
+            <div style="height: 260px">
+                <p-chart type="bar" [data]="barClientesData()" [options]="barOptions" height="260px" />
             </div>
         </div>
 
-    </div>
+    <div class="surface-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <p class="text-sm font-bold text-slate-700 m-0">Tipo de documento</p>
+                    <p class="text-xs text-slate-400 mt-0.5 m-0">Distribución de clientes</p>
+                </div>
+                <div class="w-9 h-9 rounded-xl bg-pink-50 border border-pink-100 flex items-center justify-center">
+                    <i class="pi pi-chart-pie text-pink-600 text-sm"></i>
+                </div>
+            </div>
+            <div style="height: 260px">
+                <p-chart type="doughnut" [data]="donaTipoDocData()" [options]="donaOptions" height="260px" />
+            </div>
+        </div>
+
+        </div>
 
     </section>
 
@@ -98,7 +95,7 @@
     <div class="surface-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex flex-col gap-4">
         <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-700 flex items-center gap-2 m-0">
-                <i class="pi pi-star text-pink-400"></i> Clientes frecuentes
+                <i class="pi pi-star text-pink-600"></i> Clientes frecuentes
             </h3>
             <span class="text-xs text-gray-400">Top {{ clientesFrecuentes().length }} clientes</span>
         </div>
@@ -127,7 +124,7 @@
                     <tr class="hover:bg-pink-50/30 transition-colors">
                         <td class="px-4 py-3">
                             <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-black"
-                                [class]="i === 0 ? 'bg-yellow-100 text-yellow-600' : i === 1 ? 'bg-gray-100 text-gray-500' : i === 2 ? 'bg-orange-100 text-orange-500' : 'bg-pink-50 text-pink-400'">
+                                [class]="i === 0 ? 'bg-pink-100 text-pink-600' : i === 1 ? 'bg-gray-100 text-gray-500' : i === 2 ? 'bg-pink-100 text-pink-500' : 'bg-pink-50 text-pink-600'">
                                 {{ i + 1 }}
                             </span>
                         </td>
@@ -146,7 +143,7 @@
                         </td>
                         <td class="px-4 py-3">
                             <span
-                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-600 border border-blue-200">
+                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-pink-50 text-pink-600 border border-pink-200">
                                 {{ c.totalCompras }} compras
                             </span>
                         </td>
@@ -179,7 +176,7 @@
     <div class="surface-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex flex-col gap-4">
         <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-700 flex items-center gap-2 m-0">
-                <i class="pi pi-list text-pink-400"></i> Todos los clientes
+                <i class="pi pi-list text-pink-600"></i> Todos los clientes
             </h3>
             <span class="text-xs text-gray-400">{{ clientes().length }} registros</span>
         </div>
@@ -219,7 +216,7 @@
                         </td>
                         <td class="px-4 py-3">
                             <span
-                                class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-600 border border-blue-200">
+                                class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-pink-50 text-pink-600 border border-pink-200">
                                 <i class="pi pi-id-card text-xs"></i> {{ c.documentType }}
                             </span>
                         </td>
@@ -247,4 +244,5 @@
     </div>
 
 </section>
-    </div>
+    }
+</div>
