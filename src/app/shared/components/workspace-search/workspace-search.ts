@@ -76,14 +76,7 @@ const normalize = (s: string) =>
           }
         </ul>
       }
-    </div>
-    <details #menu class="account">
-      <summary>Mi cuenta</summary>
-      <ul>
-        <li><a [routerLink]="prefix() + 'profile'" (click)="menu.open = false">Mi perfil</a></li>
-        <li><button (click)="logout()">Cerrar sesión</button></li>
-      </ul>
-    </details>`,
+    </div>`,
   styles: [
     `
       :host {
@@ -99,24 +92,6 @@ const normalize = (s: string) =>
       }
       .trail span {
         margin: 0 0.35rem;
-      }
-      .account {
-        position: relative;
-        margin-inline-start: auto;
-        color: var(--botica-ink);
-      }
-      .account summary {
-        background: white;
-        border-radius: 0.5rem;
-        padding: 0.45rem 0.6rem;
-        cursor: pointer;
-      }
-      .account ul {
-        left: auto;
-        right: 0;
-      }
-      .account button {
-        padding: 0.5rem;
       }
       .search {
         position: relative;
@@ -193,9 +168,6 @@ export class WorkspaceSearch {
       .filter((l) => normalize(l[0]).includes(normalize(this.query().trim())))
       .slice(0, 8),
   );
-  logout() {
-    this.auth.logout();
-  }
   leave(event: FocusEvent) {
     if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null))
       this.query.set('');
