@@ -1,3 +1,4 @@
+import { NotificationLink } from '../../../../shared/components/notification-link/notification-link';
 import { notificationBadge } from '../../../../shared/utils/notification-badge';
 import { formatIsoDate } from '../../../../shared/utils/format-iso-date';
 import { ListError } from '../../../../shared/components/list-error/list-error';
@@ -8,7 +9,7 @@ import { PaginatorModule } from 'primeng/paginator';
 @Component({
   selector: 'app-notification-table',
   standalone: true,
-  imports: [ListError, CommonModule, PaginatorModule],
+  imports: [NotificationLink, ListError, CommonModule, PaginatorModule],
   templateUrl: './notification-table.html',
 })
 export class NotificationTable {

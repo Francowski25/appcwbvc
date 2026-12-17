@@ -97,6 +97,7 @@ export class AuthService {
         this.currentUser.set(null);
 
         this.router.navigate(['/login'], {
+            replaceUrl: true,
             queryParams: reason ? { reason } : undefined
         });
     }

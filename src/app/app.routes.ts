@@ -12,11 +12,12 @@ const authGuard: CanActivateFn = () => {
 };
 
 export const routes: Routes = [
-  { path: '', component: Login },
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
   { path: 'login', component: Login },
   {
     path: 'admin',
     loadComponent: () => import('./features/admin/admin').then(module => module.Admin),
+    canActivateChild: [authGuard],
     canActivate: [authGuard, roleGuard(['administrador'])],
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
@@ -87,6 +88,7 @@ export const routes: Routes = [
   {
     path: 'seller',
     loadComponent: () => import('./features/seller/seller').then(module => module.Seller),
+    canActivateChild: [authGuard],
     canActivate: [authGuard, roleGuard(['vendedor', 'quimico'])],
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },

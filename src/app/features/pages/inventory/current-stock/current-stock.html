@@ -39,7 +39,7 @@
     @if (error()) {
       <p class="view-error" role="alert">{{ error() }}</p>
     } @else {
-      <app-inventory-table [productos]="filtradosAlerta()" [loading]="loading()" [alertsOnly]="alertsOnly"
+      <app-inventory-table [searchValue]="busquedaTabla()" [productos]="filtradosAlerta()" [loading]="loading()" [alertsOnly]="alertsOnly"
           [canManage]="canManage" (busqueda)="busquedaTabla.set($event)" />
     }
 

@@ -1,3 +1,4 @@
+import { provideRouter } from '@angular/router';
 import { TestBed } from '@angular/core/testing';
 import { NotificationGetall } from './notification-getall';
 import { Api } from '../../../../api/api';
@@ -30,6 +31,7 @@ describe('NotificationGetall', () => {
     await TestBed.configureTestingModule({
       imports: [NotificationGetall],
       providers: [
+        provideRouter([]),
         { provide: Api, useValue: mockApi },
         { provide: MessageService, useValue: mockMessageService },
         { provide: NotificationService, useValue: mockNotificationService }

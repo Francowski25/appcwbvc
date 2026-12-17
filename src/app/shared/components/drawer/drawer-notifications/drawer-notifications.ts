@@ -1,3 +1,4 @@
+import { NotificationLink } from '../../notification-link/notification-link';
 import { notificationBadge } from '../../../utils/notification-badge';
 import { formatIsoDate } from '../../../utils/format-iso-date';
 import { Component, inject, OnInit } from '@angular/core';
@@ -9,7 +10,7 @@ import { LayoutService } from '../../../../core/services/layout.service';
 @Component({
   selector: 'app-drawer-notifications',
   standalone: true,
-  imports: [CommonModule],
+  imports: [NotificationLink, CommonModule],
   templateUrl: './drawer-notifications.html',
 
 })
@@ -32,6 +33,10 @@ export class DrawerNotifications implements OnInit {
 
   onMarcarTodas(): void {
     void this.notificationService.marcarTodasLeidas();
+  }
+
+  cerrarPanel(): void {
+    this.layout.closeDrawer();
   }
 
   irAlHistorial(): void {

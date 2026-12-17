@@ -1,7 +1,8 @@
 import { SectionHeading } from '../../../../shared/components/section-heading/section-heading';
 import { CollapsibleSummary } from '../../../../shared/components/collapsible-summary/collapsible-summary';
 import { ActivatedRoute } from '@angular/router';
-import { Component, input, OnInit, signal, computed, inject } from '@angular/core';
+import { Component, DestroyRef, input, OnInit, signal, computed, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Api } from '../../../../api/api';
 import { LotKpi } from '../lot-kpi/lot-kpi';
 import { LotSidebar, Proveedor, EstadoLote, ProductoFiltro, ConsultaRapidaOption } from '../lot-sidebar/lot-sidebar';
@@ -157,11 +158,18 @@ export class LotGetall implements OnInit {
       acc + (Number(l.currentStock) * Number(l.purchasePrice)), 0)
   );
 
+  private readonly destroyRef = inject(DestroyRef);
   private readonly route = inject(ActivatedRoute, { optional: true });
 
   ngOnInit(): void {
-    const productId = this.route?.snapshot.queryParamMap.get('producto');
-    if (productId) this.productoSeleccionado.set(productId);
+    this.route?.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
+      this.productoSeleccionado.set(params.get('producto') ?? '');
+      this.busqueda.set(params.get('buscar') ?? '');
+      this.proveedorSeleccionado.set('');
+      this.estadoSeleccionado.set('');
+      this.consultaRapidaSeleccionada.set('ALL');
+      this.quickFilteredLots.set(null);
+    });
     this.loadLotes();
   }
 

@@ -1,3 +1,5 @@
+import { ActivatedRoute, convertToParamMap } from '@angular/router';
+import { BehaviorSubject } from 'rxjs';
 import { TestBed } from '@angular/core/testing';
 import { LotGetall } from './lot-getall';
 import { Api } from '../../../../api/api';
@@ -6,11 +8,13 @@ import { MockApi, MockMessageService } from '../../../../shared/utils/test-helpe
 import { vi } from 'vitest';
 
 describe('LotGetall', () => {
+  let params: BehaviorSubject<ReturnType<typeof convertToParamMap>>;
   let component: LotGetall;
   let mockApi: MockApi;
   let mockMessageService: MockMessageService;
 
   beforeEach(async () => {
+    params = new BehaviorSubject(convertToParamMap({}));
     mockApi = new MockApi();
     mockMessageService = new MockMessageService();
 
@@ -42,6 +46,7 @@ describe('LotGetall', () => {
     await TestBed.configureTestingModule({
       imports: [LotGetall],
       providers: [
+        { provide: ActivatedRoute, useValue: { queryParamMap: params } },
         { provide: Api, useValue: mockApi },
         { provide: MessageService, useValue: mockMessageService }
       ]
@@ -49,6 +54,15 @@ describe('LotGetall', () => {
 
     const fixture = TestBed.createComponent(LotGetall);
     component = fixture.componentInstance;
+  });
+
+  it('cambia de lote al abrir otra notificación en la misma pantalla', () => {
+    params.next(convertToParamMap({ producto: 'p1', buscar: 'L1' }));
+    component.ngOnInit();
+    component.lotes.set([{ idProduct: 'p1', code: 'L1' }, { idProduct: 'p1', code: 'L2' }]);
+    expect(component.filtrados().map(lot => lot.code)).toEqual(['L1']);
+    params.next(convertToParamMap({ producto: 'p1', buscar: 'L2' }));
+    expect(component.filtrados().map(lot => lot.code)).toEqual(['L2']);
   });
 
   it('should create and load lotes', async () => {

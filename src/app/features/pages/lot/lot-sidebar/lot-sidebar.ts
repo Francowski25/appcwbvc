@@ -1,5 +1,5 @@
 import { FilterPanel } from '../../../../shared/components/filter-panel/filter-panel';
-import { Component, input, output, signal, computed, effect } from '@angular/core';
+import { Component, input, output, signal, computed, linkedSignal, effect } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
@@ -56,7 +56,8 @@ export class LotSidebar {
   consultaRapidaChange = output<string>();
   searchChange = output<string>();
 
-  busquedaGeneral = signal<string>('');
+  searchValue = input('');
+  busquedaGeneral = linkedSignal(this.searchValue);
   busquedaProveedor = signal<string>('');
   busquedaEstado = signal<string>('');
   busquedaProducto = signal<string>('');

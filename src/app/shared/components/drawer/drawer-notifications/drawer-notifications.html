@@ -66,6 +66,7 @@
                         {{ n.productName }}
                     </span>
                     }
+                    <app-notification-link [notice]="n" (opened)="cerrarPanel()" />
                 </div>
             </div>
         </div>

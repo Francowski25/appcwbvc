@@ -1,3 +1,5 @@
+import { DestroyRef } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { StockComparison } from '../../../../shared/components/stock-comparison/stock-comparison';
 import { SectionHeading } from '../../../../shared/components/section-heading/section-heading';
 import { CollapsibleSummary } from '../../../../shared/components/collapsible-summary/collapsible-summary';
@@ -77,7 +79,12 @@ export class CurrentStock implements OnInit {
       }));
   });
 
+  private readonly destroyRef = inject(DestroyRef);
+
   ngOnInit(): void {
+    this.route?.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
+      this.busquedaTabla.set(params.get('buscar') ?? '');
+    });
     this.loadProducts();
   }
 

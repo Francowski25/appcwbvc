@@ -3,7 +3,7 @@
         <label for="stock-search">Buscar producto</label>
         <p-iconfield styleClass="w-full">
             <p-inputicon styleClass="pi pi-search text-pink-400 text-xs" />
-            <input id="stock-search" pInputText type="text" aria-label="Buscar por nombre o código" placeholder="Nombre o código"
+            <input id="stock-search" [value]="searchValue()" pInputText type="text" aria-label="Buscar por nombre o código" placeholder="Nombre o código"
                 class="w-full text-xs !py-2 !pl-9 !pr-3 !rounded-xl !border-pink-200/80 focus:!border-pink-500 focus:!ring-2 focus:!ring-pink-200/50 transition-all !bg-white !font-medium"
                 (input)="onBusqueda($event)" />
         </p-iconfield>

@@ -77,7 +77,7 @@ describe('Sidebar', () => {
   it('clears the session and opens login', () => {
     component.logout();
     expect(localStorage.getItem('current_user')).toBeNull();
-    expect(mockRouter.navigate).toHaveBeenCalledWith(['/login'], { queryParams: undefined });
+    expect(mockRouter.navigate).toHaveBeenCalledWith(['/login'], { replaceUrl: true, queryParams: undefined });
   });
 
   it('should close sidebar layout on navigation end', () => {

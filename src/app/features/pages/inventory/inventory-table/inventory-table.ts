@@ -33,6 +33,7 @@ export class InventoryTable {
   loading = input<boolean>(false);
 
   busqueda = output<string>();
+  searchValue = input('');
   canManage = input(false);
   alertsOnly = input(false);
 

@@ -55,12 +55,13 @@
                 @if (n.expirationDate) { <small>Vence {{ formatIsoDate(n.expirationDate) }}</small> }
               </td>
               <td>
+                <app-notification-link [notice]="n" />
                 @if (!n.isRead) {
                   <button type="button" class="row-action" (click)="onMarkRead.emit(n)"
                     [attr.aria-label]="'Marcar como leída: ' + n.title">
                     <i class="pi pi-check" aria-hidden="true"></i> Marcar leída
                   </button>
-                } @else { <span aria-hidden="true">—</span> }
+                }
               </td>
             </tr>
           }

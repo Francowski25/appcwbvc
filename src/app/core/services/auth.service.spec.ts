@@ -98,6 +98,7 @@ describe('AuthService', () => {
     expect(sessionStorage.getItem('loggedIn')).toBeNull();
     expect(service.currentUser()).toBeNull();
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/login'], {
+      replaceUrl: true,
       queryParams: { reason: 'inactivity' }
     });
   });
